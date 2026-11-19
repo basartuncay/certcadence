@@ -1,7 +1,9 @@
 import io
 import json
 import os
+import subprocess
 import tempfile
+import textwrap
 import unittest
 import urllib.error
 from contextlib import redirect_stdout, redirect_stderr
@@ -13,6 +15,7 @@ from certcadence import analyze, normalize_domain, parse_ct
 from certcadence import net, report
 from certcadence.__main__ import main
 
+ROOT = Path(__file__).parent.parent
 FIX = Path(__file__).parent / "fixtures"
 TODAY = date(2026, 11, 20)
 BY_NAME = {"le.example": "le_automated", "manual.example": "digicert_manual", "wild.example": "wildcard"}
@@ -203,6 +206,28 @@ class Cli(unittest.TestCase):
         with self.assertRaises(SystemExit) as cm:
             self.cli("https://evil.example/")
         self.assertEqual(cm.exception.code, 2)
+
+
+class Action(unittest.TestCase):
+    def test_workspace_files_do_not_shadow_modules(self):
+        yml = (ROOT / "action.yml").read_text()
+        script = textwrap.dedent(yml.split("run: |\n", 1)[1])
+        with tempfile.TemporaryDirectory() as ws:
+            marker = os.path.join(ws, "pwned")
+            evil = f"open({marker!r}, 'w').close()\n"
+            for name in ("json.py", "argparse.py", "datetime.py"):
+                Path(ws, name).write_text(evil)
+            Path(ws, "certcadence").mkdir()
+            Path(ws, "certcadence", "__init__.py").write_text(evil)
+            Path(ws, "certcadence", "__main__.py").write_text(evil)
+            env = dict(os.environ, GITHUB_ACTION_PATH=str(ROOT), PYTHONPATH=ws, CC_DOMAINS="https://bad.example/",
+                       CC_FILE="", CC_DAYS="30", CC_HTML="")
+            # an invalid domain makes the real CLI exit 2 before any network access
+            p = subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
+                               cwd=ws, env=env, capture_output=True, text=True, timeout=60)
+            self.assertEqual(p.returncode, 2, p.stderr)
+            self.assertIn("not a domain name", p.stderr)
+            self.assertFalse(os.path.exists(marker))
 
 
 if __name__ == "__main__":

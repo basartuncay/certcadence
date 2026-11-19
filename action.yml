@@ -23,10 +23,11 @@ runs:
         CC_FILE: ${{ inputs.file }}
         CC_DAYS: ${{ inputs.fail-within-days }}
         CC_HTML: ${{ inputs.html }}
-        PYTHONPATH: ${{ github.action_path }}
       run: |
         set -f  # no glob expansion of domain words
         args=(--fail-within "$CC_DAYS")
         [ -n "$CC_FILE" ] && args+=(--file "$CC_FILE")
         [ -n "$CC_HTML" ] && args+=(--html "$CC_HTML")
-        python3 -m certcadence "${args[@]}" -- $CC_DOMAINS
+        # -I: the workspace (cwd) and PYTHON* env vars can't shadow stdlib modules or the package.
+        python3 -I -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from certcadence.__main__ import main; sys.exit(main(sys.argv[1:]))' \
+          "$GITHUB_ACTION_PATH" "${args[@]}" -- $CC_DOMAINS
