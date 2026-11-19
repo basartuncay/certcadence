@@ -69,14 +69,16 @@ The job fails when any domain is at risk on or before today + `fail-within-days`
 
 - **CT shows issuance, not deployment.** A certificate can be issued automatically and still be copied to a load balancer by hand. A newer certificate in CT than the one served is flagged.
 - **Automated is not the same as short.** Some CAs automate long-lived certificates (ACME with a commercial CA, or a CLM tool). certcadence calls those manual because their cadence still breaks under the caps. Read the rule line.
-- **crt.sh** is a free community service. It is sometimes down (502), lags behind the logs (the live certificate is then "not in crt.sh results"), and truncates very large result sets (big organizations with thousands of subdomains). Then the verdict is based on less data, often `UNKNOWN`. Failures are retried three times with backoff; the tool never fails a run because crt.sh is down.
-- **One port, one address.** Only port 443 of the first reachable address is checked; SNI-based or geo-split deployments may serve other certificates.
+- **crt.sh** is a free community service. It is sometimes down (502), lags behind the logs (the live certificate is then "not in crt.sh results"), and truncates very large result sets (big organizations with thousands of subdomains). Then the verdict is based on less data, often `UNKNOWN`. Failures are retried three times with backoff; the tool never fails a run because crt.sh is down or returns malformed data (that domain becomes `UNKNOWN`).
+- **One port, one address.** Only port 443 of the first reachable address (at most 4 are tried) is checked; SNI-based or geo-split deployments may serve other certificates.
+- **30 s per domain.** DNS, every address tried and the TLS handshake share one 30-second deadline (10 s per connect or handshake); a slower host gets a "TLS connect failed" or "DNS lookup failed" note.
+- **Public addresses only.** Without `--allow-private` the live check refuses a host if any address it resolves to is not a global IPv4 address or global unicast IPv6 (2000::/3); 6to4, Teredo, local-use NAT64 and multicast are refused, and well-known NAT64 (64:ff9b::/96) is checked by its embedded IPv4 address.
 - **Wildcards.** A wildcard certificate is attributed to every name it covers; query the names you serve.
 - **IDNA.** Internationalized names are converted with Python's built-in IDNA 2003 codec, which differs from IDNA 2008 for a few characters (for example `ß`).
 
 ## Privacy
 
-Queries go to two places only: crt.sh (the domain name) and the domain itself (a TLS handshake on port 443). Nothing else is contacted, nothing is uploaded, no telemetry. crt.sh responses are cached for 24 hours in `~/.cache/certcadence` (or `$XDG_CACHE_HOME/certcadence`); delete that folder to clear it. The HTML report has no scripts and loads nothing from the network.
+Queries go to two places only: crt.sh (the domain name) and the domain itself (a TLS handshake on port 443). Redirects are followed only within https://crt.sh; any other redirect is refused. Nothing else is contacted, nothing is uploaded, no telemetry. crt.sh responses are cached for 24 hours in `~/.cache/certcadence` (or `$XDG_CACHE_HOME/certcadence`); delete that folder to clear it. The HTML report has no scripts and loads nothing from the network.
 
 Requests to crt.sh are spaced at least 3 seconds apart.
 

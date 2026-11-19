@@ -5,6 +5,7 @@ import json
 import os
 import socket
 import ssl
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -18,6 +19,8 @@ MIN_GAP = 3.0  # seconds between crt.sh requests (be polite: it is a free commun
 CACHE_TTL = 24 * 3600
 MAX_BYTES = 32 * 1024 * 1024
 _last = [0.0]
+DEADLINE = 30.0  # seconds per domain for the live check: DNS + all addresses + TLS handshake
+MAX_ADDRS = 4  # addresses tried per domain
 NAT64 = ipaddress.ip_network("64:ff9b::/96")
 GLOBAL_UNICAST = ipaddress.ip_network("2000::/3")
 # Explicit, so the check does not depend on the Python version's ipaddress tables (3.9 misses some).
@@ -115,10 +118,42 @@ def is_public(ip):
     return ip.is_global and (ip.version == 4 or ip in GLOBAL_UNICAST)
 
 
+def _resolve(domain, port, timeout):
+    """getaddrinfo has no timeout of its own: run it in a thread and stop waiting after timeout seconds."""
+    box = []
+
+    def run():
+        try:
+            box.append(socket.getaddrinfo(domain, port, type=socket.SOCK_STREAM))
+        except OSError as e:
+            box.append(e)
+
+    # shortcut: a hung lookup leaves this daemon thread blocked until the system resolver gives up; fine for a CLI.
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    t.join(timeout)
+    if not box:
+        raise TimeoutError(f"no answer within {timeout:g} s")
+    if isinstance(box[0], OSError):
+        raise box[0]
+    return box[0]
+
+
 def fetch_live(domain, allow_private=False, timeout=10, port=443):
-    """The certificate the host serves now. Connects only to addresses we vetted (no DNS rebinding)."""
+    """The certificate the host serves now. Connects only to addresses we vetted (no DNS rebinding).
+
+    One deadline (DEADLINE seconds) covers DNS, every address tried and the TLS handshake.
+    """
+    end = time.monotonic() + DEADLINE
+
+    def left():
+        t = end - time.monotonic()
+        if t <= 0:
+            raise TimeoutError(f"deadline of {DEADLINE:g} s per domain reached")
+        return min(t, timeout)
+
     try:
-        infos = socket.getaddrinfo(domain, port, type=socket.SOCK_STREAM)
+        infos = _resolve(domain, port, DEADLINE)
     except OSError as e:
         return {"error": f"DNS lookup failed: {e}"}
     if not allow_private:
@@ -128,11 +163,14 @@ def fetch_live(domain, allow_private=False, timeout=10, port=443):
                 return {"error": f"refused: resolves to non-public address {addr} (use --allow-private)"}
     ctx = ssl.create_default_context()
     err = None
-    for family, _, _, _, sockaddr in infos:
+    for family, _, _, _, sockaddr in infos[:MAX_ADDRS]:
         try:
+            left()
             with socket.socket(family, socket.SOCK_STREAM) as s:
-                s.settimeout(timeout)
+                s.settimeout(left())
                 s.connect(sockaddr)
+                s.settimeout(left())
+                # CPython bounds the whole handshake by the socket timeout, not each read.
                 with ctx.wrap_socket(s, server_hostname=domain) as t:
                     c = t.getpeercert()
             issuer = dict(x[0] for x in c.get("issuer", ()))

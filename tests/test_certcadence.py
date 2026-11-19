@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import textwrap
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.request
@@ -260,6 +261,89 @@ class Security(unittest.TestCase):
         self.assertIn("&lt;script&gt;", page)
         self.assertNotIn("http://", page.replace("https://", ""))  # no external requests
         self.assertNotIn("<script", page)
+
+
+class LiveDeadline(unittest.TestCase):
+    """fetch_live with fake DNS, sockets and TLS: no network."""
+
+    def setUp(self):
+        self.log = []
+        self.connect_delay, self.connect_ok = 0.0, False
+        test = self
+
+        class Sock:
+            def __init__(self, family, type):
+                self.timeout = None
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                pass
+
+            def settimeout(self, t):
+                self.timeout = t
+                test.log.append(("timeout", t))
+
+            def connect(self, addr):
+                time.sleep(test.connect_delay)
+                test.log.append(("connect", addr[0]))
+                if not test.connect_ok:
+                    raise ConnectionRefusedError("refused")
+
+        class Ctx:
+            def wrap_socket(self, sock, server_hostname):
+                test.log.append(("handshake", sock.timeout))
+                raise TimeoutError("handshake timed out")
+
+        for p in (mock.patch.object(net.socket, "socket", Sock),
+                  mock.patch.object(net.ssl, "create_default_context", Ctx)):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def dns(self, n):
+        infos = [(2, 1, 6, "", (f"8.8.8.{i}", 443)) for i in range(n)]
+        return mock.patch.object(net.socket, "getaddrinfo", return_value=infos)
+
+    def test_hung_dns_times_out(self):
+        gate = threading.Event()
+        self.addCleanup(gate.set)
+        with mock.patch.object(net.socket, "getaddrinfo", side_effect=lambda *a, **k: gate.wait()), \
+             mock.patch.object(net, "DEADLINE", 0.2):
+            t = time.monotonic()
+            r = net.fetch_live("slow.example")
+        self.assertLess(time.monotonic() - t, 1)
+        self.assertIn("DNS lookup failed: no answer within 0.2 s", r["error"])
+
+    def test_at_most_four_addresses(self):
+        with self.dns(6):
+            r = net.fetch_live("many.example")
+        self.assertEqual([x for x in self.log if x[0] == "connect"],
+                         [("connect", f"8.8.8.{i}") for i in range(4)])
+        self.assertIn("TLS connect failed", r["error"])
+
+    def test_deadline_spans_all_addresses(self):
+        self.connect_delay = 0.12
+        with self.dns(4), mock.patch.object(net, "DEADLINE", 0.3):
+            r = net.fetch_live("slow.example")
+        self.assertEqual(sum(x[0] == "connect" for x in self.log), 3)  # the 4th starts after 0.36 s
+        timeouts = [x[1] for x in self.log if x[0] == "timeout"]
+        self.assertTrue(all(0 < t <= 0.3 for t in timeouts), timeouts)
+        self.assertEqual(timeouts, sorted(timeouts, reverse=True))
+        self.assertIn("deadline of 0.3 s per domain reached", r["error"])
+
+    def test_handshake_gets_only_the_remaining_time(self):
+        self.connect_delay, self.connect_ok = 0.2, True
+        with self.dns(1), mock.patch.object(net, "DEADLINE", 0.3):
+            r = net.fetch_live("slow.example")
+        [(_, hs)] = [x for x in self.log if x[0] == "handshake"]
+        self.assertTrue(0 < hs <= 0.1, hs)
+        self.assertIn("handshake timed out", r["error"])
+
+    def test_per_operation_cap_still_applies(self):
+        with self.dns(1):
+            net.fetch_live("fast.example", timeout=10)
+        self.assertEqual(self.log[0], ("timeout", 10))
 
 
 class Cli(unittest.TestCase):
