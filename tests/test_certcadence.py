@@ -148,7 +148,7 @@ class Security(unittest.TestCase):
         self.assertEqual(normalize_domain(" Example.COM. "), "example.com")
         self.assertEqual(normalize_domain("bücher.de"), "xn--bcher-kva.de")
         for bad in ["https://example.com", "example.com/path", "example.com:443", "*.example.com",
-                    "a&output=json.com", "example.com?x=1", "localhost", "-a.com", "a..com", "a b.com", "", "x" * 300 + ".com"]:
+                    "a&output=json.com", "example.com?x=1", "localhost", "-a.com", "a..com", "a b.com", "foo\n.com", "", "x" * 300 + ".com"]:
             with self.assertRaises(ValueError, msg=bad):
                 normalize_domain(bad)
 

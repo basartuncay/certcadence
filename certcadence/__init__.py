@@ -21,7 +21,7 @@ LE_CAPS = [
     (date(2028, 2, 16), 45, "Let's Encrypt default"),
 ]
 
-_LABEL = re.compile(r"^(?!-)[a-z0-9-]{1,63}(?<!-)$")
+_LABEL = re.compile(r"(?!-)[a-z0-9-]{1,63}(?<!-)")  # used with fullmatch: "$" would let a trailing "\n" through
 
 
 def normalize_domain(raw, allow_private=False):
@@ -44,7 +44,7 @@ def normalize_domain(raw, allow_private=False):
     except UnicodeError:
         raise ValueError(f"{raw!r} is not a valid domain name") from None
     labels = s.split(".")
-    if len(s) > 253 or len(labels) < 2 or not all(_LABEL.match(x) for x in labels):
+    if len(s) > 253 or len(labels) < 2 or not all(_LABEL.fullmatch(x) for x in labels):
         raise ValueError(f"{raw!r} is not a domain name (give a bare hostname: no URL, port, path or wildcard)")
     return s
 
