@@ -19,6 +19,15 @@ CACHE_TTL = 24 * 3600
 MAX_BYTES = 32 * 1024 * 1024
 _last = [0.0]
 NAT64 = ipaddress.ip_network("64:ff9b::/96")
+GLOBAL_UNICAST = ipaddress.ip_network("2000::/3")
+# Explicit, so the check does not depend on the Python version's ipaddress tables (3.9 misses some).
+REFUSED = [ipaddress.ip_network(n) for n in (
+    "192.0.0.0/24",  # IETF protocol assignments (3.9 only marks parts of it private)
+    "2001::/32",  # Teredo: embeds an IPv4 address
+    "2001:db8::/32", "3fff::/20",  # documentation
+    "2002::/16",  # 6to4: embeds an IPv4 address that may be private
+    "64:ff9b:1::/48",  # local-use NAT64
+)]
 
 
 class CTUnavailable(Exception):
@@ -84,6 +93,15 @@ def _when(s):
     return datetime.fromtimestamp(ssl.cert_time_to_seconds(s), timezone.utc)
 
 
+def is_public(ip):
+    """True only for a global IPv4 address or a global unicast IPv6 address (2000::/3)."""
+    if ip.version == 6 and ip in NAT64:  # 64:ff9b::/96 embeds an IPv4 address that may be private
+        ip = ipaddress.IPv4Address(int(ip) & 0xFFFFFFFF)
+    if ip.is_multicast or any(ip in n for n in REFUSED if n.version == ip.version):
+        return False
+    return ip.is_global and (ip.version == 4 or ip in GLOBAL_UNICAST)
+
+
 def fetch_live(domain, allow_private=False, timeout=10, port=443):
     """The certificate the host serves now. Connects only to addresses we vetted (no DNS rebinding)."""
     try:
@@ -93,10 +111,7 @@ def fetch_live(domain, allow_private=False, timeout=10, port=443):
     if not allow_private:
         for info in infos:
             addr = info[4][0].split("%")[0]
-            ip = ipaddress.ip_address(addr)
-            if ip.version == 6 and ip in NAT64:  # 64:ff9b::/96 embeds an IPv4 address that may be private
-                ip = ipaddress.ip_address(int(ip) & 0xFFFFFFFF)
-            if not ip.is_global:
+            if not is_public(ipaddress.ip_address(addr)):
                 return {"error": f"refused: resolves to non-public address {addr} (use --allow-private)"}
     ctx = ssl.create_default_context()
     err = None

@@ -1,4 +1,5 @@
 import io
+import ipaddress
 import json
 import os
 import subprocess
@@ -198,6 +199,21 @@ class Security(unittest.TestCase):
 
     def test_private_resolution_refused(self):
         self.assertIn("non-public", net.fetch_live("localhost")["error"])
+
+    def test_public_address_check(self):
+        ok = ["8.8.8.8", "1.1.1.1", "2606:4700::1111", "2a00:1450:4001::1", "64:ff9b::808:808"]
+        refused = ["10.0.0.1", "127.0.0.1", "169.254.169.254", "100.64.0.1", "192.0.0.8", "192.0.0.200",
+                   "224.0.0.1", "239.1.2.3", "255.255.255.255", "0.0.0.0",
+                   "::1", "::", "fe80::1", "fc00::1", "::ffff:10.0.0.1", "ff02::1", "100::1",
+                   "2002:a00:1::1", "2002:808:808::1",  # 6to4, private and public embedded
+                   "64:ff9b:1::a00:1", "64:ff9b:1::808:808",  # local-use NAT64
+                   "2001::1", "2001:0:4136:e378:8000:63bf:3fff:fdd2",  # Teredo
+                   "64:ff9b::a00:1", "64:ff9b::a9fe:a9fe",  # well-known NAT64 to private
+                   "2001:db8::1", "3fff::1", "4000::1", "1000::1"]
+        for a in ok:
+            self.assertTrue(net.is_public(ipaddress.ip_address(a)), a)
+        for a in refused:
+            self.assertFalse(net.is_public(ipaddress.ip_address(a)), a)
 
     def test_html_escapes_everything(self):
         r = analyze("evil.example", [], None, TODAY)
