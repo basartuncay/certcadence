@@ -30,10 +30,15 @@ python -m certcadence --file domains.txt --fail-within 30   # exit 1 if any doma
 Output per domain: issuer, current lifetime, median renewal interval, automation guess, verdict (`READY`, `AT RISK on <date>`, `UNKNOWN`) and the exact rule that produced it.
 
 ```
-python.org  AT RISK on 2027-02-14
+python.org  AT RISK on 2026-11-16
   issuer: GlobalSign nv-sa   lifetime: 397 d   median renewal: 307 d   certs in CT: 75   automation: manual
   rule: manual (397-day certificates: longer than any ACME default (<= 100 days)); a 307-day cadence does not fit
-        the 200-day cap (CA/B Forum SC-081, from 2026-03-15); first renewal under it: 2027-02-14
+        the 200-day cap (CA/B Forum SC-081, from 2026-03-15); first renewal under it: 2026-11-16
+        (later of cap date and expected next renewal)
+  live: GlobalSign nv-sa, 2026-01-13 to 2027-02-14
+```
+(Run on 2026-11-19. The date is in the past: by its own cadence the domain was due to renew on 2026-11-16, and its next certificate can last at most 200 days. The current certificate is valid until 2027-02-14.)
+```
 ```
 
 ### GitHub Action
