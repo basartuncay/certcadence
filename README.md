@@ -1,0 +1,91 @@
+# certcadence
+
+Will your TLS certificate renewals survive the shrinking validity caps?
+
+The CA/Browser Forum (ballot SC-081v3) cuts the maximum lifetime of public TLS certificates in steps, and Let's Encrypt shortens its default lifetime too:
+
+| From | Max lifetime | Source |
+|---|---|---|
+| 2026-03-15 | 200 days | CA/B Forum Baseline Requirements 6.3.2 |
+| 2027-02-10 | 64 days (Let's Encrypt default) | Let's Encrypt |
+| 2027-03-15 | 100 days | CA/B Forum |
+| 2028-02-16 | 45 days (Let's Encrypt default) | Let's Encrypt |
+| 2029-03-15 | 47 days | CA/B Forum |
+
+A domain renewed by hand once a year cannot keep that rhythm. certcadence takes a list of domains, looks at how each one has actually been renewed, and tells you which cap date breaks it. Sources and quotes: [docs/sources.md](docs/sources.md).
+
+## Use
+
+Python 3.9+, standard library only, nothing to install.
+
+```sh
+python -m certcadence example.com python.org
+python -m certcadence --file domains.txt --html report.html
+python -m certcadence example.com --json
+python -m certcadence --file domains.txt --fail-within 30   # exit 1 if any domain is at risk within 30 days
+```
+
+`--today YYYY-MM-DD` evaluates as of another date. `--allow-private` allows IP addresses and hosts that resolve to private addresses (refused by default).
+
+Output per domain: issuer, current lifetime, median renewal interval, automation guess, verdict (`READY`, `AT RISK on <date>`, `UNKNOWN`) and the exact rule that produced it.
+
+```
+python.org  AT RISK on 2027-02-14
+  issuer: GlobalSign nv-sa   lifetime: 397 d   median renewal: 307 d   certs in CT: 75   automation: manual
+  rule: manual (397-day certificates: longer than any ACME default (<= 100 days)); a 307-day cadence does not fit
+        the 200-day cap (CA/B Forum SC-081, from 2026-03-15); first renewal under it: 2027-02-14
+```
+
+### GitHub Action
+
+```yaml
+- uses: actions/checkout@v4
+- uses: <owner>/certcadence@v0   # composite action, needs only python3 on the runner
+  with:
+    file: domains.txt            # or domains: "example.com www.example.com"
+    fail-within-days: 30
+    html: certcadence.html       # optional; upload it with actions/upload-artifact
+```
+
+The job fails when any domain is at risk on or before today + `fail-within-days`. Run it on a weekly schedule.
+
+## How the inference works
+
+1. **Certificate Transparency.** Every publicly trusted certificate is logged. certcadence asks [crt.sh](https://crt.sh) for the domain (`?q=<domain>&output=json`), drops the precertificate duplicates (same issuer and serial), and keeps only certificates valid for that exact name (or a one-level wildcard covering it). If the newest one has expired (crt.sh returns the oldest rows of big result sets), it also asks for the currently valid certificates.
+2. **Series.** Certificates are grouped by issuer and exact name set. The series used is the one holding the certificate the server serves now (matched by serial), else the newest one. Renewal intervals are the days between consecutive issuances, ignoring same-day reissues and gaps over 400 days (missing data or a lapse); the last 8 count.
+3. **Live certificate.** A TLS connection to port 443 reads the deployed certificate, which wins over CT for issuer and lifetime.
+4. **Automation guess** (first rule that matches):
+   - lifetime >= 180 days: **manual** (no ACME default is that long);
+   - median interval > 85% of lifetime: **manual** (renewed at or after expiry; ACME clients renew at about two thirds);
+   - 3+ intervals with median absolute deviation > 25% of the median: **manual** (irregular);
+   - lifetime <= 100 days with at least one renewal: **ACME-like**;
+   - otherwise **unknown**.
+5. **Verdict.**
+   - Manual: cadence = the shorter of median interval and lifetime. The first cap (CA/B Forum, plus Let's Encrypt's if the issuer is Let's Encrypt) shorter than the cadence breaks it. `AT RISK on` = the later of that cap's date and the current certificate's expiry, that is, the first renewal that gets the shorter certificate.
+   - ACME-like: `READY`, with a note naming the cap that would break a *fixed* renewal timer of the same length (cron every 60 days, `--days`). Clients that use ARI or renew at a fraction of the lifetime adapt.
+   - Not enough data: `UNKNOWN`.
+
+### Limits
+
+- **CT shows issuance, not deployment.** A certificate can be issued automatically and still be copied to a load balancer by hand. A newer certificate in CT than the one served is flagged.
+- **Automated is not the same as short.** Some CAs automate long-lived certificates (ACME with a commercial CA, or a CLM tool). certcadence calls those manual because their cadence still breaks under the caps. Read the rule line.
+- **crt.sh** is a free community service. It is sometimes down (502), lags behind the logs (the live certificate is then "not in crt.sh results"), and truncates very large result sets (big organizations with thousands of subdomains). Then the verdict is based on less data, often `UNKNOWN`. Failures are retried three times with backoff; the tool never fails a run because crt.sh is down.
+- **One port, one address.** Only port 443 of the first reachable address is checked; SNI-based or geo-split deployments may serve other certificates.
+- **Wildcards.** A wildcard certificate is attributed to every name it covers; query the names you serve.
+- **IDNA.** Internationalized names are converted with Python's built-in IDNA 2003 codec, which differs from IDNA 2008 for a few characters (for example `ß`).
+
+## Privacy
+
+Queries go to two places only: crt.sh (the domain name) and the domain itself (a TLS handshake on port 443). Nothing else is contacted, nothing is uploaded, no telemetry. crt.sh responses are cached for 24 hours in `~/.cache/certcadence` (or `$XDG_CACHE_HOME/certcadence`); delete that folder to clear it. The HTML report has no scripts and loads nothing from the network.
+
+Requests to crt.sh are spaced at least 3 seconds apart.
+
+## Development
+
+```sh
+python -m unittest -v      # offline, uses fixtures in tests/fixtures
+```
+
+## License
+
+Not chosen yet.

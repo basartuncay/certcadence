@@ -18,6 +18,7 @@ MIN_GAP = 3.0  # seconds between crt.sh requests (be polite: it is a free commun
 CACHE_TTL = 24 * 3600
 MAX_BYTES = 32 * 1024 * 1024
 _last = [0.0]
+NAT64 = ipaddress.ip_network("64:ff9b::/96")
 
 
 class CTUnavailable(Exception):
@@ -92,7 +93,10 @@ def fetch_live(domain, allow_private=False, timeout=10, port=443):
     if not allow_private:
         for info in infos:
             addr = info[4][0].split("%")[0]
-            if not ipaddress.ip_address(addr).is_global:
+            ip = ipaddress.ip_address(addr)
+            if ip.version == 6 and ip in NAT64:  # 64:ff9b::/96 embeds an IPv4 address that may be private
+                ip = ipaddress.ip_address(int(ip) & 0xFFFFFFFF)
+            if not ip.is_global:
                 return {"error": f"refused: resolves to non-public address {addr} (use --allow-private)"}
     ctx = ssl.create_default_context()
     err = None
