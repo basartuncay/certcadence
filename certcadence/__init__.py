@@ -74,16 +74,18 @@ def parse_ct(entries, domain=None):
     """
     seen = {}
     for e in entries:
+        if not isinstance(e, dict):
+            continue
         try:
             key = (e.get("issuer_ca_id"), _serial(e.get("serial_number")))
             if key in seen:
                 continue
-            names = frozenset(n.strip().lower() for n in (e.get("name_value") or "").split("\n") if n.strip())
+            names = frozenset(n.strip().lower() for n in str(e.get("name_value") or "").split("\n") if n.strip())
             if domain and not covers(names, domain):
                 continue
             seen[key] = {"issuer": _org(e.get("issuer_name")), "names": names, "serial": key[1],
                          "not_before": _dt(e["not_before"]), "not_after": _dt(e["not_after"])}
-        except (KeyError, TypeError, ValueError):
+        except (AttributeError, KeyError, TypeError, ValueError):
             continue  # skip malformed rows rather than fail the whole domain
     return sorted(seen.values(), key=lambda c: c["not_before"])
 

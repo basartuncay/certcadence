@@ -36,9 +36,9 @@ def fetch_ct(domain, current_only=False, retries=3, timeout=60, sleep=time.sleep
     try:
         with open(path) as f:
             cached = json.load(f)
-        if time.time() - cached["fetched"] < CACHE_TTL:
+        if time.time() - cached["fetched"] < CACHE_TTL and isinstance(cached["entries"], list):
             return cached["entries"]
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
         pass
     url = CRT_URL.format(urllib.parse.quote(domain, safe="")) + ("&exclude=expired" if current_only else "")
     req = urllib.request.Request(url, headers={"User-Agent": f"certcadence/{__version__}", "Accept": "application/json"})
@@ -62,7 +62,7 @@ def fetch_ct(domain, current_only=False, retries=3, timeout=60, sleep=time.sleep
             err = f"crt.sh HTTP {e.code}"
             if e.code < 500 and e.code != 429:
                 break
-        except (OSError, ValueError) as e:  # URLError, timeouts, resets and non-JSON outage pages
+        except (OSError, ValueError, RecursionError) as e:  # URLError, timeouts, resets, non-JSON or too deeply nested
             err = f"crt.sh unavailable: {e}"
         if attempt < retries - 1:
             sleep(MIN_GAP * 2 ** (attempt + 1))

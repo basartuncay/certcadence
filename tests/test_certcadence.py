@@ -142,6 +142,45 @@ class CrtSh(unittest.TestCase):
             net.fetch_ct("x.example", opener=lambda req, timeout: io.BytesIO(b"<html>busy</html>"),
                          sleep=lambda s: None)
 
+    def test_malformed_rows_skipped(self):
+        good = load("le_automated")[0]
+        rows = [1, None, "x", [], {"name_value": 5}, {"name_value": "le.example", "serial_number": 7,
+                "not_before": 1, "not_after": None}, {"issuer_ca_id": [1]}, good]
+        self.assertEqual(len(parse_ct(rows)), 1)
+        self.assertEqual(parse_ct([1]), [])
+
+    def test_deeply_nested_json_is_unavailable(self):
+        deep = b"[" * 100000 + b"]" * 100000
+        with self.assertRaises(net.CTUnavailable):
+            net.fetch_ct("x.example", opener=lambda req, timeout: io.BytesIO(deep), sleep=lambda s: None)
+
+    def test_bad_cache_is_ignored(self):
+        def opener(req, timeout):
+            return io.BytesIO(b"[]")
+        net.fetch_ct("c.example", opener=opener, sleep=lambda s: None)
+        [path] = Path(self.tmp.name, "certcadence").glob("*.json")
+        for bad in ["[" * 100000, '{"fetched": 9e99, "entries": 5}', '{"fetched": "x", "entries": []}', "[1]"]:
+            path.write_text(bad)
+            self.assertEqual(net.fetch_ct("c.example", opener=opener, sleep=lambda s: None), [])
+
+    def test_bad_response_gives_unknown_for_that_domain_only(self):
+        real = net.fetch_ct
+        bodies = {"bad1.example": b"[1]", "bad2.example": b'[{"name_value": 5}]',
+                  "bad3.example": b"[" * 100000, "manual.example": json.dumps(load("digicert_manual")).encode()}
+
+        def fetch(d, current_only=False):
+            return real(d, current_only, retries=1, sleep=lambda s: None,
+                        opener=lambda req, timeout: io.BytesIO(bodies[d]))
+
+        out = io.StringIO()
+        with mock.patch.object(net, "fetch_ct", side_effect=fetch), \
+             mock.patch.object(net, "fetch_live", return_value={"error": "offline test"}), redirect_stdout(out):
+            code = main(list(bodies) + ["--json", "--today", "2026-11-20"])
+        self.assertEqual(code, 0)
+        verdicts = {r["domain"]: r["verdict"] for r in json.loads(out.getvalue())}
+        self.assertEqual(verdicts, {"bad1.example": "unknown", "bad2.example": "unknown",
+                                    "bad3.example": "unknown", "manual.example": "at_risk"})
+
 
 class Security(unittest.TestCase):
     def test_domain_validation(self):
