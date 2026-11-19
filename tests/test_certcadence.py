@@ -12,11 +12,11 @@ import unittest
 import urllib.error
 import urllib.request
 from contextlib import redirect_stdout, redirect_stderr
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-from certcadence import analyze, normalize_domain, parse_ct
+from certcadence import _serial, analyze, classify, normalize_domain, parse_ct
 from certcadence import net, report
 from certcadence.__main__ import main
 
@@ -71,8 +71,8 @@ class Fixtures(unittest.TestCase):
         self.assertEqual((r["automation"], r["verdict"]), ("manual", "at_risk"))
         self.assertEqual(r["issuer"], "DigiCert, Inc.")
         self.assertEqual(r["lifetime_days"], 397)
-        # cap hit 2026-03-15 is past; first renewal under it is the current expiry
-        self.assertEqual(r["at_risk_on"], "2026-12-16")
+        # cap hit 2026-03-15 is past; expected first renewal = 2025-11-15 + median 357.5 days (overdue, before expiry)
+        self.assertEqual(r["at_risk_on"], "2026-11-07")
         self.assertIn("200-day cap", r["rule"])
         self.assertEqual([c["fits"] for c in r["caps"]], [False, False, False])
 
@@ -348,11 +348,14 @@ class LiveDeadline(unittest.TestCase):
 
 class Cli(unittest.TestCase):
     def cli(self, *args):
+        return self.cli_at("2026-11-20", *args)
+
+    def cli_at(self, today, *args):
         out, err = io.StringIO(), io.StringIO()
         with mock.patch.object(net, "fetch_ct", side_effect=lambda d, current_only=False: load(BY_NAME.get(d, "empty"))), \
              mock.patch.object(net, "fetch_live", return_value={"error": "offline test"}), \
              redirect_stdout(out), redirect_stderr(err):
-            code = main(list(args) + ["--today", "2026-11-20"])
+            code = main(list(args) + ["--today", today])
         return code, out.getvalue(), err.getvalue()
 
     def test_fail_within(self):
@@ -368,7 +371,7 @@ class Cli(unittest.TestCase):
             code, stdout, _ = self.cli("manual.example", "--json", "--html", out)
             self.assertEqual(code, 0)
             self.assertEqual(json.loads(stdout)[0]["verdict"], "at_risk")
-            self.assertIn("AT RISK on 2026-12-16", Path(out).read_text())
+            self.assertIn("AT RISK on 2026-11-07", Path(out).read_text())
 
     def test_file_input_and_bad_domain(self):
         with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
@@ -381,6 +384,126 @@ class Cli(unittest.TestCase):
         with self.assertRaises(SystemExit) as cm:
             self.cli("https://evil.example/")
         self.assertEqual(cm.exception.code, 2)
+
+    def test_unreadable_file_or_html_is_usage_error(self):
+        with tempfile.TemporaryDirectory() as t:
+            for args in (["--file", os.path.join(t, "missing.txt")],
+                         ["le.example", "--html", os.path.join(t, "no", "dir", "r.html")]):
+                with self.assertRaises(SystemExit, msg=args) as cm:
+                    self.cli(*args)
+                self.assertEqual(cm.exception.code, 2)
+
+    def test_all_unknown_warns_with_fail_within(self):
+        code, _, err = self.cli("empty.example", "--fail-within", "30")
+        self.assertEqual(code, 0)
+        self.assertIn("no domain could be checked", err)
+        self.assertNotIn("no domain could be checked", self.cli("empty.example")[2])
+        self.assertNotIn("no domain could be checked", self.cli("empty.example", "le.example", "--fail-within", "30")[2])
+
+
+def cert(issuer, start, days, names=("x.example",), serial=None):
+    nb = datetime.combine(start, datetime.min.time(), timezone.utc)
+    return {"issuer": issuer, "names": frozenset(names), "serial": serial or start.isoformat(),
+            "not_before": nb, "not_after": nb + timedelta(days=days)}
+
+
+def series(issuer, last, every, life, n=4):
+    return [cert(issuer, last - timedelta(days=every * i), life) for i in reversed(range(n))]
+
+
+class Review(unittest.TestCase):
+    def test_live_cert_not_in_ct_ignores_other_issuers_history(self):
+        le_only = [c for c in parse_ct(load("mixed")) if c["issuer"] == "Let's Encrypt"]
+        live = {"issuer": "DigiCert, Inc.", "serial": "0bad",
+                "not_before": datetime(2026, 11, 1, tzinfo=timezone.utc),
+                "not_after": datetime(2027, 12, 2, 23, 59, 59, tzinfo=timezone.utc)}
+        r = analyze("mixed.example", le_only, live, TODAY)
+        self.assertEqual((r["intervals"], r["verdict"], r["at_risk_on"]), ([], "at_risk", "2027-12-02"))
+        self.assertEqual(r["at_risk_on"], analyze("mixed.example", [], live, TODAY)["at_risk_on"])
+
+    def test_live_cert_not_in_ct_uses_same_issuer_series(self):
+        certs = parse_ct(load("mixed"))
+        last = certs[1]  # newest DigiCert in CT; the live one is its successor, not yet in crt.sh
+        live = {"issuer": "DigiCert, Inc.", "serial": "0bad", "not_before": last["not_before"] + timedelta(days=365),
+                "not_after": last["not_after"] + timedelta(days=365)}
+        r = analyze("mixed.example", certs, live, date(2026, 5, 1))
+        self.assertEqual((r["intervals"], r["issuer"]), ([365], "DigiCert, Inc."))
+
+    def test_at_risk_on_is_expected_first_renewal(self):
+        code, out, err = Cli().cli_at("2026-10-20", "manual.example", "--json", "--fail-within", "30")
+        self.assertEqual(json.loads(out)[0]["at_risk_on"], "2026-11-07")  # 2025-11-15 + 357.5 days
+        self.assertEqual(code, 1)
+        self.assertIn("manual.example", err)
+
+    def test_classify_rules(self):
+        self.assertEqual(classify(90, [89, 89, 89])[0], "manual")
+        auto, why = classify(90, [20, 60, 85, 30])
+        self.assertEqual(auto, "manual")
+        self.assertIn("irregular", why)
+        # rule 2 is exclusive: renewing at exactly 85% of the lifetime is on time, above it is not
+        self.assertEqual(classify(100, [85, 85, 85])[0], "acme-like")
+        self.assertEqual(classify(100, [86, 86, 86])[0], "manual")
+        self.assertEqual(classify(60, [51, 51, 51])[0], "acme-like")
+
+    def test_le_renewed_at_expiry_hits_64_day_cap(self):
+        r = analyze("x.example", series("Let's Encrypt", date(2026, 11, 10), 89, 90), None, TODAY)
+        self.assertEqual((r["automation"], r["verdict"], r["at_risk_on"]), ("manual", "at_risk", "2027-02-10"))
+        self.assertIn("64-day cap", r["rule"])
+
+    def test_cadence_equal_to_cap_fits(self):
+        # manual: 64-day cadence fits the 64-day cap, breaks at the next shorter one (LE 45 days)
+        r = analyze("x.example", series("Let's Encrypt", date(2026, 11, 10), 64, 70), None, TODAY)
+        self.assertEqual(r["automation"], "manual")
+        self.assertIn("45-day cap", r["rule"])
+        self.assertTrue(next(c["fits"] for c in r["caps"] if c["max_days"] == 64))
+        # ACME-like: a fixed 64-day timer still works under the 64-day cap; the 45-day cap breaks it
+        r = analyze("x.example", series("Let's Encrypt", date(2026, 11, 10), 64, 90), None, TODAY)
+        self.assertEqual(r["automation"], "acme-like")
+        [note] = [n for n in r["notes"] if "fixed 64-day timer" in n]
+        self.assertIn("45-day cap on 2028-02-16", note)
+
+    def test_serial_normalisation(self):
+        self.assertEqual(_serial("00:3A:00:7A:A5:99"), _serial("3a007aa599"))
+        certs = parse_ct(load("mixed"))
+        old = certs[1]
+        live = {"issuer": "DigiCert, Inc.", "not_before": old["not_before"], "not_after": old["not_after"],
+                "serial": "00" + old["serial"].upper()}
+        r = analyze("mixed.example", certs, live, TODAY)
+        self.assertNotIn("live certificate not in crt.sh results (crt.sh can lag behind the CT logs, "
+                         "or the certificate covers another name set)", r["notes"])
+        self.assertEqual(r["automation"], "manual")
+
+
+class Truncation(unittest.TestCase):
+    """crt.sh returned only old rows: the CLI asks again for currently valid certs."""
+
+    def run_cli(self, current):
+        old = [e for e in load("le_automated") if e["not_before"] < "2025-12-01"]
+        calls = []
+
+        def fetch(d, current_only=False):
+            calls.append(current_only)
+            return current() if current_only else old
+
+        out = io.StringIO()
+        with mock.patch.object(net, "fetch_ct", side_effect=fetch), \
+             mock.patch.object(net, "fetch_live", return_value={"error": "offline test"}), redirect_stdout(out):
+            main(["le.example", "--json", "--today", "2026-11-20"])
+        return calls, json.loads(out.getvalue())[0]
+
+    def test_second_fetch_merged_and_deduped(self):
+        rows = load("le_automated")
+        calls, r = self.run_cli(lambda: [e for e in rows if e["not_before"] >= "2025-12-01"] + rows[:2])
+        self.assertEqual(calls, [False, True])
+        self.assertEqual((r["certs_seen"], r["verdict"], r["ct_error"]), (12, "ready", None))
+
+    def test_second_fetch_unavailable_keeps_first_rows(self):
+        def down():
+            raise net.CTUnavailable("crt.sh HTTP 502")
+        calls, r = self.run_cli(down)
+        self.assertEqual(calls, [False, True])
+        self.assertEqual(r["certs_seen"], 6)
+        self.assertEqual(r["ct_error"], "current certificates: crt.sh HTTP 502")
 
 
 class Action(unittest.TestCase):

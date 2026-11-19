@@ -5,7 +5,7 @@ Pure analysis lives here (no network); fetching is in certcadence.net.
 import ipaddress
 import re
 import statistics
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 __version__ = "0.1.0"
 
@@ -103,7 +103,7 @@ def classify(lifetime, intervals):
     m = statistics.median(intervals) if intervals else None
     if lifetime >= 180:
         return "manual", f"{lifetime}-day certificates: longer than any ACME default (<= 100 days)"
-    if m is not None and m > 0.85 * lifetime:
+    if m is not None and m * 20 > 17 * lifetime:  # > 85% of lifetime; exactly 85% still counts as on time
         return "manual", f"renewed every ~{m:g} days on {lifetime}-day certs: at or after expiry, not at ~2/3 of lifetime"
     if len(intervals) >= 3 and statistics.median(abs(x - m) for x in intervals) > 0.25 * m:
         return "manual", f"irregular renewal gaps {intervals}"
@@ -124,9 +124,12 @@ def analyze(domain, certs, live, today, ct_error=None):
     if live.get("not_after") and certs and anchor is None:
         r["notes"].append("live certificate not in crt.sh results (crt.sh can lag behind the CT logs, "
                           "or the certificate covers another name set)")
-    anchor = anchor or (certs[-1] if certs else None)
+    if anchor is None and certs:
+        # Without a serial match, only the live issuer's certs may describe the live cert's cadence.
+        pool = [c for c in certs if c["issuer"] == live["issuer"]] if live.get("not_after") else certs
+        anchor = pool[-1] if pool else None
     series = [c for c in certs if anchor and c["issuer"] == anchor["issuer"] and c["names"] == anchor["names"]]
-    if anchor and certs[-1]["not_before"] > anchor["not_before"] and live.get("not_after"):
+    if live.get("not_after") and certs and certs[-1]["not_before"] > live["not_before"]:
         r["notes"].append("a newer certificate is in CT than the one deployed")
     current = ({"issuer": live["issuer"], "not_before": live["not_before"], "not_after": live["not_after"]}
                if live.get("not_after") else anchor)
@@ -151,14 +154,16 @@ def analyze(domain, certs, live, today, ct_error=None):
     m = r["median_renewal_days"]
     if auto == "manual":
         cadence = min(x for x in (m, life) if x)  # a manual process renews at the latest when the cert expires
-        hit = next(((d, days, src) for d, days, src in caps if days < cadence), None)
+        hit = next(((d, days, src) for d, days, src in caps if not _fits(cadence, days)), None)
         r["caps"] = _caps(caps, cadence)
         if hit:
-            r["at_risk_on"] = max(hit[0], current["not_after"].date()).isoformat()
+            # Expected first renewal: one median interval after the current issuance, at the latest at expiry.
+            due = current["not_after"] if m is None else min(current["not_after"], current["not_before"] + timedelta(days=m))
+            r["at_risk_on"] = max(hit[0], due.date()).isoformat()
             r["verdict"] = "at_risk"
             r["rule"] = (f"manual ({why}); a {cadence:g}-day cadence does not fit the {hit[1]}-day cap "
                          f"({hit[2]}, from {hit[0]}); first renewal under it: {r['at_risk_on']} "
-                         f"(later of cap date and current expiry)")
+                         f"(later of cap date and expected next renewal)")
         else:
             r["verdict"] = "ready"
             r["rule"] = f"manual ({why}), but a {cadence:g}-day cadence fits every announced cap"
@@ -166,7 +171,7 @@ def analyze(domain, certs, live, today, ct_error=None):
         r["verdict"] = "ready"
         r["caps"] = _caps(caps, None)
         r["rule"] = f"ACME-like ({why}); ACME clients that use ARI or renew at ~2/3 of lifetime follow the caps"
-        hit = next(((d, days, src) for d, days, src in caps if days <= m), None)
+        hit = next(((d, days, src) for d, days, src in caps if not _fits(m, days)), None)
         if hit:
             r["notes"].append(f"if renewal runs on a fixed {m:g}-day timer (cron, --days), it breaks with the "
                               f"{hit[1]}-day cap on {hit[0]} ({hit[2]})")
@@ -181,4 +186,9 @@ def analyze(domain, certs, live, today, ct_error=None):
 
 def _caps(caps, cadence):
     return [{"date": d.isoformat(), "max_days": days, "source": src,
-             "fits": None if cadence is None else cadence <= days} for d, days, src in caps]
+             "fits": None if cadence is None else _fits(cadence, days)} for d, days, src in caps]
+
+
+def _fits(cadence, cap_days):
+    """A renewal every `cadence` days works under a cap of `cap_days` days (equal fits: renewal at expiry)."""
+    return cadence <= cap_days

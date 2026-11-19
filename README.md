@@ -47,7 +47,7 @@ python.org  AT RISK on 2027-02-14
     html: certcadence.html       # optional; upload it with actions/upload-artifact
 ```
 
-The job fails when any domain is at risk on or before today + `fail-within-days`. Run it on a weekly schedule.
+The job fails when any domain is at risk on or before today + `fail-within-days`. If no domain could be checked at all (every verdict `UNKNOWN`), it prints a warning but does not fail. Run it on a weekly schedule.
 
 ## How the inference works
 
@@ -56,13 +56,13 @@ The job fails when any domain is at risk on or before today + `fail-within-days`
 3. **Live certificate.** A TLS connection to port 443 reads the deployed certificate, which wins over CT for issuer and lifetime.
 4. **Automation guess** (first rule that matches):
    - lifetime >= 180 days: **manual** (no ACME default is that long);
-   - median interval > 85% of lifetime: **manual** (renewed at or after expiry; ACME clients renew at about two thirds);
+   - median interval > 85% of lifetime: **manual** (renewed at or after expiry; ACME clients renew at about two thirds; exactly 85% still counts as on time);
    - 3+ intervals with median absolute deviation > 25% of the median: **manual** (irregular);
    - lifetime <= 100 days with at least one renewal: **ACME-like**;
    - otherwise **unknown**.
 5. **Verdict.**
-   - Manual: cadence = the shorter of median interval and lifetime. The first cap (CA/B Forum, plus Let's Encrypt's if the issuer is Let's Encrypt) shorter than the cadence breaks it. `AT RISK on` = the later of that cap's date and the current certificate's expiry, that is, the first renewal that gets the shorter certificate.
-   - ACME-like: `READY`, with a note naming the cap that would break a *fixed* renewal timer of the same length (cron every 60 days, `--days`). Clients that use ARI or renew at a fraction of the lifetime adapt.
+   - Manual: cadence = the shorter of median interval and lifetime. The first cap (CA/B Forum, plus Let's Encrypt's if the issuer is Let's Encrypt) shorter than the cadence breaks it; a cadence equal to a cap still fits. `AT RISK on` = the expected first renewal under that cap: the later of the cap's date and the expected next renewal (current certificate's issuance + median interval, at the latest its expiry). The date can lie in the past when a renewal is overdue.
+   - ACME-like: `READY`, with a note naming the first cap shorter than a *fixed* renewal timer of the same length (cron every 60 days, `--days`). Clients that use ARI or renew at a fraction of the lifetime adapt.
    - Not enough data: `UNKNOWN`.
 
 ### Limits

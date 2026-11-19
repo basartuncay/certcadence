@@ -24,8 +24,11 @@ def main(argv=None):
 
     raw = list(a.domains)
     if a.file:
-        with open(a.file, encoding="utf-8") as f:
-            raw += [ln.split("#")[0].strip() for ln in f]
+        try:
+            with open(a.file, encoding="utf-8") as f:
+                raw += [ln.split("#")[0].strip() for ln in f]
+        except (OSError, UnicodeDecodeError) as e:
+            p.error(f"--file: {e}")
     try:
         domains = list(dict.fromkeys(normalize_domain(d, a.allow_private) for d in raw if d.strip()))
     except ValueError as e:
@@ -51,9 +54,14 @@ def main(argv=None):
 
     print(json.dumps(results, indent=2) if a.json else report.text(results, a.today))
     if a.html:
-        with open(a.html, "w", encoding="utf-8") as f:
-            f.write(report.html(results, a.today))
+        try:
+            with open(a.html, "w", encoding="utf-8") as f:
+                f.write(report.html(results, a.today))
+        except OSError as e:
+            p.error(f"--html: {e}")
     if a.fail_within is not None:
+        if all(r["verdict"] == "unknown" for r in results):
+            print("warning: no domain could be checked; --fail-within has nothing to judge", file=sys.stderr)
         limit = (a.today + timedelta(days=a.fail_within)).isoformat()
         late = [r["domain"] for r in results if r["verdict"] == "at_risk" and r["at_risk_on"] <= limit]
         if late:
