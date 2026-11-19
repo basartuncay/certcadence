@@ -38,8 +38,6 @@ python.org  AT RISK on 2026-11-16
   live: GlobalSign nv-sa, 2026-01-13 to 2027-02-14
 ```
 (Run on 2026-11-19. The date is in the past: by its own cadence the domain was due to renew on 2026-11-16, and its next certificate can last at most 200 days. The current certificate is valid until 2027-02-14.)
-```
-```
 
 ### GitHub Action
 
