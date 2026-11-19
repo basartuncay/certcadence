@@ -70,7 +70,7 @@ def html(results, today):
     caps = "".join(f"<li><b>{d}</b> &rarr; {n} days <span class=sub>({e(s)})</span></li>"
                    for d, n, s in sorted(CABF_CAPS + LE_CAPS))
     cards = []
-    for r in results:
+    for r in sorted(results, key=lambda r: ["at_risk", "unknown", "ready"].index(r["verdict"])):
         med = r["median_renewal_days"]
         rows = [("Issuer", r["issuer"] or "-"), ("Lifetime", f"{r['lifetime_days']} days" if r["lifetime_days"] else "-"),
                 ("Median renewal", f"{med:g} days" if med else "-"), ("Certificates in CT", r["certs_seen"]),

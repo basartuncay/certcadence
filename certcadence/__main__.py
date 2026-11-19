@@ -37,7 +37,14 @@ def main(argv=None):
     for d in domains:
         certs, err = [], None
         try:
-            certs = parse_ct(net.fetch_ct(d))
+            rows = net.fetch_ct(d)
+            certs = parse_ct(rows, d)
+            # crt.sh caps big result sets and returns the oldest rows; then ask for the valid certs as well.
+            if not certs or certs[-1]["not_after"].date() < a.today:
+                try:
+                    certs = parse_ct(rows + net.fetch_ct(d, current_only=True), d)
+                except net.CTUnavailable as e:
+                    err = f"current certificates: {e}"
         except net.CTUnavailable as e:
             err = str(e)
         results.append(analyze(d, certs, net.fetch_live(d, a.allow_private), a.today, err))

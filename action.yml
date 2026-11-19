@@ -1,0 +1,32 @@
+name: certcadence
+description: Fail when a domain's TLS renewal cadence will not fit the shrinking certificate validity caps within N days.
+inputs:
+  domains:
+    description: Space- or newline-separated bare hostnames
+    default: ""
+  file:
+    description: Path to a file with one domain per line
+    default: ""
+  fail-within-days:
+    description: Fail if any domain is at risk on or before today + this many days
+    default: "30"
+  html:
+    description: Optional path for a static HTML report
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      # Inputs go through env, never into the script text (no expression injection).
+      env:
+        CC_DOMAINS: ${{ inputs.domains }}
+        CC_FILE: ${{ inputs.file }}
+        CC_DAYS: ${{ inputs.fail-within-days }}
+        CC_HTML: ${{ inputs.html }}
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        set -f  # no glob expansion of domain words
+        args=(--fail-within "$CC_DAYS")
+        [ -n "$CC_FILE" ] && args+=(--file "$CC_FILE")
+        [ -n "$CC_HTML" ] && args+=(--html "$CC_HTML")
+        python3 -m certcadence "${args[@]}" -- $CC_DOMAINS

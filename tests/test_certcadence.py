@@ -15,6 +15,7 @@ from certcadence.__main__ import main
 
 FIX = Path(__file__).parent / "fixtures"
 TODAY = date(2026, 11, 20)
+BY_NAME = {"le.example": "le_automated", "manual.example": "digicert_manual", "wild.example": "wildcard"}
 
 
 def load(name):
@@ -30,6 +31,25 @@ class Fixtures(unittest.TestCase):
         rows = load("le_automated")
         self.assertEqual(len(rows), 24)
         self.assertEqual(len(parse_ct(rows)), 12)
+
+    def test_subdomain_certs_filtered_wildcard_kept(self):
+        rows = load("wildcard") + load("le_automated")
+        self.assertEqual(len(parse_ct(rows, "wild.example")), 2)
+        self.assertEqual(len(parse_ct(rows, "www.wild.example")), 2)  # covered by *.wild.example
+        self.assertEqual(len(parse_ct(rows, "other.example")), 0)
+
+    def test_gap_over_400_days_ignored(self):
+        rows = load("digicert_manual")
+        certs = parse_ct(rows)
+        del certs[1]  # missing CT data: 2023-12 -> 2025-11 gap
+        r = analyze("manual.example", certs, None, TODAY)
+        self.assertEqual(r["intervals"], [])
+        self.assertEqual(r["verdict"], "at_risk")  # still manual from the 397-day lifetime
+
+    def test_stale_ct_history_not_used_for_cadence(self):
+        r = analyze("le.example", parse_ct(load("le_automated")), None, date(2028, 6, 1))
+        self.assertEqual((r["intervals"], r["automation"]), ([], "unknown"))
+        self.assertTrue(any("too old" in n for n in r["notes"]))
 
     def test_lets_encrypt_automated_is_ready(self):
         r = run("le_automated")
@@ -151,23 +171,23 @@ class Security(unittest.TestCase):
 class Cli(unittest.TestCase):
     def cli(self, *args):
         out, err = io.StringIO(), io.StringIO()
-        with mock.patch.object(net, "fetch_ct", side_effect=lambda d: load(d.split(".")[0].replace("-", "_"))), \
+        with mock.patch.object(net, "fetch_ct", side_effect=lambda d, current_only=False: load(BY_NAME.get(d, "empty"))), \
              mock.patch.object(net, "fetch_live", return_value={"error": "offline test"}), \
              redirect_stdout(out), redirect_stderr(err):
             code = main(list(args) + ["--today", "2026-11-20"])
         return code, out.getvalue(), err.getvalue()
 
     def test_fail_within(self):
-        self.assertEqual(self.cli("le-automated.example", "--fail-within", "30")[0], 0)
-        code, _, err = self.cli("digicert-manual.example", "le-automated.example", "--fail-within", "30")
+        self.assertEqual(self.cli("le.example", "--fail-within", "30")[0], 0)
+        code, _, err = self.cli("manual.example", "le.example", "--fail-within", "30")
         self.assertEqual(code, 1)
-        self.assertIn("digicert-manual.example", err)
-        self.assertEqual(self.cli("wildcard.example", "--fail-within", "30")[0], 0)  # 2027-03-15 is later
+        self.assertIn("manual.example", err)
+        self.assertEqual(self.cli("wild.example", "--fail-within", "30")[0], 0)  # 2027-03-15 is later
 
     def test_json_and_html(self):
         with tempfile.TemporaryDirectory() as t:
             out = os.path.join(t, "r.html")
-            code, stdout, _ = self.cli("digicert-manual.example", "--json", "--html", out)
+            code, stdout, _ = self.cli("manual.example", "--json", "--html", out)
             self.assertEqual(code, 0)
             self.assertEqual(json.loads(stdout)[0]["verdict"], "at_risk")
             self.assertIn("AT RISK on 2026-12-16", Path(out).read_text())

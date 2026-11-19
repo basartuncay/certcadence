@@ -28,9 +28,10 @@ def cache_dir():
     return os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "certcadence")
 
 
-def fetch_ct(domain, retries=3, timeout=60, sleep=time.sleep, opener=urllib.request.urlopen):
+def fetch_ct(domain, current_only=False, retries=3, timeout=60, sleep=time.sleep, opener=urllib.request.urlopen):
     """crt.sh JSON rows for an already-normalized domain. Raises CTUnavailable after retries."""
-    path = os.path.join(cache_dir(), hashlib.sha256(domain.encode()).hexdigest()[:32] + ".json")
+    key = domain + ("&exclude=expired" if current_only else "")
+    path = os.path.join(cache_dir(), hashlib.sha256(key.encode()).hexdigest()[:32] + ".json")
     try:
         with open(path) as f:
             cached = json.load(f)
@@ -38,7 +39,7 @@ def fetch_ct(domain, retries=3, timeout=60, sleep=time.sleep, opener=urllib.requ
             return cached["entries"]
     except (OSError, ValueError, KeyError, TypeError):
         pass
-    url = CRT_URL.format(urllib.parse.quote(domain, safe=""))
+    url = CRT_URL.format(urllib.parse.quote(domain, safe="")) + ("&exclude=expired" if current_only else "")
     req = urllib.request.Request(url, headers={"User-Agent": f"certcadence/{__version__}", "Accept": "application/json"})
     err = "no attempt"
     for attempt in range(retries):

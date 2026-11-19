@@ -62,8 +62,16 @@ def _serial(s):
     return (s or "").replace(":", "").lower().lstrip("0")
 
 
-def parse_ct(entries):
-    """crt.sh JSON rows -> unique certs (a precert and its final cert share issuer + serial), oldest first."""
+def covers(names, domain):
+    """True if a certificate with these SANs is valid for domain (exact or one-level wildcard)."""
+    return domain in names or ("." in domain and "*." + domain.split(".", 1)[1] in names)
+
+
+def parse_ct(entries, domain=None):
+    """crt.sh JSON rows -> unique certs (a precert and its final cert share issuer + serial), oldest first.
+
+    crt.sh's q= search also returns subdomain certs, so with domain given only certs valid for it are kept.
+    """
     seen = {}
     for e in entries:
         try:
@@ -71,6 +79,8 @@ def parse_ct(entries):
             if key in seen:
                 continue
             names = frozenset(n.strip().lower() for n in (e.get("name_value") or "").split("\n") if n.strip())
+            if domain and not covers(names, domain):
+                continue
             seen[key] = {"issuer": _org(e.get("issuer_name")), "names": names, "serial": key[1],
                          "not_before": _dt(e["not_before"]), "not_after": _dt(e["not_after"])}
         except (KeyError, TypeError, ValueError):
@@ -110,15 +120,21 @@ def analyze(domain, certs, live, today, ct_error=None):
     # The series is the (issuer, name set) group of the deployed cert if CT has it, else the newest one.
     anchor = next((c for c in certs if live.get("serial") and c["serial"] == _serial(live["serial"])), None)
     if live.get("not_after") and certs and anchor is None:
-        r["notes"].append("live certificate not found in crt.sh results for this name (CDN or other name set?)")
+        r["notes"].append("live certificate not in crt.sh results (crt.sh can lag behind the CT logs, "
+                          "or the certificate covers another name set)")
     anchor = anchor or (certs[-1] if certs else None)
     series = [c for c in certs if anchor and c["issuer"] == anchor["issuer"] and c["names"] == anchor["names"]]
     if anchor and certs[-1]["not_before"] > anchor["not_before"] and live.get("not_after"):
         r["notes"].append("a newer certificate is in CT than the one deployed")
     current = ({"issuer": live["issuer"], "not_before": live["not_before"], "not_after": live["not_after"]}
                if live.get("not_after") else anchor)
+    if series and (today - series[-1]["not_before"].date()).days > 400:
+        r["notes"].append(f"CT history for this name set ends {series[-1]['not_before'].date()}; "
+                          "too old to show the current cadence (crt.sh truncates large result sets)")
+        series = []
     starts = [c["not_before"] for c in series]
-    intervals = [d for d in ((b - a).days for a, b in zip(starts, starts[1:])) if d >= 1][-8:]
+    # Same-day reissues are not renewals; a gap over 400 days (longer than any cap) means missing CT data or a lapse.
+    intervals = [d for d in ((b - a).days for a, b in zip(starts, starts[1:])) if 1 <= d <= 400][-8:]
     r["intervals"] = intervals
     r["median_renewal_days"] = statistics.median(intervals) if intervals else None
     if current is None:
