@@ -38,7 +38,20 @@ def cache_dir():
     return os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "certcadence")
 
 
-def fetch_ct(domain, current_only=False, retries=3, timeout=60, sleep=time.sleep, opener=urllib.request.urlopen):
+class _CrtShRedirectsOnly(urllib.request.HTTPRedirectHandler):
+    """A redirect off crt.sh could point at internal hosts (e.g. 169.254.169.254 on CI): refuse it."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        u = urllib.parse.urlsplit(newurl)
+        if u.scheme != "https" or u.hostname != "crt.sh" or u.port not in (None, 443):
+            raise urllib.error.HTTPError(newurl, code, f"refused redirect to {newurl}", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_CrtShRedirectsOnly)
+
+
+def fetch_ct(domain, current_only=False, retries=3, timeout=60, sleep=time.sleep, opener=_OPENER.open):
     """crt.sh JSON rows for an already-normalized domain. Raises CTUnavailable after retries."""
     key = domain + ("&exclude=expired" if current_only else "")
     path = os.path.join(cache_dir(), hashlib.sha256(key.encode()).hexdigest()[:32] + ".json")

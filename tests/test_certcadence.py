@@ -1,3 +1,4 @@
+import http.server
 import io
 import ipaddress
 import json
@@ -5,8 +6,10 @@ import os
 import subprocess
 import tempfile
 import textwrap
+import threading
 import unittest
 import urllib.error
+import urllib.request
 from contextlib import redirect_stdout, redirect_stderr
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -184,6 +187,39 @@ class CrtSh(unittest.TestCase):
 
 
 class Security(unittest.TestCase):
+    def test_redirect_off_crtsh_refused(self):
+        hits = []
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                hits.append(self.path)
+                target = {"/meta": "http://169.254.169.254/latest/meta-data/", "/local": "/landed",
+                          "/http": "http://crt.sh/", "/port": "https://crt.sh:8443/",
+                          "/userinfo": "https://crt.sh@127.0.0.1/"}.get(self.path)
+                self.send_response(302 if target else 200)
+                if target:
+                    self.send_header("Location", target)
+                self.end_headers()
+
+            def log_message(self, *a):
+                pass
+
+        srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            base = f"http://127.0.0.1:{srv.server_address[1]}"
+            for path in ["/meta", "/local", "/http", "/port", "/userinfo"]:
+                with self.assertRaises(urllib.error.HTTPError, msg=path) as cm:
+                    net._OPENER.open(base + path, timeout=5)
+                self.assertIn("refused redirect", str(cm.exception.reason))
+            self.assertNotIn("/landed", hits)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+        ok = net._CrtShRedirectsOnly().redirect_request(
+            urllib.request.Request(base), None, 302, "Found", {}, "https://crt.sh/?q=a.example&output=json")
+        self.assertEqual(ok.full_url, "https://crt.sh/?q=a.example&output=json")
+
     def test_domain_validation(self):
         self.assertEqual(normalize_domain(" Example.COM. "), "example.com")
         self.assertEqual(normalize_domain("bücher.de"), "xn--bcher-kva.de")
