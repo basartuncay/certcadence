@@ -1,0 +1,189 @@
+import io
+import json
+import os
+import tempfile
+import unittest
+import urllib.error
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import date, datetime, timezone
+from pathlib import Path
+from unittest import mock
+
+from certcadence import analyze, normalize_domain, parse_ct
+from certcadence import net, report
+from certcadence.__main__ import main
+
+FIX = Path(__file__).parent / "fixtures"
+TODAY = date(2026, 11, 20)
+
+
+def load(name):
+    return json.loads((FIX / f"{name}.json").read_text())
+
+
+def run(name, live=None):
+    return analyze(name, parse_ct(load(name)), live, TODAY)
+
+
+class Fixtures(unittest.TestCase):
+    def test_precert_and_cert_deduplicated(self):
+        rows = load("le_automated")
+        self.assertEqual(len(rows), 24)
+        self.assertEqual(len(parse_ct(rows)), 12)
+
+    def test_lets_encrypt_automated_is_ready(self):
+        r = run("le_automated")
+        self.assertEqual((r["automation"], r["verdict"], r["lifetime_days"]), ("acme-like", "ready", 90))
+        self.assertEqual(r["median_renewal_days"], 60)
+        self.assertEqual(r["issuer"], "Let's Encrypt")
+        self.assertTrue(any("fixed 60-day timer" in n and "2028-02-16" in n for n in r["notes"]))
+
+    def test_one_year_manual_digicert_at_risk(self):
+        r = run("digicert_manual")
+        self.assertEqual((r["automation"], r["verdict"]), ("manual", "at_risk"))
+        self.assertEqual(r["issuer"], "DigiCert, Inc.")
+        self.assertEqual(r["lifetime_days"], 397)
+        # cap hit 2026-03-15 is past; first renewal under it is the current expiry
+        self.assertEqual(r["at_risk_on"], "2026-12-16")
+        self.assertIn("200-day cap", r["rule"])
+        self.assertEqual([c["fits"] for c in r["caps"]], [False, False, False])
+
+    def test_mixed_uses_newest_series(self):
+        r = run("mixed")
+        self.assertEqual((r["issuer"], r["automation"], r["verdict"]), ("Let's Encrypt", "acme-like", "ready"))
+        self.assertEqual(r["certs_seen"], 6)
+
+    def test_wildcard_200_day_cert_hits_100_day_cap(self):
+        r = run("wildcard")
+        self.assertEqual((r["lifetime_days"], r["verdict"], r["at_risk_on"]), (199, "at_risk", "2027-03-15"))
+
+    def test_empty_ct_is_unknown(self):
+        r = run("empty")
+        self.assertEqual((r["verdict"], r["issuer"]), ("unknown", None))
+
+    def test_live_cert_selects_series_and_overrides_current(self):
+        certs = parse_ct(load("mixed"))
+        old = certs[1]  # a DigiCert cert still deployed although LE certs exist
+        live = {"issuer": "DigiCert, Inc.", "not_before": old["not_before"], "not_after": old["not_after"],
+                "serial": old["serial"].upper()}
+        r = analyze("mixed.example", certs, live, TODAY)
+        self.assertEqual((r["automation"], r["issuer"]), ("manual", "DigiCert, Inc."))
+        self.assertIn("a newer certificate is in CT than the one deployed", r["notes"])
+        self.assertTrue(any("expired" in n for n in r["notes"]))
+
+
+class CrtSh(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.env = mock.patch.dict(os.environ, {"XDG_CACHE_HOME": self.tmp.name})
+        self.env.start()
+
+    def tearDown(self):
+        self.env.stop()
+        self.tmp.cleanup()
+
+    def test_5xx_retries_with_backoff_then_unavailable(self):
+        calls, sleeps = [], []
+
+        def opener(req, timeout):
+            calls.append(req.full_url)
+            raise urllib.error.HTTPError(req.full_url, 502, "Bad Gateway", {}, None)
+
+        with self.assertRaises(net.CTUnavailable) as cm:
+            net.fetch_ct("example.com", opener=opener, sleep=sleeps.append)
+        self.assertIn("502", str(cm.exception))
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(calls[0], "https://crt.sh/?q=example.com&output=json")
+        self.assertIn(6.0, sleeps)
+        self.assertIn(12.0, sleeps)
+
+    def test_5xx_domain_still_gets_a_result(self):
+        r = analyze("example.com", [], None, TODAY, ct_error="crt.sh HTTP 503")
+        self.assertEqual((r["verdict"], r["ct_error"]), ("unknown", "crt.sh HTTP 503"))
+
+    def test_success_is_cached(self):
+        body = json.dumps(load("le_automated")).encode()
+        n = []
+
+        def opener(req, timeout):
+            n.append(1)
+            return io.BytesIO(body)
+
+        a = net.fetch_ct("le.example", opener=opener, sleep=lambda s: None)
+        b = net.fetch_ct("le.example", opener=opener, sleep=lambda s: None)
+        self.assertEqual(a, b)
+        self.assertEqual(len(n), 1)
+
+    def test_outage_html_page_is_handled(self):
+        with self.assertRaises(net.CTUnavailable):
+            net.fetch_ct("x.example", opener=lambda req, timeout: io.BytesIO(b"<html>busy</html>"),
+                         sleep=lambda s: None)
+
+
+class Security(unittest.TestCase):
+    def test_domain_validation(self):
+        self.assertEqual(normalize_domain(" Example.COM. "), "example.com")
+        self.assertEqual(normalize_domain("bücher.de"), "xn--bcher-kva.de")
+        for bad in ["https://example.com", "example.com/path", "example.com:443", "*.example.com",
+                    "a&output=json.com", "example.com?x=1", "localhost", "-a.com", "a..com", "a b.com", "", "x" * 300 + ".com"]:
+            with self.assertRaises(ValueError, msg=bad):
+                normalize_domain(bad)
+
+    def test_ip_refused_unless_allowed(self):
+        with self.assertRaises(ValueError):
+            normalize_domain("10.0.0.1")
+        self.assertEqual(normalize_domain("10.0.0.1", allow_private=True), "10.0.0.1")
+
+    def test_private_resolution_refused(self):
+        self.assertIn("non-public", net.fetch_live("localhost")["error"])
+
+    def test_html_escapes_everything(self):
+        r = analyze("evil.example", [], None, TODAY)
+        r.update(issuer='<script>alert(1)</script>', notes=['"><img src=x onerror=1>'])
+        page = report.html([r], TODAY)
+        self.assertNotIn("<script>alert", page)
+        self.assertNotIn("<img", page)
+        self.assertIn("&lt;script&gt;", page)
+        self.assertNotIn("http://", page.replace("https://", ""))  # no external requests
+        self.assertNotIn("<script", page)
+
+
+class Cli(unittest.TestCase):
+    def cli(self, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(net, "fetch_ct", side_effect=lambda d: load(d.split(".")[0].replace("-", "_"))), \
+             mock.patch.object(net, "fetch_live", return_value={"error": "offline test"}), \
+             redirect_stdout(out), redirect_stderr(err):
+            code = main(list(args) + ["--today", "2026-11-20"])
+        return code, out.getvalue(), err.getvalue()
+
+    def test_fail_within(self):
+        self.assertEqual(self.cli("le-automated.example", "--fail-within", "30")[0], 0)
+        code, _, err = self.cli("digicert-manual.example", "le-automated.example", "--fail-within", "30")
+        self.assertEqual(code, 1)
+        self.assertIn("digicert-manual.example", err)
+        self.assertEqual(self.cli("wildcard.example", "--fail-within", "30")[0], 0)  # 2027-03-15 is later
+
+    def test_json_and_html(self):
+        with tempfile.TemporaryDirectory() as t:
+            out = os.path.join(t, "r.html")
+            code, stdout, _ = self.cli("digicert-manual.example", "--json", "--html", out)
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(stdout)[0]["verdict"], "at_risk")
+            self.assertIn("AT RISK on 2026-12-16", Path(out).read_text())
+
+    def test_file_input_and_bad_domain(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+            f.write("# my domains\nempty.example\n\n")
+        try:
+            code, out, _ = self.cli("--file", f.name)
+            self.assertIn("empty.example  UNKNOWN", out)
+        finally:
+            os.unlink(f.name)
+        with self.assertRaises(SystemExit) as cm:
+            self.cli("https://evil.example/")
+        self.assertEqual(cm.exception.code, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

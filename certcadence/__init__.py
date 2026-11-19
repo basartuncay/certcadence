@@ -1,0 +1,166 @@
+"""certcadence: will your TLS renewals survive the shrinking certificate lifetime caps?
+
+Pure analysis lives here (no network); fetching is in certcadence.net.
+"""
+import ipaddress
+import re
+import statistics
+from datetime import date, datetime, timezone
+
+__version__ = "0.1.0"
+
+# TLS Baseline Requirements 6.3.2 (CA/B Forum ballot SC-081v3). Before 2026-03-15 the cap was 398 days.
+CABF_CAPS = [
+    (date(2026, 3, 15), 200, "CA/B Forum SC-081"),
+    (date(2027, 3, 15), 100, "CA/B Forum SC-081"),
+    (date(2029, 3, 15), 47, "CA/B Forum SC-081"),
+]
+# Let's Encrypt default (classic profile) lifetime, see docs/sources.md.
+LE_CAPS = [
+    (date(2027, 2, 10), 64, "Let's Encrypt default"),
+    (date(2028, 2, 16), 45, "Let's Encrypt default"),
+]
+
+_LABEL = re.compile(r"^(?!-)[a-z0-9-]{1,63}(?<!-)$")
+
+
+def normalize_domain(raw, allow_private=False):
+    """Return the ASCII (IDNA) form of a bare hostname, or raise ValueError.
+
+    Trust boundary: the result goes into the crt.sh query and a TLS connect, so
+    anything that is not a plain hostname (URL, port, path, wildcard, query) is refused.
+    """
+    s = raw.strip().rstrip(".").lower()
+    try:
+        ip = ipaddress.ip_address(s)
+    except ValueError:
+        ip = None
+    if ip is not None:
+        if allow_private:
+            return str(ip)
+        raise ValueError(f"{raw!r}: IP addresses are refused (use --allow-private)")
+    try:
+        s = s.encode("idna").decode("ascii")
+    except UnicodeError:
+        raise ValueError(f"{raw!r} is not a valid domain name") from None
+    labels = s.split(".")
+    if len(s) > 253 or len(labels) < 2 or not all(_LABEL.match(x) for x in labels):
+        raise ValueError(f"{raw!r} is not a domain name (give a bare hostname: no URL, port, path or wildcard)")
+    return s
+
+
+def _dt(s):
+    return datetime.fromisoformat(s).replace(tzinfo=timezone.utc)
+
+
+def _org(issuer_name):
+    m = re.search(r'(?:^|,\s*)O=(?:"([^"]*)"|([^,]*))', issuer_name or "")
+    return ((m.group(1) or m.group(2)) if m else "").strip() or (issuer_name or "unknown")
+
+
+def _serial(s):
+    return (s or "").replace(":", "").lower().lstrip("0")
+
+
+def parse_ct(entries):
+    """crt.sh JSON rows -> unique certs (a precert and its final cert share issuer + serial), oldest first."""
+    seen = {}
+    for e in entries:
+        try:
+            key = (e.get("issuer_ca_id"), _serial(e.get("serial_number")))
+            if key in seen:
+                continue
+            names = frozenset(n.strip().lower() for n in (e.get("name_value") or "").split("\n") if n.strip())
+            seen[key] = {"issuer": _org(e.get("issuer_name")), "names": names, "serial": key[1],
+                         "not_before": _dt(e["not_before"]), "not_after": _dt(e["not_after"])}
+        except (KeyError, TypeError, ValueError):
+            continue  # skip malformed rows rather than fail the whole domain
+    return sorted(seen.values(), key=lambda c: c["not_before"])
+
+
+def lifetime_days(c):
+    return round((c["not_after"] - c["not_before"]).total_seconds() / 86400)
+
+
+def caps_for(issuer):
+    return sorted(CABF_CAPS + (LE_CAPS if "let's encrypt" in (issuer or "").lower() else []))
+
+
+def classify(lifetime, intervals):
+    """(automation, reason). intervals are days between consecutive issuances of one series."""
+    m = statistics.median(intervals) if intervals else None
+    if lifetime >= 180:
+        return "manual", f"{lifetime}-day certificates: longer than any ACME default (<= 100 days)"
+    if m is not None and m > 0.85 * lifetime:
+        return "manual", f"renewed every ~{m:g} days on {lifetime}-day certs: at or after expiry, not at ~2/3 of lifetime"
+    if len(intervals) >= 3 and statistics.median(abs(x - m) for x in intervals) > 0.25 * m:
+        return "manual", f"irregular renewal gaps {intervals}"
+    if lifetime <= 100 and intervals:
+        return "acme-like", f"{lifetime}-day certs renewed every ~{m:g} days"
+    if intervals:
+        return "unknown", f"{lifetime}-day certs: neither an ACME default nor a long-lived manual cert"
+    return "unknown", "only one certificate in the series: too little history"
+
+
+def analyze(domain, certs, live, today, ct_error=None):
+    """Verdict for one domain. certs: parse_ct() output; live: net.fetch_live() output or None."""
+    live = live or {}
+    r = {"domain": domain, "certs_seen": len(certs), "ct_error": ct_error, "notes": [],
+         "live": {k: (v.isoformat() if isinstance(v, datetime) else v) for k, v in live.items()}}
+    # The series is the (issuer, name set) group of the deployed cert if CT has it, else the newest one.
+    anchor = next((c for c in certs if live.get("serial") and c["serial"] == _serial(live["serial"])), None)
+    if live.get("not_after") and certs and anchor is None:
+        r["notes"].append("live certificate not found in crt.sh results for this name (CDN or other name set?)")
+    anchor = anchor or (certs[-1] if certs else None)
+    series = [c for c in certs if anchor and c["issuer"] == anchor["issuer"] and c["names"] == anchor["names"]]
+    if anchor and certs[-1]["not_before"] > anchor["not_before"] and live.get("not_after"):
+        r["notes"].append("a newer certificate is in CT than the one deployed")
+    current = ({"issuer": live["issuer"], "not_before": live["not_before"], "not_after": live["not_after"]}
+               if live.get("not_after") else anchor)
+    starts = [c["not_before"] for c in series]
+    intervals = [d for d in ((b - a).days for a, b in zip(starts, starts[1:])) if d >= 1][-8:]
+    r["intervals"] = intervals
+    r["median_renewal_days"] = statistics.median(intervals) if intervals else None
+    if current is None:
+        r.update(issuer=None, lifetime_days=None, automation="unknown", verdict="unknown", at_risk_on=None,
+                 rule="no certificate found (CT empty or unavailable, live TLS failed)", caps=_caps(CABF_CAPS, None))
+        return r
+    life = lifetime_days(current)
+    auto, why = classify(life, intervals)
+    r.update(issuer=current["issuer"], lifetime_days=life, not_after=current["not_after"].date().isoformat(),
+             automation=auto, at_risk_on=None)
+    caps = caps_for(current["issuer"])
+    m = r["median_renewal_days"]
+    if auto == "manual":
+        cadence = min(x for x in (m, life) if x)  # a manual process renews at the latest when the cert expires
+        hit = next(((d, days, src) for d, days, src in caps if days < cadence), None)
+        r["caps"] = _caps(caps, cadence)
+        if hit:
+            r["at_risk_on"] = max(hit[0], current["not_after"].date()).isoformat()
+            r["verdict"] = "at_risk"
+            r["rule"] = (f"manual ({why}); a {cadence:g}-day cadence does not fit the {hit[1]}-day cap "
+                         f"({hit[2]}, from {hit[0]}); first renewal under it: {r['at_risk_on']} "
+                         f"(later of cap date and current expiry)")
+        else:
+            r["verdict"] = "ready"
+            r["rule"] = f"manual ({why}), but a {cadence:g}-day cadence fits every announced cap"
+    elif auto == "acme-like":
+        r["verdict"] = "ready"
+        r["caps"] = _caps(caps, None)
+        r["rule"] = f"ACME-like ({why}); ACME clients that use ARI or renew at ~2/3 of lifetime follow the caps"
+        hit = next(((d, days, src) for d, days, src in caps if days <= m), None)
+        if hit:
+            r["notes"].append(f"if renewal runs on a fixed {m:g}-day timer (cron, --days), it breaks with the "
+                              f"{hit[1]}-day cap on {hit[0]} ({hit[2]})")
+    else:
+        r["verdict"] = "unknown"
+        r["caps"] = _caps(caps, None)
+        r["rule"] = f"{why}; {life}-day lifetime"
+    if current["not_after"].date() < today:
+        r["notes"].append(f"current certificate expired on {current['not_after'].date()}")
+    return r
+
+
+def _caps(caps, cadence):
+    return [{"date": d.isoformat(), "max_days": days, "source": src,
+             "fits": None if cadence is None else cadence <= days} for d, days, src in caps]

@@ -1,0 +1,59 @@
+import argparse
+import json
+import sys
+from datetime import date, datetime, timedelta, timezone
+
+from . import analyze, normalize_domain, parse_ct
+from . import net, report
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="certcadence", description=(
+        "Infer how each domain renews its TLS certificate (Certificate Transparency via crt.sh + the live cert) "
+        "and when the shrinking validity caps break that cadence."))
+    p.add_argument("domains", nargs="*", help="bare hostnames, e.g. example.com")
+    p.add_argument("--file", help="file with one domain per line (# comments allowed)")
+    p.add_argument("--json", action="store_true", help="print JSON instead of text")
+    p.add_argument("--html", metavar="OUT", help="also write a static HTML report")
+    p.add_argument("--today", type=date.fromisoformat, default=datetime.now(timezone.utc).date(),
+                   help="evaluate as of this date (YYYY-MM-DD)")
+    p.add_argument("--fail-within", type=int, metavar="DAYS",
+                   help="exit 1 if any domain is at risk on or before today + DAYS")
+    p.add_argument("--allow-private", action="store_true", help="allow IPs and hosts resolving to private addresses")
+    a = p.parse_args(argv)
+
+    raw = list(a.domains)
+    if a.file:
+        with open(a.file, encoding="utf-8") as f:
+            raw += [ln.split("#")[0].strip() for ln in f]
+    try:
+        domains = list(dict.fromkeys(normalize_domain(d, a.allow_private) for d in raw if d.strip()))
+    except ValueError as e:
+        p.error(str(e))
+    if not domains:
+        p.error("give at least one domain")
+
+    results = []
+    for d in domains:
+        certs, err = [], None
+        try:
+            certs = parse_ct(net.fetch_ct(d))
+        except net.CTUnavailable as e:
+            err = str(e)
+        results.append(analyze(d, certs, net.fetch_live(d, a.allow_private), a.today, err))
+
+    print(json.dumps(results, indent=2) if a.json else report.text(results, a.today))
+    if a.html:
+        with open(a.html, "w", encoding="utf-8") as f:
+            f.write(report.html(results, a.today))
+    if a.fail_within is not None:
+        limit = (a.today + timedelta(days=a.fail_within)).isoformat()
+        late = [r["domain"] for r in results if r["verdict"] == "at_risk" and r["at_risk_on"] <= limit]
+        if late:
+            print(f"at risk within {a.fail_within} days: {', '.join(late)}", file=sys.stderr)
+            return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

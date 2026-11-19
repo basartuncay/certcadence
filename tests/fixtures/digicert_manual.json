@@ -1,0 +1,74 @@
+[
+ {
+  "issuer_ca_id": 95,
+  "issuer_name": "C=US, O=\"DigiCert, Inc.\", CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "common_name": "manual.example",
+  "name_value": "manual.example\nwww.manual.example",
+  "id": 10130,
+  "entry_timestamp": "2023-12-01T00:00:00.123",
+  "not_before": "2023-12-01T00:00:00",
+  "not_after": "2024-12-31T23:59:59",
+  "serial_number": "3a007a67bb",
+  "result_count": 2
+ },
+ {
+  "issuer_ca_id": 95,
+  "issuer_name": "C=US, O=\"DigiCert, Inc.\", CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "common_name": "manual.example",
+  "name_value": "manual.example\nwww.manual.example",
+  "id": 10131,
+  "entry_timestamp": "2023-12-01T00:00:00.123",
+  "not_before": "2023-12-01T00:00:00",
+  "not_after": "2024-12-31T23:59:59",
+  "serial_number": "3a007a67bb",
+  "result_count": 2
+ },
+ {
+  "issuer_ca_id": 95,
+  "issuer_name": "C=US, O=\"DigiCert, Inc.\", CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "common_name": "manual.example",
+  "name_value": "manual.example\nwww.manual.example",
+  "id": 10140,
+  "entry_timestamp": "2024-11-20T00:00:00.123",
+  "not_before": "2024-11-20T00:00:00",
+  "not_after": "2025-12-21T23:59:59",
+  "serial_number": "3a007a86aa",
+  "result_count": 2
+ },
+ {
+  "issuer_ca_id": 95,
+  "issuer_name": "C=US, O=\"DigiCert, Inc.\", CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "common_name": "manual.example",
+  "name_value": "manual.example\nwww.manual.example",
+  "id": 10141,
+  "entry_timestamp": "2024-11-20T00:00:00.123",
+  "not_before": "2024-11-20T00:00:00",
+  "not_after": "2025-12-21T23:59:59",
+  "serial_number": "3a007a86aa",
+  "result_count": 2
+ },
+ {
+  "issuer_ca_id": 95,
+  "issuer_name": "C=US, O=\"DigiCert, Inc.\", CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "common_name": "manual.example",
+  "name_value": "manual.example\nwww.manual.example",
+  "id": 10150,
+  "entry_timestamp": "2025-11-15T00:00:00.123",
+  "not_before": "2025-11-15T00:00:00",
+  "not_after": "2026-12-16T23:59:59",
+  "serial_number": "3a007aa599",
+  "result_count": 2
+ },
+ {
+  "issuer_ca_id": 95,
+  "issuer_name": "C=US, O=\"DigiCert, Inc.\", CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "common_name": "manual.example",
+  "name_value": "manual.example\nwww.manual.example",
+  "id": 10151,
+  "entry_timestamp": "2025-11-15T00:00:00.123",
+  "not_before": "2025-11-15T00:00:00",
+  "not_after": "2026-12-16T23:59:59",
+  "serial_number": "3a007aa599",
+  "result_count": 2
+ }
+]

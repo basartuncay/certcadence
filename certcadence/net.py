@@ -1,0 +1,113 @@
+"""Network: crt.sh (Certificate Transparency) and the live TLS certificate. Nothing else is contacted."""
+import hashlib
+import ipaddress
+import json
+import os
+import socket
+import ssl
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+from . import __version__
+
+CRT_URL = "https://crt.sh/?q={}&output=json"
+MIN_GAP = 3.0  # seconds between crt.sh requests (be polite: it is a free community service)
+CACHE_TTL = 24 * 3600
+MAX_BYTES = 32 * 1024 * 1024
+_last = [0.0]
+
+
+class CTUnavailable(Exception):
+    pass
+
+
+def cache_dir():
+    return os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "certcadence")
+
+
+def fetch_ct(domain, retries=3, timeout=60, sleep=time.sleep, opener=urllib.request.urlopen):
+    """crt.sh JSON rows for an already-normalized domain. Raises CTUnavailable after retries."""
+    path = os.path.join(cache_dir(), hashlib.sha256(domain.encode()).hexdigest()[:32] + ".json")
+    try:
+        with open(path) as f:
+            cached = json.load(f)
+        if time.time() - cached["fetched"] < CACHE_TTL:
+            return cached["entries"]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    url = CRT_URL.format(urllib.parse.quote(domain, safe=""))
+    req = urllib.request.Request(url, headers={"User-Agent": f"certcadence/{__version__}", "Accept": "application/json"})
+    err = "no attempt"
+    for attempt in range(retries):
+        wait = _last[0] + MIN_GAP - time.monotonic()
+        if wait > 0:
+            sleep(wait)
+        _last[0] = time.monotonic()
+        try:
+            with opener(req, timeout=timeout) as resp:
+                body = resp.read(MAX_BYTES + 1)
+            if len(body) > MAX_BYTES:
+                raise CTUnavailable("crt.sh response too large (very many certificates); using the live certificate only")
+            entries = json.loads(body or b"[]")
+            if not isinstance(entries, list):
+                raise ValueError("unexpected JSON shape")
+            _write_cache(path, entries)
+            return entries
+        except urllib.error.HTTPError as e:
+            err = f"crt.sh HTTP {e.code}"
+            if e.code < 500 and e.code != 429:
+                break
+        except (OSError, ValueError) as e:  # URLError, timeouts, resets and non-JSON outage pages
+            err = f"crt.sh unavailable: {e}"
+        if attempt < retries - 1:
+            sleep(MIN_GAP * 2 ** (attempt + 1))
+    raise CTUnavailable(err)
+
+
+def _write_cache(path, entries):
+    try:
+        os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump({"fetched": time.time(), "entries": entries}, f)
+        os.replace(tmp, path)
+    except OSError:
+        pass  # caching is best effort
+
+
+def _when(s):
+    return datetime.fromtimestamp(ssl.cert_time_to_seconds(s), timezone.utc)
+
+
+def fetch_live(domain, allow_private=False, timeout=10, port=443):
+    """The certificate the host serves now. Connects only to addresses we vetted (no DNS rebinding)."""
+    try:
+        infos = socket.getaddrinfo(domain, port, type=socket.SOCK_STREAM)
+    except OSError as e:
+        return {"error": f"DNS lookup failed: {e}"}
+    if not allow_private:
+        for info in infos:
+            addr = info[4][0].split("%")[0]
+            if not ipaddress.ip_address(addr).is_global:
+                return {"error": f"refused: resolves to non-public address {addr} (use --allow-private)"}
+    ctx = ssl.create_default_context()
+    err = None
+    for family, _, _, _, sockaddr in infos:
+        try:
+            with socket.socket(family, socket.SOCK_STREAM) as s:
+                s.settimeout(timeout)
+                s.connect(sockaddr)
+                with ctx.wrap_socket(s, server_hostname=domain) as t:
+                    c = t.getpeercert()
+            issuer = dict(x[0] for x in c.get("issuer", ()))
+            return {"issuer": issuer.get("organizationName") or issuer.get("commonName", "unknown"),
+                    "not_before": _when(c["notBefore"]), "not_after": _when(c["notAfter"]),
+                    "serial": c.get("serialNumber", "")}
+        except ssl.SSLCertVerificationError as e:
+            return {"error": f"TLS verification failed: {e.verify_message}"}
+        except (OSError, KeyError, ValueError) as e:
+            err = e
+    return {"error": f"TLS connect failed: {err}"}
