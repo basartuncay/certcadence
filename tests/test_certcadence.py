@@ -102,6 +102,19 @@ class Fixtures(unittest.TestCase):
         self.assertTrue(any("expired" in n for n in r["notes"]))
 
 
+    def test_kit_edu_series_spans_sources_and_san_changes(self):
+        # Real CT rows (crt.sh, crt.sh &exclude=expired, Cert Spotter). crt.sh lists only the SANs matching the
+        # query (4 for 06a478...), Cert Spotter all 18 for 06c2d6...; grouping by exact name set split them.
+        certs = parse_ct(load("kit_edu"), "kit.edu")
+        live = {"issuer": "Let's Encrypt", "serial": "06C2D647D0BEDF4D3CFBD66D651893A11CE2",
+                "not_before": datetime(2026, 10, 30, 23, 6, 14, tzinfo=timezone.utc),
+                "not_after": datetime(2027, 1, 28, 23, 6, 13, tzinfo=timezone.utc)}
+        r = analyze("kit.edu", certs, live, TODAY)
+        # the 2019 LE certs (2-day reissue) lie before a 7-year gap and do not count
+        self.assertEqual((r["intervals"], r["automation"], r["verdict"]), ([60], "acme-like", "ready"))
+        self.assertEqual(analyze("kit.edu", certs, None, TODAY)["intervals"], [60])
+
+
 class CrtSh(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

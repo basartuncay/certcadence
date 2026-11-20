@@ -119,7 +119,9 @@ def analyze(domain, certs, live, today, ct_error=None):
     live = live or {}
     r = {"domain": domain, "certs_seen": len(certs), "ct_error": ct_error, "notes": [],
          "live": {k: (v.isoformat() if isinstance(v, datetime) else v) for k, v in live.items()}}
-    # The series is the (issuer, name set) group of the deployed cert if CT has it, else the newest one.
+    # The series is the issuer group of the deployed cert if CT has it, else the newest one. Not the exact name set:
+    # crt.sh lists only the SANs matching the query, Cert Spotter all of them, and SANs change across renewals.
+    # parse_ct(rows, domain) already keeps only certs valid for the domain.
     anchor = next((c for c in certs if live.get("serial") and c["serial"] == _serial(live["serial"])), None)
     if live.get("not_after") and certs and anchor is None:
         r["notes"].append("live certificate not in crt.sh results (crt.sh can lag behind the CT logs, "
@@ -128,18 +130,21 @@ def analyze(domain, certs, live, today, ct_error=None):
         # Without a serial match, only the live issuer's certs may describe the live cert's cadence.
         pool = [c for c in certs if c["issuer"] == live["issuer"]] if live.get("not_after") else certs
         anchor = pool[-1] if pool else None
-    series = [c for c in certs if anchor and c["issuer"] == anchor["issuer"] and c["names"] == anchor["names"]]
+    series = [c for c in certs if anchor and c["issuer"] == anchor["issuer"]]
     if live.get("not_after") and certs and certs[-1]["not_before"] > live["not_before"]:
         r["notes"].append("a newer certificate is in CT than the one deployed")
     current = ({"issuer": live["issuer"], "not_before": live["not_before"], "not_after": live["not_after"]}
                if live.get("not_after") else anchor)
     if series and (today - series[-1]["not_before"].date()).days > 400:
-        r["notes"].append(f"CT history for this name set ends {series[-1]['not_before'].date()}; "
+        r["notes"].append(f"CT history for this issuer ends {series[-1]['not_before'].date()}; "
                           "too old to show the current cadence (crt.sh truncates large result sets)")
         series = []
     starts = [c["not_before"] for c in series]
-    # Same-day reissues are not renewals; a gap over 400 days (longer than any cap) means missing CT data or a lapse.
-    intervals = [d for d in ((b - a).days for a, b in zip(starts, starts[1:])) if 1 <= d <= 400][-8:]
+    gaps = [(b - a).days for a, b in zip(starts, starts[1:])]
+    # A gap over 400 days (longer than any cap) means missing CT data or a lapse: only what follows the last one
+    # describes today's cadence. Same-day reissues are not renewals.
+    gaps = gaps[max((i + 1 for i, d in enumerate(gaps) if d > 400), default=0):]
+    intervals = [d for d in gaps if d >= 1][-8:]
     r["intervals"] = intervals
     r["median_renewal_days"] = statistics.median(intervals) if intervals else None
     if current is None:

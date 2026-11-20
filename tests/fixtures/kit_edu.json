@@ -1,0 +1,65 @@
+[
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+  "name_value": "bewerbung.studium.kit.edu\nkit.edu\nwww.cio.kit.edu\nwww.forschung.kit.edu\nwww.hiu.kit.edu\nwww.kit.edu\nwww.nanomikro.kit.edu\nwww.research.kit.edu\nwww.zib.kit.edu",
+  "serial_number": "037cfc3440ba100b213129df71fe2712ac6f",
+  "not_before": "2019-03-04T13:09:31",
+  "not_after": "2019-06-02T13:09:31"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+  "name_value": "bewerbung.studium.kit.edu\nkit.edu\nwww.cio.kit.edu\nwww.forschung.kit.edu\nwww.hiu.kit.edu\nwww.kit.edu\nwww.nanomikro.kit.edu\nwww.research.kit.edu\nwww.zib.kit.edu",
+  "serial_number": "037cfc3440ba100b213129df71fe2712ac6f",
+  "not_before": "2019-03-04T13:09:31",
+  "not_after": "2019-06-02T13:09:31"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+  "name_value": "bewerbung.studium.kit.edu\nkit.edu\nwww.cio.kit.edu\nwww.forschung.kit.edu\nwww.hiu.kit.edu\nwww.kit.edu\nwww.nanomikro.kit.edu\nwww.research.kit.edu\nwww.zib.kit.edu",
+  "serial_number": "03cb1202c864ba40e73802eea280b6129d68",
+  "not_before": "2019-03-02T01:37:51",
+  "not_after": "2019-05-31T01:37:51"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+  "name_value": "bewerbung.studium.kit.edu\nkit.edu\nwww.cio.kit.edu\nwww.forschung.kit.edu\nwww.hiu.kit.edu\nwww.kit.edu\nwww.nanomikro.kit.edu\nwww.research.kit.edu\nwww.zib.kit.edu",
+  "serial_number": "03cb1202c864ba40e73802eea280b6129d68",
+  "not_before": "2019-03-02T01:37:51",
+  "not_after": "2019-05-31T01:37:51"
+ },
+ {
+  "issuer_name": "C=DE, ST=Baden-Wuerttemberg, L=Karlsruhe, O=Karlsruhe Institute of Technology, OU=Steinbuch Centre for Computing, CN=KIT-CA, emailAddress=ca@kit.edu",
+  "name_value": "kit.edu\nwww.kit.edu",
+  "serial_number": "197e9f202567fe",
+  "not_before": "2015-05-22T12:31:13",
+  "not_after": "2018-05-21T12:31:13"
+ },
+ {
+  "issuer_name": "C=DE, ST=Baden-Wuerttemberg, L=Karlsruhe, O=Karlsruhe Institute of Technology, OU=Steinbuch Centre for Computing, CN=KIT-CA, emailAddress=ca@kit.edu",
+  "name_value": "jabber1.scc.kit.edu\nkit.edu\npartner.kit.edu\nstudent.kit.edu\nsysmail.kit.edu",
+  "serial_number": "1763a16c43e39a",
+  "not_before": "2014-04-08T16:29:17",
+  "not_after": "2017-04-07T16:29:17"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=YR2",
+  "name_value": "kit.edu\nwww.cio.kit.edu\nwww.hiu.kit.edu\nwww.kit.edu",
+  "serial_number": "06a47832dcd75754a0b3eeacd7384a5e9665",
+  "not_before": "2026-08-31T00:22:59",
+  "not_after": "2026-11-29T00:22:58"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=YR2",
+  "name_value": "kit.edu\nwww.cio.kit.edu\nwww.fzk.de\nwww.hiu.kit.edu\nwww.informatikom.de\nwww.kit.edu\nwww.kitedu.com\nwww.science-for-impact.com\nwww.scienceforimpact.de\nwww.th-karlsruhe.de\nwww.uka.eu\nwww.uni-karlsruhe.com\nwww.uni-karlsruhe.de\nwww.uni-karlsruhe.eu\nwww.uni-karlsruhe.net\nwww.uni-karlsruhe.org\nwww.unikarlsruhe.de\nwww.universitaet-karlsruhe.de",
+  "serial_number": "06a47832dcd75754a0b3eeacd7384a5e9665",
+  "not_before": "2026-08-31T00:22:59",
+  "not_after": "2026-11-29T00:22:58"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=YR2",
+  "name_value": "kit.edu\nwww.cio.kit.edu\nwww.fzk.de\nwww.hiu.kit.edu\nwww.informatikom.de\nwww.kit.edu\nwww.kitedu.com\nwww.science-for-impact.com\nwww.scienceforimpact.de\nwww.th-karlsruhe.de\nwww.uka.eu\nwww.uni-karlsruhe.com\nwww.uni-karlsruhe.de\nwww.uni-karlsruhe.eu\nwww.uni-karlsruhe.net\nwww.uni-karlsruhe.org\nwww.unikarlsruhe.de\nwww.universitaet-karlsruhe.de",
+  "serial_number": "06c2d647d0bedf4d3cfbd66d651893a11ce2",
+  "not_before": "2026-10-30T23:06:14",
+  "not_after": "2027-01-28T23:06:13"
+ }
+]
