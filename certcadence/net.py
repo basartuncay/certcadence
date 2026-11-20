@@ -126,30 +126,40 @@ def fetch_ct(domain, current_only=False, retries=3, timeout=60, sleep=time.sleep
 
 
 def _der_serial(b64):
-    """Serial number (lowercase hex) of a base64 DER certificate; None if it does not parse."""
+    """Serial number (lowercase hex) of a base64 DER certificate; None if it does not parse.
+
+    The input is untrusted: every read is bounds-checked, lengths must be definite, at most 4 length bytes and fit
+    in the remaining bytes. No loops, so no way to spin.
+    """
     try:
         der = base64.b64decode(b64, validate=True)
 
-        def tlv(i):
-            tag, n = der[i], der[i + 1]
-            i += 2
+        def tlv(i, end):
+            """(tag, start, stop) of the element at i, which must lie inside der[:end]."""
+            if i + 2 > end:
+                raise ValueError
+            tag, n, i = der[i], der[i + 1], i + 2
             if n & 0x80:
                 k = n & 0x7F
-                if not 1 <= k <= 3:
+                if not 1 <= k <= 4 or i + k > end:  # 0x80 = indefinite length: rejected
                     raise ValueError
                 n = int.from_bytes(der[i:i + k], "big")
                 i += k
+            if n > end - i:
+                raise ValueError
             return tag, i, i + n
 
-        tag, i, _ = tlv(0)  # Certificate
-        tag2, i, _ = tlv(i) if tag == 0x30 else (0, 0, 0)  # TBSCertificate
-        if tag2 != 0x30:
+        tag, i, e = tlv(0, len(der))  # Certificate
+        if tag != 0x30:
             return None
-        tag, s, e = tlv(i)
+        tag, i, e = tlv(i, e)  # TBSCertificate
+        if tag != 0x30:
+            return None
+        tag, s, e2 = tlv(i, e)
         if tag == 0xA0:  # explicit version
-            tag, s, e = tlv(e)
-        return der[s:e].hex() if tag == 0x02 and e <= len(der) and e > s else None
-    except (ValueError, IndexError, TypeError):
+            tag, s, e2 = tlv(e2, e)
+        return der[s:e2].hex() if tag == 0x02 and e2 > s else None
+    except (ValueError, IndexError, TypeError):  # binascii.Error is a ValueError
         return None
 
 
