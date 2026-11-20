@@ -56,3 +56,6 @@ Searched (WebSearch, WebFetch; ~30 min): GitHub/web for 47-day readiness tools, 
 Verdict: **not killed.** Nothing free found that takes a domain list, reads issuance history from CT, infers the renewal cadence, and says which cap date breaks it. Closest are expiry monitors (one live cert, no cadence) and paid CLM dashboards. Caveat: search-only check, not exhaustive; a paid CLM product or an unindexed repo may do it.
 
 Name check (2026-11-20): `certcadence` not on npm (`{"error":"Not found"}`) or PyPI (404).
+
+## CT source quirk (2026-11-20)
+crt.sh `name_value` lists only the names matching the query; Cert Spotter `dns_names` lists the full SAN set. Never compare SAN sets across the two sources (root cause of the kit.edu UNKNOWN, see docs/qa/kit-edu-series.md).
