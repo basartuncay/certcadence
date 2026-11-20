@@ -115,6 +115,43 @@ class Fixtures(unittest.TestCase):
         self.assertEqual(analyze("kit.edu", certs, None, TODAY)["intervals"], [60])
 
 
+def study_live(issuer, serial, nb, na):
+    return {"issuer": issuer, "serial": serial, "not_before": datetime.fromisoformat(nb),
+            "not_after": datetime.fromisoformat(na)}
+
+
+class Study20261120(unittest.TestCase):
+    """Regressions from the 80-domain study (docs/study-de-universities-2026-11.md); real CT rows, live certs as seen."""
+
+    def test_uni_bonn_parallel_certs_are_not_a_cadence(self):
+        # 352 HARICA certs, one every few days (per server/SAN set): the median gap of 2.5 days said READY.
+        live = study_live("Hellenic Academic and Research Institutions CA", "0DE0555A8A7069ED4A908A346EB7D35E",
+                          "2026-11-19T00:55:26+00:00", "2027-06-06T00:55:25+00:00")
+        r = analyze("uni-bonn.de", parse_ct(load("uni_bonn_de"), "uni-bonn.de"), live, TODAY)
+        self.assertEqual((r["intervals"], r["automation"], r["verdict"]), ([], "manual", "at_risk"))
+        self.assertIn("199-day cadence does not fit the 100-day cap", r["rule"])
+
+    def test_goethe_expired_only_history_is_unknown(self):
+        # Only expired DFN certs (2018-2019, 824 days) and the apex does not resolve: no dated risk.
+        r = analyze("goethe-university-frankfurt.de", parse_ct(load("goethe_frankfurt"), "goethe-university-frankfurt.de"),
+                    {"error": "DNS lookup failed"}, TODAY)
+        self.assertEqual((r["verdict"], r["at_risk_on"], r["issuer"]), ("unknown", None, None))
+        self.assertIn("no current certificate", r["rule"])
+
+    def test_fh_aachen_paired_issuances_are_one_event(self):
+        # GTS 90-day certs issued in pairs (gaps 57, 1, 57, 1, ...) were labelled irregular.
+        live = study_live("Google Trust Services", "22942AC956AE53D10E50D80224210535",
+                          "2026-09-24T18:44:25+00:00", "2026-12-23T19:44:15+00:00")
+        r = analyze("fh-aachen.de", parse_ct(load("fh_aachen_de"), "fh-aachen.de"), live, TODAY)
+        self.assertEqual((r["automation"], r["verdict"]), ("acme-like", "ready"))
+        self.assertEqual(set(r["intervals"]), {59})
+
+    def test_short_lived_renewals_stay_apart(self):
+        # the 7-day floor is capped at half the lifetime: 6-day certs renewed every 4 days are 4-day intervals
+        r = analyze("x.example", series("Let's Encrypt", date(2026, 11, 18), 4, 6), None, TODAY)
+        self.assertEqual(r["intervals"], [4, 4, 4])
+
+
 class CrtSh(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

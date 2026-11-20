@@ -135,21 +135,38 @@ def analyze(domain, certs, live, today, ct_error=None):
         r["notes"].append("a newer certificate is in CT than the one deployed")
     current = ({"issuer": live["issuer"], "not_before": live["not_before"], "not_after": live["not_after"]}
                if live.get("not_after") else anchor)
+    # No certificate valid today, neither live nor in CT: an expired history says nothing about today's process.
+    if current and current["not_after"].date() < today and all(c["not_after"].date() < today for c in certs):
+        r["notes"].append(f"newest certificate expired on {current['not_after'].date()}")
+        current = None
     if series and (today - series[-1]["not_before"].date()).days > 400:
         r["notes"].append(f"CT history for this issuer ends {series[-1]['not_before'].date()}; "
                           "too old to show the current cadence (crt.sh truncates large result sets)")
         series = []
-    starts = [c["not_before"] for c in series]
+    # Renewal events: an issuance within max(7 days, 10% of the previous cert's lifetime) of the previous one belongs
+    # to the same event (parallel certs per server/SAN set, rollouts over days, reissues). A real renewal of one cert
+    # line comes at >= ~60% of the lifetime, far above 10%; 7 days covers a staged rollout of short-lived certs. Linked
+    # to the previous issuance (not to the event's first), so a steady stream of parallel certs is one long event
+    # (cadence unknown, lifetime counts) instead of a fake cadence equal to the window. At most half the lifetime,
+    # so renewals of very short-lived certs (6-day profile) stay apart.
+    events = series[:1]
+    for a, b in zip(series, series[1:]):
+        life_a = lifetime_days(a)
+        if (b["not_before"] - a["not_before"]).total_seconds() / 86400 > min(max(7, 0.1 * life_a), life_a / 2):
+            events.append(b)
+    if len(events) < len(series):
+        r["notes"].append(f"{len(series)} certificates of this issuer form {len(events)} renewal events "
+                          "(issuances close together count as one)")
+    starts = [c["not_before"] for c in events]
     gaps = [(b - a).days for a, b in zip(starts, starts[1:])]
     # A gap over 400 days (longer than any cap) means missing CT data or a lapse: only what follows the last one
-    # describes today's cadence. Same-day reissues are not renewals.
-    gaps = gaps[max((i + 1 for i, d in enumerate(gaps) if d > 400), default=0):]
-    intervals = [d for d in gaps if d >= 1][-8:]
+    # describes today's cadence.
+    intervals = gaps[max((i + 1 for i, d in enumerate(gaps) if d > 400), default=0):][-8:]
     r["intervals"] = intervals
     r["median_renewal_days"] = statistics.median(intervals) if intervals else None
     if current is None:
         r.update(issuer=None, lifetime_days=None, automation="unknown", verdict="unknown", at_risk_on=None,
-                 rule="no certificate found (CT empty or unavailable, live TLS failed)", caps=_caps(CABF_CAPS, None))
+                 rule="no current certificate (CT empty, unavailable or expired only; live TLS failed)", caps=_caps(CABF_CAPS, None))
         return r
     life = lifetime_days(current)
     auto, why = classify(life, intervals)

@@ -55,7 +55,7 @@ The job fails when any domain is at risk on or before today + `fail-within-days`
 ## How the inference works
 
 1. **Certificate Transparency.** Every publicly trusted certificate is logged. certcadence asks [crt.sh](https://crt.sh) for the domain (`?q=<domain>&output=json`), drops the precertificate duplicates (same issuer and serial), and keeps only certificates valid for that exact name (or a one-level wildcard covering it). If the newest one has expired (crt.sh returns the oldest rows of big result sets), it also asks for the currently valid certificates. If crt.sh still fails or shows no current certificate, it asks [SSLMate Cert Spotter](https://sslmate.com/help/reference/ct_search_api_v1) (`api.certspotter.com`, at most 5 pages per domain) and merges both lists, deduplicated by issuer and serial number. Cert Spotter lists only *unexpired* issuances, so it repairs the current part of a truncated history, not the old part.
-2. **Series.** Certificates valid for the domain are grouped by issuer organisation (not by exact name set: crt.sh lists only the names matching the query, Cert Spotter all of them, and names change across renewals). The series used is the one holding the certificate the server serves now (matched by serial), else the newest one. Renewal intervals are the days between consecutive issuances, ignoring same-day reissues; history before the last gap over 400 days (missing data or a lapse) is dropped; the last 8 count.
+2. **Series.** Certificates valid for the domain are grouped by issuer organisation (not by exact name set: crt.sh lists only the names matching the query, Cert Spotter all of them, and names change across renewals). The series used is the one holding the certificate the server serves now (matched by serial), else the newest one. Issuances less than max(7 days, 10% of the lifetime) after the previous one (at most half the lifetime) form one renewal event (parallel certificates per server or name set, staged rollouts); a steady stream of parallel certificates is one long event, so no short cadence is read from it. Renewal intervals are the days between consecutive events; history before the last gap over 400 days (missing data or a lapse) is dropped; the last 8 count.
 3. **Live certificate.** A TLS connection to port 443 reads the deployed certificate, which wins over CT for issuer and lifetime.
 4. **Automation guess** (first rule that matches):
    - lifetime >= 180 days: **manual** (no ACME default is that long);
@@ -66,7 +66,7 @@ The job fails when any domain is at risk on or before today + `fail-within-days`
 5. **Verdict.**
    - Manual: cadence = the shorter of median interval and lifetime. The first cap (CA/B Forum, plus Let's Encrypt's if the issuer is Let's Encrypt) shorter than the cadence breaks it; a cadence equal to a cap still fits. `AT RISK on` = the expected first renewal under that cap: the later of the cap's date and the expected next renewal (current certificate's issuance + median interval, at the latest its expiry). The date can lie in the past when a renewal is overdue.
    - ACME-like: `READY`, with a note naming the first cap shorter than a *fixed* renewal timer of the same length (cron every 60 days, `--days`). Clients that use ARI or renew at a fraction of the lifetime adapt.
-   - Not enough data: `UNKNOWN`.
+   - Not enough data, or no certificate valid today (CT history expired only and no live certificate): `UNKNOWN`.
 
 ### Limits
 

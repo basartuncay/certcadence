@@ -1,0 +1,2466 @@
+[
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "540e6325ecc6f8f11cdf16f1b8d45e98",
+"not_before": "2026-10-12T02:23:56",
+"not_after": "2027-04-29T02:23:55"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "682c0496d4d8b4be8459b0217d3d82dc",
+"not_before": "2026-10-10T21:35:20",
+"not_after": "2027-04-27T21:35:19"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "29e00fe0dfe37ae00131cf5addfd7ab3",
+"not_before": "2026-10-10T05:08:47",
+"not_after": "2027-04-27T05:08:46"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "4f9ca6e5ae939023f31330f41921b994",
+"not_before": "2026-10-08T02:23:42",
+"not_after": "2027-04-25T02:23:41"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "008b003c79e1cbcca6c982607c89c95b",
+"not_before": "2026-10-08T02:22:47",
+"not_after": "2027-04-25T02:22:46"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "7304b1835a87f7a0ecee28693c4e17d9",
+"not_before": "2026-10-08T02:22:37",
+"not_after": "2027-04-25T02:22:36"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "16162beb48f2cb97a54d82a96385c1f8",
+"not_before": "2026-10-08T02:22:26",
+"not_after": "2027-04-25T02:22:25"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "5b4fe3a78b9e9d5a831faa2047a8926a",
+"not_before": "2026-10-05T04:29:05",
+"not_after": "2027-04-22T04:29:04"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "1e52418ae0815404376aafe527807175",
+"not_before": "2026-10-04T20:15:16",
+"not_after": "2027-04-21T20:15:15"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "21238e9dcaf14d34d66e7c2a75106d6d",
+"not_before": "2026-10-04T17:16:47",
+"not_after": "2027-04-21T17:16:46"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "4d3a459237c00317193eaf5317b2bc6e",
+"not_before": "2026-10-03T06:27:24",
+"not_after": "2027-04-20T06:27:23"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "170c9dbe6c0972c55df4933596aaef1d",
+"not_before": "2026-09-18T06:05:22",
+"not_after": "2027-04-05T06:05:21"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "4f7c2b4d8b74d496518f56b6fcde692e",
+"not_before": "2026-09-13T12:33:46",
+"not_after": "2027-03-31T12:33:45"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "5229a078b9ee3346c4e3dd0877602a74",
+"not_before": "2026-09-11T19:32:10",
+"not_after": "2027-03-29T19:32:09"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "5e6b86b0fcbc1975ce0bb63d4160af13",
+"not_before": "2026-09-09T10:12:20",
+"not_after": "2027-03-27T10:12:19"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "439700dd78ed0511dde981a44b3aaf90",
+"not_before": "2026-08-31T01:28:00",
+"not_after": "2027-03-18T01:27:59"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "23e1afa30a122943da22f3f3981ec8bc",
+"not_before": "2026-08-29T23:37:56",
+"not_after": "2027-03-16T23:37:55"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "69cf11c137e519ff5e26b6247bc1a338",
+"not_before": "2026-08-27T18:37:51",
+"not_after": "2027-03-14T18:37:50"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "67e2ddb59e3a7c891e7c1621b2ab1cc6",
+"not_before": "2026-08-25T13:23:00",
+"not_after": "2027-03-12T13:22:59"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "796dde9a2942064e7dc10f893d04a9c9",
+"not_before": "2026-08-24T07:32:49",
+"not_after": "2027-03-11T07:32:48"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "65756d50e2b2239fcec03e2bc2d9e742",
+"not_before": "2026-08-22T20:50:22",
+"not_after": "2027-03-09T20:50:21"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "23dfd0e783bbc3711eb1e9ba76ef16d7",
+"not_before": "2026-08-22T13:35:04",
+"not_after": "2027-03-09T13:35:03"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "16af35007f0779d0ea1f1d04c6216464",
+"not_before": "2026-08-21T00:31:01",
+"not_after": "2027-03-08T00:31:00"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "09c81fd35fdc8967be2b85a001b3ee3c",
+"not_before": "2026-08-15T17:01:36",
+"not_after": "2027-03-02T17:01:35"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "44f824635dcba5abc86eb2b153974f3d",
+"not_before": "2026-08-13T14:24:09",
+"not_after": "2027-02-28T14:24:08"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "447dac2904d0ccb611bf68b68cc497bd",
+"not_before": "2026-08-12T13:31:13",
+"not_after": "2027-02-27T13:31:12"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "7801bb039db481bb546bc5f24c93d429",
+"not_before": "2026-08-04T19:16:27",
+"not_after": "2027-02-19T19:16:26"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "039fdd26754c98ea5feeda3bd265d523",
+"not_before": "2026-08-01T08:39:09",
+"not_after": "2027-02-16T08:39:08"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "793e365ef7a7da506b5e9101d8f3e23c",
+"not_before": "2026-07-29T08:24:35",
+"not_after": "2027-02-13T08:24:34"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "066decec4ee9e31cd457e9ee4b2111604d61",
+"not_before": "2026-07-27T07:21:43",
+"not_after": "2026-10-25T07:21:42"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE1",
+"name_value": "uni-bonn.de",
+"serial_number": "05d0954e7f484174941b81484b78a5930862",
+"not_before": "2026-07-12T07:31:51",
+"not_after": "2026-10-10T07:31:50"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "051df88112e5be301a8f244afa7ca505f880",
+"not_before": "2026-07-11T10:35:57",
+"not_after": "2026-10-09T10:35:56"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "058051e3492303eb2a24beea5226b6560d9f",
+"not_before": "2026-07-11T08:42:16",
+"not_after": "2026-10-09T08:42:15"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE1",
+"name_value": "uni-bonn.de",
+"serial_number": "05591c1c2742a9dfe8800c8f9c7a390f17cc",
+"not_before": "2026-07-08T12:01:31",
+"not_after": "2026-10-06T12:01:30"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "05391a945be0da8aea3956aaaa63f36eb369",
+"not_before": "2026-07-07T08:19:50",
+"not_after": "2026-10-05T08:19:49"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "057cf50e87795bcee47e6b8ea9bbec5f4784",
+"not_before": "2026-07-06T19:50:24",
+"not_after": "2026-10-04T19:50:23"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE1",
+"name_value": "uni-bonn.de",
+"serial_number": "059a53c2649db9ae394ec352df901d29ffe2",
+"not_before": "2026-07-05T19:42:30",
+"not_after": "2026-10-03T19:42:29"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE1",
+"name_value": "uni-bonn.de",
+"serial_number": "05f4c8ceb018caa632f47985f854576fe5d0",
+"not_before": "2026-07-05T09:30:20",
+"not_after": "2026-10-03T09:30:19"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "0531b7bc06e5b752966840387b6eb431e4ab",
+"not_before": "2026-07-04T15:38:13",
+"not_after": "2026-10-02T15:38:12"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "05e21653b5478c7cbe3a269ecd43d481bd76",
+"not_before": "2026-07-04T15:19:09",
+"not_after": "2026-10-02T15:19:08"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "051e5c70d5b17081f9729d001aaa0d65d853",
+"not_before": "2026-07-03T09:08:36",
+"not_after": "2026-10-01T09:08:35"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE1",
+"name_value": "uni-bonn.de",
+"serial_number": "05dc4a198e5d5d54ed248bbca667d8c6c4b5",
+"not_before": "2026-07-02T07:49:04",
+"not_after": "2026-09-30T07:49:03"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "05e2e66be9795cc6fa56f85146dcf4f08556",
+"not_before": "2026-06-29T07:22:27",
+"not_after": "2026-09-27T07:22:26"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "0578b9458705b46585ff1e341e8a4fc2ad99",
+"not_before": "2026-06-28T10:06:46",
+"not_after": "2026-09-26T10:06:45"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE1",
+"name_value": "uni-bonn.de",
+"serial_number": "0502dcccb34deac87bf1f3e9e42b71f655e2",
+"not_before": "2026-06-28T07:39:04",
+"not_after": "2026-09-26T07:39:03"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "05f6cb7642f93147e230d4d5cfa8f39a7890",
+"not_before": "2026-06-24T17:20:35",
+"not_after": "2026-09-22T17:20:34"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "051f847e8733f3b2194502a29257e376ed79",
+"not_before": "2026-06-24T04:00:06",
+"not_after": "2026-09-22T04:00:05"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "051186193a7b2017e912628841ae926c36a3",
+"not_before": "2026-06-21T21:31:59",
+"not_after": "2026-09-19T21:31:58"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "0591aac3d1cc5d3da1632ab9c0a6a61ca234",
+"not_before": "2026-06-21T00:38:07",
+"not_after": "2026-09-19T00:38:06"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "052ddd68023acf41974769684094d8cb1c66",
+"not_before": "2026-06-19T07:37:45",
+"not_after": "2026-09-17T07:37:44"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "06ab8d2908e0cdaca8766827a12701773c2f",
+"not_before": "2026-06-18T04:10:01",
+"not_after": "2026-09-16T04:10:00"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "06484195e8f844f59eea19e97ddf089166fb",
+"not_before": "2026-06-17T03:35:56",
+"not_after": "2026-09-15T03:35:55"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "06e1749f852a36fc848acefc83370b67ba66",
+"not_before": "2026-06-15T03:59:26",
+"not_after": "2026-09-13T03:59:25"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "0588452675deae98ebf244cede528b77302f",
+"not_before": "2026-06-13T13:38:16",
+"not_after": "2026-09-11T13:38:15"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "06b81d11cf9508142833ff24222216f668d7",
+"not_before": "2026-06-12T01:36:02",
+"not_after": "2026-09-10T01:36:01"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "050541b3cd7b0df02c8861513f36944d81c0",
+"not_before": "2026-06-11T01:20:41",
+"not_after": "2026-09-09T01:20:40"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "06eb53c142f7ea78f443f67ebf0fe1697e50",
+"not_before": "2026-06-10T10:28:38",
+"not_after": "2026-09-08T10:28:37"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE1",
+"name_value": "uni-bonn.de",
+"serial_number": "061759286f4ce100562b7361d33862ed2a42",
+"not_before": "2026-06-09T07:28:56",
+"not_after": "2026-09-07T07:28:55"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE1",
+"name_value": "uni-bonn.de",
+"serial_number": "060ee428945438fb83b9d525ea0f42aa071d",
+"not_before": "2026-06-08T21:00:18",
+"not_after": "2026-09-06T21:00:17"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "05a4656c610b1f6222402b3c39be1ac9b869",
+"not_before": "2026-06-07T15:03:39",
+"not_after": "2026-09-05T15:03:38"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE1",
+"name_value": "uni-bonn.de",
+"serial_number": "0500dd95aec00c425ca2dda89c5efae87a21",
+"not_before": "2026-06-06T21:18:15",
+"not_after": "2026-09-04T21:18:14"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE1",
+"name_value": "uni-bonn.de",
+"serial_number": "0653aa0be26006109ba022aa41c311264bf9",
+"not_before": "2026-06-06T08:31:46",
+"not_after": "2026-09-04T08:31:45"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "0580434283834fef4abdd9c4597414058c21",
+"not_before": "2026-06-05T14:12:40",
+"not_after": "2026-09-03T14:12:39"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE1",
+"name_value": "uni-bonn.de",
+"serial_number": "053e0e421edd9313fd670187da991e9c2f26",
+"not_before": "2026-06-04T12:24:09",
+"not_after": "2026-09-02T12:24:08"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "06305e434953aa8a3995452993c3785f0072",
+"not_before": "2026-06-02T14:04:32",
+"not_after": "2026-08-31T14:04:31"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "uni-bonn.de",
+"serial_number": "05781ace666e67249722c2a04c4ee9d3ae83",
+"not_before": "2026-05-31T20:10:01",
+"not_after": "2026-08-29T20:10:00"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE1",
+"name_value": "uni-bonn.de",
+"serial_number": "057df84bfd56f78f1dd953fa4cf854878772",
+"not_before": "2026-05-31T16:23:30",
+"not_after": "2026-08-29T16:23:29"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05b98e8c20a8ed1723fff1ac5a6ab0aa1485",
+"not_before": "2026-05-28T05:23:41",
+"not_after": "2026-08-26T05:23:40"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "0547986d3d470d5c60e090ee38acfe7c614d",
+"not_before": "2026-05-16T01:37:55",
+"not_after": "2026-08-14T01:37:54"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "055d852ed65049846838af7ab9e6d9dca48c",
+"not_before": "2026-05-14T02:01:09",
+"not_after": "2026-08-12T02:01:08"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05ea04ab3b1fb2234a50d6ea89a4c43a5f7d",
+"not_before": "2026-05-07T01:33:52",
+"not_after": "2026-08-05T01:33:51"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0668fb7d94df8a24fe7e29abe1a3091dae6b",
+"not_before": "2026-05-07T01:33:44",
+"not_after": "2026-08-05T01:33:43"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05de0af078a001eea7c66856fb8357003147",
+"not_before": "2026-05-04T01:34:16",
+"not_after": "2026-08-02T01:34:15"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "054bd26e86c646eddf0194fa7866fd806e59",
+"not_before": "2026-05-04T01:34:14",
+"not_after": "2026-08-02T01:34:13"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05d934f51587e54bb23369614e047385f35d",
+"not_before": "2026-05-04T01:34:06",
+"not_after": "2026-08-02T01:34:05"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05a272ca56193355ea93f172bc5c07ddbf71",
+"not_before": "2026-05-04T01:33:58",
+"not_after": "2026-08-02T01:33:57"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0579203e85e59b534b15d2e5b000f987f71b",
+"not_before": "2026-05-04T01:33:49",
+"not_after": "2026-08-02T01:33:48"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05509161b488633b87fdfa5c5e14669898cf",
+"not_before": "2026-05-04T01:33:39",
+"not_after": "2026-08-02T01:33:38"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "06f83d3684eedcab2cdd49a911481b828fd9",
+"not_before": "2026-04-17T16:27:16",
+"not_after": "2026-07-16T16:27:15"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05e37c30797a32dd49a61ee0bfe52ea1135a",
+"not_before": "2026-04-13T01:33:51",
+"not_after": "2026-07-12T01:33:50"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "0596cad8d979448b2ba44a4ba078a032533b",
+"not_before": "2026-04-13T01:33:43",
+"not_after": "2026-07-12T01:33:42"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "0545ee6c6435e8e0f79b0301c9674d9f2f40",
+"not_before": "2026-04-11T23:33:18",
+"not_after": "2026-07-10T23:33:17"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06eec4d836def04fb46238519718beab5443",
+"not_before": "2026-04-09T01:33:55",
+"not_after": "2026-07-08T01:33:54"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "063243e8c55b40f253992623ec401961b243",
+"not_before": "2026-04-09T01:33:47",
+"not_after": "2026-07-08T01:33:46"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05671a04bcab029751f31b11d2385b6a6662",
+"not_before": "2026-04-09T01:33:39",
+"not_after": "2026-07-08T01:33:38"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "063ee7816bbc67f48504a65ee8c9d46db600",
+"not_before": "2026-04-08T17:13:12",
+"not_after": "2026-07-07T17:13:11"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05ad1835d649f81791381e00bf169aacd63b",
+"not_before": "2026-04-05T05:22:57",
+"not_after": "2026-07-04T05:22:56"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "06d47f16784d146af773eefe117b16b63cef",
+"not_before": "2026-04-02T01:33:54",
+"not_after": "2026-07-01T01:33:53"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05978047dba29bd5eb93234f5e5b936156e3",
+"not_before": "2026-04-02T01:33:47",
+"not_after": "2026-07-01T01:33:46"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "061a16641bfcb734b597888d3cdfbd7b616c",
+"not_before": "2026-04-02T01:33:38",
+"not_after": "2026-07-01T01:33:37"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05c82eb5bbde3f7e56de58e29cec191e70b2",
+"not_before": "2026-04-02T01:30:56",
+"not_after": "2026-07-01T01:30:55"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05cf15ae2622fe3364e4e17107fd48842ceb",
+"not_before": "2026-03-31T15:57:58",
+"not_after": "2026-06-29T15:57:57"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06b9fcdf3c570b1ed90249b01e7381dbcc39",
+"not_before": "2026-03-31T04:50:11",
+"not_after": "2026-06-29T04:50:10"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "064bd9b9c1e3b93d895c71bbf8d49ee21b9d",
+"not_before": "2026-03-30T01:34:11",
+"not_after": "2026-06-28T01:34:10"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "06d9e70be06e593c8698382130ad9ba812b8",
+"not_before": "2026-03-30T01:34:11",
+"not_after": "2026-06-28T01:34:10"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "061b670c0ec5994b5524f913f091d28a540a",
+"not_before": "2026-03-30T01:34:04",
+"not_after": "2026-06-28T01:34:03"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "06a99bc1a983104dbd78382937a28e224e0e",
+"not_before": "2026-03-30T01:33:56",
+"not_after": "2026-06-28T01:33:55"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "0613c67584f684021be3f6344ff44ec660ad",
+"not_before": "2026-03-30T01:33:48",
+"not_after": "2026-06-28T01:33:47"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05117033162ee60e14e3d316f29ef574e7a8",
+"not_before": "2026-03-30T01:33:39",
+"not_after": "2026-06-28T01:33:38"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "06739b1c148b5da4e998881a8e84c2391912",
+"not_before": "2026-03-22T23:04:01",
+"not_after": "2026-06-20T23:04:00"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0633950f2e86d0d57b852d85247fc7b236ee",
+"not_before": "2026-03-22T23:03:50",
+"not_after": "2026-06-20T23:03:49"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "067d655467decbfa181eb06691e68095efd7",
+"not_before": "2026-03-20T12:01:57",
+"not_after": "2026-06-18T12:01:56"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "0597aa31e229eaabb7603d64845a07cc17dc",
+"not_before": "2026-03-19T01:33:45",
+"not_after": "2026-06-17T01:33:44"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0697f54bf04cbd218c0f6bb1d99615d959ad",
+"not_before": "2026-03-16T20:41:52",
+"not_after": "2026-06-14T20:41:51"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0630574d9115a8b45ff98cc96af00e4032d8",
+"not_before": "2026-03-16T01:34:15",
+"not_after": "2026-06-14T01:34:14"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "06e9071303c9b479d9d7c3247aed30ab7d91",
+"not_before": "2026-03-16T01:34:07",
+"not_after": "2026-06-14T01:34:06"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05bf95f47aeeae7b108a55af8f835186d6a6",
+"not_before": "2026-03-16T01:34:00",
+"not_after": "2026-06-14T01:33:59"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "0679ceaf67fd3c4a7d63f2aec7840179cb51",
+"not_before": "2026-03-16T01:33:52",
+"not_after": "2026-06-14T01:33:51"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "06e40a6979a1be65013bd6fd7c9e93cc355e",
+"not_before": "2026-03-15T04:15:19",
+"not_after": "2026-06-13T04:15:18"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "052a62f65a0f7ccae527f23aa942f7d855ba",
+"not_before": "2026-02-23T00:27:28",
+"not_after": "2026-05-24T00:27:27"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "068d8f8f346911fce1b2c1185561b771a4c8",
+"not_before": "2026-02-11T07:13:43",
+"not_after": "2026-05-12T07:13:42"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05e450a6e57d378afcccf217839d2e8b58bc",
+"not_before": "2026-02-02T19:59:53",
+"not_after": "2026-05-03T19:59:52"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "052d16095bed7f00e4f560c79e15cac8f9c2",
+"not_before": "2026-02-01T06:40:46",
+"not_after": "2026-05-02T06:40:45"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0624af5e43567388c6ac389aea0495ea3999",
+"not_before": "2026-01-30T21:09:53",
+"not_after": "2026-04-30T21:09:52"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0631cee9d9d39167b2575b316a96f480302e",
+"not_before": "2026-01-29T21:20:44",
+"not_after": "2026-04-29T21:20:43"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "060a3dbd701bb780dc01b67fc6d7a870a204",
+"not_before": "2026-01-28T02:48:29",
+"not_after": "2026-04-28T02:48:28"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06b65425d9f01878111d69d0dd24fe54d09d",
+"not_before": "2026-01-28T02:35:12",
+"not_after": "2026-04-28T02:35:11"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05af6f1c15276025db2dcbf59992aae97118",
+"not_before": "2026-01-25T06:13:01",
+"not_after": "2026-04-25T06:13:00"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "0502189237264353a8738d8b7b7b66bb2382",
+"not_before": "2026-01-23T20:22:56",
+"not_after": "2026-04-23T20:22:55"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05e8febdec9b3c5e3094c1a8ccd88b571545",
+"not_before": "2026-01-22T22:02:16",
+"not_after": "2026-04-22T22:02:15"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "0696be3104d1d1ffeb7a8f1902fd953f2a9f",
+"not_before": "2026-01-22T21:24:53",
+"not_after": "2026-04-22T21:24:52"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "06e50c84b63f891aa57f2c9aa0a73f735b16",
+"not_before": "2026-01-22T10:16:31",
+"not_after": "2026-04-22T10:16:30"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0596c0c652044747cb754e55d25b0c940414",
+"not_before": "2026-01-22T10:16:22",
+"not_after": "2026-04-22T10:16:21"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06064bf5210c207d4011363c22b80ecedc54",
+"not_before": "2026-01-22T10:16:16",
+"not_after": "2026-04-22T10:16:15"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06fc22c2d6ab56e62f16571d945a63e3571f",
+"not_before": "2025-12-29T01:34:37",
+"not_after": "2026-03-29T01:34:36"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05c03a8606864a2177205d9d0d6e6e7b1a1c",
+"not_before": "2025-12-29T01:34:28",
+"not_after": "2026-03-29T01:34:27"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05db850b7051be17edbbc52594ededd34ee8",
+"not_before": "2025-12-25T01:35:03",
+"not_after": "2026-03-25T01:35:02"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0683732e26a2f3c2f3026e3fbc48e56be283",
+"not_before": "2025-12-25T01:34:56",
+"not_after": "2026-03-25T01:34:55"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05917ec50f2c099cf08facd2889ef8841e0d",
+"not_before": "2025-12-25T01:34:50",
+"not_after": "2026-03-25T01:34:49"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "057c469287737cfcd53b2b445040915ed2c2",
+"not_before": "2025-12-25T01:34:44",
+"not_after": "2026-03-25T01:34:43"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "061aba695a45da87a00e80af1e44320abf37",
+"not_before": "2025-12-25T01:34:37",
+"not_after": "2026-03-25T01:34:36"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "057f5ca9baa15736fbb85e9d36a316d54695",
+"not_before": "2025-12-11T01:34:54",
+"not_after": "2026-03-11T01:34:53"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "064d10e3f6c9cd6c2403f32fa4978286e09c",
+"not_before": "2025-12-11T01:34:38",
+"not_after": "2026-03-11T01:34:37"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05c74582aa5f62714babe7aab857c23515d8",
+"not_before": "2025-12-08T01:34:43",
+"not_after": "2026-03-08T01:34:42"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0629c5a2cbf110fb31424ea3d5ce22398033",
+"not_before": "2025-12-08T01:34:33",
+"not_after": "2026-03-08T01:34:32"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06de9fb907dd4315e7842e07716ab2b7118f",
+"not_before": "2025-12-08T01:34:26",
+"not_after": "2026-03-08T01:34:25"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "058a3c5d1c7324bbdecb7cb7d1509ac701e0",
+"not_before": "2025-12-03T16:41:06",
+"not_after": "2026-03-03T16:41:05"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05329896efc8a1918da2c3345b38d8482377",
+"not_before": "2025-12-03T16:40:59",
+"not_after": "2026-03-03T16:40:58"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "0503c4bd21ea9c5a3f443d192a8829ef2891",
+"not_before": "2025-12-03T16:39:51",
+"not_after": "2026-03-03T16:39:50"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05899e57298b6011e46e6b88fb2e26b93ae3",
+"not_before": "2025-12-03T15:29:34",
+"not_after": "2026-03-03T15:29:33"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "062a833191cbfdec54f44d4578e34ef1d61e",
+"not_before": "2025-12-03T15:29:00",
+"not_after": "2026-03-03T15:28:59"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0699bb12023c04fb77d9524eef4f0f059c12",
+"not_before": "2025-11-20T12:36:08",
+"not_after": "2026-02-18T12:36:07"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06f9c8a1ea8377871f5ace08e217905a7736",
+"not_before": "2025-11-01T16:39:17",
+"not_after": "2026-01-30T16:39:16"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05cc1825d3bc60367135afe9921044aa985c",
+"not_before": "2025-10-26T04:40:39",
+"not_after": "2026-01-24T04:40:38"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "050b62bc41590b261c3eecbe9a0b16d4ec66",
+"not_before": "2025-10-24T20:48:35",
+"not_after": "2026-01-22T20:48:34"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06e9897fb14bd4648a5dbb33d96229e3d83f",
+"not_before": "2025-10-24T14:10:30",
+"not_after": "2026-01-22T14:10:29"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "052e8cfabfd322d0db237164fca7a47ff0da",
+"not_before": "2025-10-24T07:17:16",
+"not_after": "2026-01-22T07:17:15"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06d8a209f0250bea3c88307475db3775d55c",
+"not_before": "2025-10-24T04:05:23",
+"not_after": "2026-01-22T04:05:22"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06d987a0cc9dd820b8a6da4496e155be7967",
+"not_before": "2025-10-23T23:17:19",
+"not_after": "2026-01-21T23:17:18"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "0600f938f99ca38021674895fe1451a3b6a5",
+"not_before": "2025-10-23T02:36:03",
+"not_after": "2026-01-21T02:36:02"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "067a49415d6cd2f541c997a112c2bbf97f5e",
+"not_before": "2025-10-16T06:32:25",
+"not_after": "2026-01-14T06:32:24"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0606d823ef729781fdf694630e5eca92f814",
+"not_before": "2025-10-03T05:02:45",
+"not_after": "2026-01-01T05:02:44"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "06bd972224c55f520037db8de2c824aa9f65",
+"not_before": "2025-09-24T09:11:18",
+"not_after": "2025-12-23T09:11:17"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05f2df6d035a56330ce77a1b6b12481e9123",
+"not_before": "2025-09-21T19:13:13",
+"not_after": "2025-12-20T19:13:12"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "06ca5461f88c9c12b004db17d9185dc44fc4",
+"not_before": "2025-09-20T07:54:19",
+"not_after": "2025-12-19T07:54:18"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06bb0b088b44d7155201cfd83345a0b72438",
+"not_before": "2025-09-20T03:18:47",
+"not_after": "2025-12-19T03:18:46"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06c995fd58271e3b47baac16c1e8dd76828e",
+"not_before": "2025-09-17T13:51:47",
+"not_after": "2025-12-16T13:51:46"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "054248c3aaf23ec81469c3051ee8e21d476d",
+"not_before": "2025-09-16T11:29:13",
+"not_after": "2025-12-15T11:29:12"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "06d1c52b7c68dcb2a561c0aad0920813efd1",
+"not_before": "2025-09-16T09:42:33",
+"not_after": "2025-12-15T09:42:32"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05de8c7dee051e85f8de71e8c991e4aeb793",
+"not_before": "2025-09-16T02:41:13",
+"not_after": "2025-12-15T02:41:12"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "069e8bcec8836bc46a38b2ae2376d35239eb",
+"not_before": "2025-09-14T16:14:03",
+"not_after": "2025-12-13T16:14:02"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05fe2ed7c81dca1478e9bb8495727331c162",
+"not_before": "2025-09-14T12:40:33",
+"not_after": "2025-12-13T12:40:32"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06671af8f68f051d2717376e72cbddb7a731",
+"not_before": "2025-09-13T23:43:41",
+"not_after": "2025-12-12T23:43:40"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "0683a60cbd6a6d1f26e1509719639e62acf6",
+"not_before": "2025-09-13T06:34:00",
+"not_after": "2025-12-12T06:33:59"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06fcac915b2ca07f912a527d12b2d8158ed0",
+"not_before": "2025-09-10T16:14:05",
+"not_after": "2025-12-09T16:14:04"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05475071b48a507f668c0655e5f3d328bf39",
+"not_before": "2025-09-09T12:18:10",
+"not_after": "2025-12-08T12:18:09"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05a6d6a43c4b4791b3ce1f6211e3ec02b3f3",
+"not_before": "2025-09-07T23:41:08",
+"not_after": "2025-12-06T23:41:07"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "06ace736e0120ba96512932f9147f099aa62",
+"not_before": "2025-09-06T19:18:39",
+"not_after": "2025-12-05T19:18:38"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06d1c08d14f190cf50d6ef25a70c14f7b025",
+"not_before": "2025-09-05T02:51:49",
+"not_after": "2025-12-04T02:51:48"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "053e820ac1d2f8846a23e533ba4983495936",
+"not_before": "2025-09-03T13:39:59",
+"not_after": "2025-12-02T13:39:58"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0563a6e04a749632ea026e757450516d3b10",
+"not_before": "2025-09-02T04:56:52",
+"not_after": "2025-12-01T04:56:51"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "060dc1d819ecb2d9b47e1d1008819b8a66fb",
+"not_before": "2025-08-31T20:27:39",
+"not_after": "2025-11-29T20:27:38"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05cc239e9ef9cc8f30616e94474778afddfa",
+"not_before": "2025-08-30T07:44:49",
+"not_after": "2025-11-28T07:44:48"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "05edb8bf32b06313924088af32d58f69bdd7",
+"not_before": "2025-08-29T12:16:01",
+"not_after": "2025-11-27T12:16:00"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "068666a2759bd0468595d082357ec8c75725",
+"not_before": "2025-08-29T09:10:20",
+"not_after": "2025-11-27T09:10:19"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05b58e8012911250c268f7fa542e8da398ae",
+"not_before": "2025-08-29T05:36:39",
+"not_after": "2025-11-27T05:36:38"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06a01ad775736b2dd0c768a1faa665feba45",
+"not_before": "2025-08-28T23:40:11",
+"not_after": "2025-11-26T23:40:10"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "064f76a478a69a76d8a682fe174b56a2f870",
+"not_before": "2025-08-28T19:34:48",
+"not_after": "2025-11-26T19:34:47"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "051b336be6aac29ebccd27140ee64ef4b1c5",
+"not_before": "2025-08-27T02:17:29",
+"not_after": "2025-11-25T02:17:28"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "0639d794b20c994d5021ee0d1d1d08efbd62",
+"not_before": "2025-08-25T11:56:57",
+"not_after": "2025-11-23T11:56:56"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "uni-bonn.de",
+"serial_number": "05c401a8c9f4b49b9b18b15b4adbc1c56620",
+"not_before": "2025-08-24T06:34:33",
+"not_after": "2025-11-22T06:34:32"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "054e6a9f234027ec3900d9d5716d42c5018f",
+"not_before": "2025-08-24T01:28:35",
+"not_after": "2025-11-22T01:28:34"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "06ce0cf3c03940e078366883050fdc3e9232",
+"not_before": "2025-08-24T00:30:14",
+"not_after": "2025-11-22T00:30:13"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "uni-bonn.de",
+"serial_number": "053d77c55a1e19c92addeb4ab415fbdb5ce2",
+"not_before": "2025-08-23T17:56:23",
+"not_after": "2025-11-21T17:56:22"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E6",
+"name_value": "uni-bonn.de",
+"serial_number": "055bbdf918d9d0c1d290f0b5b29f687dc5c4",
+"not_before": "2025-08-20T16:56:23",
+"not_after": "2025-11-18T16:56:22"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E6",
+"name_value": "uni-bonn.de",
+"serial_number": "06f7dc85d9acd547d36ae2a25cc4db62ec29",
+"not_before": "2025-08-20T16:39:45",
+"not_after": "2025-11-18T16:39:44"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E6",
+"name_value": "uni-bonn.de",
+"serial_number": "06af1b7d6a7d8fbda3607804bf422391db9e",
+"not_before": "2025-08-20T06:51:42",
+"not_after": "2025-11-18T06:51:41"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E5",
+"name_value": "uni-bonn.de",
+"serial_number": "0524f059c50f927e8f21433279f8619d434a",
+"not_before": "2025-08-19T20:17:07",
+"not_after": "2025-11-17T20:17:06"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "uni-bonn.de",
+"serial_number": "31ff7b561c5aa505d17bca37aa46c0b1",
+"not_before": "2024-11-06T00:00:00",
+"not_after": "2025-11-06T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "uni-bonn.de",
+"serial_number": "00eb8f159778a421694745ea5c5ba3bdcb",
+"not_before": "2024-11-05T00:00:00",
+"not_after": "2025-11-05T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+"name_value": "uni-bonn.de",
+"serial_number": "00aa32782c1cf3c9f9750466c93c8de15f",
+"not_before": "2024-10-14T00:00:00",
+"not_after": "2025-01-12T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "uni-bonn.de",
+"serial_number": "685dd0f8b825105bc9171adb7d015cb6",
+"not_before": "2024-09-23T00:00:00",
+"not_after": "2025-09-23T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "uni-bonn.de",
+"serial_number": "783d56ce7c2f4d51a11eeb2ba8fef714",
+"not_before": "2024-01-03T00:00:00",
+"not_after": "2025-01-02T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+"name_value": "uni-bonn.de",
+"serial_number": "00c51e688559a2c25f011b779b6b7cac53",
+"not_before": "2023-11-08T00:00:00",
+"not_after": "2024-02-06T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "uni-bonn.de",
+"serial_number": "70c05513bcec58d413a15640e3697fa1",
+"not_before": "2023-07-21T00:00:00",
+"not_after": "2024-07-20T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "uni-bonn.de",
+"serial_number": "51b5b827f8aab00ecd36318a99b0f9c5",
+"not_before": "2023-02-01T00:00:00",
+"not_after": "2024-02-01T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+"name_value": "uni-bonn.de",
+"serial_number": "296bf20efd5c8a42968437a75ecfb086",
+"not_before": "2022-11-23T00:00:00",
+"not_after": "2023-02-21T23:59:59"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "26aff35fd68fd8e647d4489e",
+"not_before": "2022-05-27T06:55:14",
+"not_after": "2023-06-27T06:55:14"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+"name_value": "uni-bonn.de",
+"serial_number": "290f588a117f083de188cf5c2abb7feb",
+"not_before": "2021-12-08T00:00:00",
+"not_after": "2022-03-08T23:59:59"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "258f8750c199633803e9edcf",
+"not_before": "2021-10-20T12:21:26",
+"not_after": "2022-11-20T12:21:26"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "24a72e6acd81fa9e9b8fc465",
+"not_before": "2021-04-27T06:36:12",
+"not_after": "2022-05-28T06:36:12"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "24a72493c7a46ddf3b017a8e",
+"not_before": "2021-04-27T05:54:24",
+"not_after": "2022-05-28T05:54:24"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "24389de5f27d640db159c80f",
+"not_before": "2021-02-02T09:50:26",
+"not_after": "2022-03-06T09:50:26"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "2437780929e34d0c34d10d7a",
+"not_before": "2021-02-01T12:56:40",
+"not_after": "2022-03-05T12:56:40"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "242a18b500b84346a9616bd8",
+"not_before": "2021-01-22T09:30:27",
+"not_after": "2022-02-23T09:30:27"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "23e0551beab17fdfd9a2e7fe",
+"not_before": "2020-11-27T10:40:25",
+"not_after": "2021-12-29T10:40:25"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "23d70819ded373a9b6a62946",
+"not_before": "2020-11-20T09:21:27",
+"not_after": "2021-12-22T09:21:27"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "23bb6018a201bf04ed400ccb",
+"not_before": "2020-10-30T09:53:25",
+"not_after": "2021-12-01T09:53:25"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "239e386eaf459baaee4687be",
+"not_before": "2020-10-08T07:08:27",
+"not_after": "2021-11-09T07:08:27"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "233a1e53197758d0c696e59b",
+"not_before": "2020-07-24T08:50:25",
+"not_after": "2022-10-26T08:50:25"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "2334cc60d0e0ae53d7e13765",
+"not_before": "2020-07-20T07:59:26",
+"not_after": "2022-10-22T07:59:26"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "22f984d968bd489cd8f685d0",
+"not_before": "2020-06-05T08:50:30",
+"not_after": "2022-09-07T08:50:30"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "22d4ad26f8a472d913ffd196",
+"not_before": "2020-05-08T10:08:35",
+"not_after": "2022-08-10T10:08:35"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "22d4abf534c7b6a7c24b90ae",
+"not_before": "2020-05-08T10:03:30",
+"not_after": "2022-08-10T10:03:30"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "22ae44237925077a2c1d0d51",
+"not_before": "2020-04-09T06:54:24",
+"not_after": "2022-07-12T06:54:24"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "229406f9cf76a3cc0c0aab08",
+"not_before": "2020-03-20T09:14:30",
+"not_after": "2022-06-22T09:14:30"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "2265f00d5ce4390513ddf283",
+"not_before": "2020-02-14T10:12:26",
+"not_after": "2022-05-18T10:12:26"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "224a602fd200857bf4b1488d",
+"not_before": "2020-01-24T12:27:23",
+"not_after": "2022-04-27T12:27:23"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "221c25e3b19244a2be9f96c3",
+"not_before": "2019-12-20T10:54:24",
+"not_after": "2022-03-23T10:54:24"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "2212d1db46d6b2e476ea494a",
+"not_before": "2019-12-13T09:05:28",
+"not_after": "2022-03-16T09:05:28"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "21ee00360ea4cd83dd4027e4",
+"not_before": "2019-11-15T10:49:23",
+"not_after": "2022-02-16T10:49:23"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "21d23c53fe92c89cae0b7fdd",
+"not_before": "2019-10-25T09:22:24",
+"not_after": "2022-01-26T09:22:24"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "21c7e32e8459cf28be145002",
+"not_before": "2019-10-17T12:59:24",
+"not_after": "2022-01-18T12:59:24"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "21bfb1c43aba4fcf179fb910",
+"not_before": "2019-10-11T07:50:25",
+"not_after": "2022-01-12T07:50:25"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "21ba9ae1c16403577322701a",
+"not_before": "2019-10-07T11:11:26",
+"not_after": "2022-01-08T11:11:26"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "21919bceb24fbfc71bf4130d",
+"not_before": "2019-09-06T08:52:27",
+"not_after": "2021-12-08T08:52:27"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "217f28727debaf67acbb7608",
+"not_before": "2019-08-23T08:59:27",
+"not_after": "2021-11-24T08:59:27"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "21636fca3636ff5312bf0829",
+"not_before": "2019-08-02T08:20:23",
+"not_after": "2021-11-03T08:20:23"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "2157ae0ef935835c2ba44231",
+"not_before": "2019-07-24T10:19:35",
+"not_after": "2021-10-25T10:19:35"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "215512f6fa193d9911e3015f",
+"not_before": "2019-07-22T10:54:03",
+"not_after": "2021-10-23T10:54:03"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "2147adad13f97f012e7dac46",
+"not_before": "2019-07-12T07:01:57",
+"not_after": "2021-10-13T07:01:57"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "2133efea24fc67b0f374294e",
+"not_before": "2019-06-27T07:39:25",
+"not_after": "2021-09-28T07:39:25"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "20fe045bf36221bdc9285f77",
+"not_before": "2019-05-17T10:04:17",
+"not_after": "2021-08-18T10:04:17"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "20eb91275b2065408f3b2bd3",
+"not_before": "2019-05-03T10:11:26",
+"not_after": "2021-08-04T10:11:26"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "20eb85c14c1526ba765678c6",
+"not_before": "2019-05-03T09:23:01",
+"not_after": "2021-08-04T09:23:01"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "20d7f5cc5cf6e46308be7b00",
+"not_before": "2019-04-18T13:15:29",
+"not_after": "2021-07-20T13:15:29"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "20cd25205cdd0b25354dea9d",
+"not_before": "2019-04-10T08:22:48",
+"not_after": "2021-07-12T08:22:48"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "20a1c310514cdd4b3b741858",
+"not_before": "2019-03-08T10:36:52",
+"not_after": "2021-06-09T10:36:52"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "208f49e61c1e00cab5406581",
+"not_before": "2019-02-22T10:19:12",
+"not_after": "2021-05-26T10:19:12"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "20861390b18f1c580e7ce4f4",
+"not_before": "2019-02-15T10:36:58",
+"not_after": "2021-05-19T10:36:58"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "207cbe350291815431151666",
+"not_before": "2019-02-08T08:42:11",
+"not_after": "2021-05-12T08:42:11"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "2078fb80d36ae1d85d1736c3",
+"not_before": "2019-02-05T12:14:37",
+"not_after": "2021-05-09T12:14:37"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "2057e40493228fcc912d8dac",
+"not_before": "2019-01-11T09:49:39",
+"not_after": "2021-04-14T09:49:39"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "20175767317c63ee52143bb4",
+"not_before": "2018-11-23T10:45:04",
+"not_after": "2021-02-24T10:45:04"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "200e21dc47ee61c8dcf255fa",
+"not_before": "2018-11-16T11:05:48",
+"not_after": "2021-02-17T11:05:48"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "1ff683fcd7f50df13a2dda9a",
+"not_before": "2018-10-29T13:10:16",
+"not_after": "2021-01-30T13:10:16"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-bonn.de",
+"serial_number": "1ff2558a7480ec2d104932c3",
+"not_before": "2018-10-26T09:02:50",
+"not_after": "2021-01-27T09:02:50"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1fb20203ef90c803e0ef10d3",
+"not_before": "2018-09-07T14:01:24",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1fb2017dc48a2997e3bc9c4b",
+"not_before": "2018-09-07T13:59:26",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1fad9ee64d4330d35645594c",
+"not_before": "2018-09-04T06:09:32",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1f9f4e8165270b5b60287e80",
+"not_before": "2018-08-24T09:34:30",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1f90ac3f879a3c547d665a61",
+"not_before": "2018-08-13T07:10:21",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1f5070478b133e95d52f8b87",
+"not_before": "2018-06-25T13:49:52",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1f4303f6d943ff5caff83800",
+"not_before": "2018-06-15T09:27:56",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1f39d3074d8706faea6dd90b",
+"not_before": "2018-06-08T10:09:02",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1f30bb628585e51ebf6f9f63",
+"not_before": "2018-06-01T12:37:30",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1f1ce89ec6d5b38c7210b6a5",
+"not_before": "2018-05-17T11:45:33",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1f11213d3c1a9addc5c3c755",
+"not_before": "2018-05-08T13:19:51",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1ef0173afae25edaf1d4fd0a",
+"not_before": "2018-04-13T11:52:14",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1ed4203fcc03a4509e04e954",
+"not_before": "2018-03-23T06:47:00",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1eaf757dbff0515347b79e57",
+"not_before": "2018-02-23T11:16:45",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1e9cd65c6d50e4f1bf34eaa5",
+"not_before": "2018-02-09T08:17:10",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1e815297b655cadf53ee7d57",
+"not_before": "2018-01-19T11:23:31",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1e6f1a799bbba6e9b7e5b8f8",
+"not_before": "2018-01-05T15:43:34",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1e5ca174e5969135a906ce39",
+"not_before": "2017-12-22T15:26:27",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1e532b325c7fb633126533f3",
+"not_before": "2017-12-15T11:11:09",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1e48adce82a5acfd86f6dc21",
+"not_before": "2017-12-07T12:13:55",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1e3c75ca1c7fdacec7e40e3b",
+"not_before": "2017-11-28T05:47:45",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1e2505894ec6e36676d7e868",
+"not_before": "2017-11-10T11:06:12",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1e1264cb78ba34511081419f",
+"not_before": "2017-10-27T07:59:50",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1e09748806532be65dbc142c",
+"not_before": "2017-10-20T13:16:48",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1e00136550a1e734075bc3cd",
+"not_before": "2017-10-13T10:31:44",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1dedaf7e71fb6215ed228216",
+"not_before": "2017-09-29T11:45:04",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1dd2084a6555bf7e103c7ad0",
+"not_before": "2017-09-08T12:20:00",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1dc88f8e35be99882a9ec6fc",
+"not_before": "2017-09-01T07:54:25",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1da7d77a4f7543ff72f6aaf1",
+"not_before": "2017-08-07T12:16:34",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1da3b913fe2c8943406f0e42",
+"not_before": "2017-08-04T09:17:46",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1d9a7747fb969f81f8ae7d74",
+"not_before": "2017-07-28T08:46:39",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1d9149ab7fd294955e916b5b",
+"not_before": "2017-07-21T09:41:35",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1d854b1c244eaee4a3989fa5",
+"not_before": "2017-07-12T07:20:21",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1d6c4ec2c3379a7aadae74af",
+"not_before": "2017-06-23T08:29:14",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1d5e0b918e35ca36f0400487",
+"not_before": "2017-06-12T12:51:25",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1d50ab5968654a155deb1a53",
+"not_before": "2017-06-02T09:20:59",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1d47b4e9e441a4afc973cc98",
+"not_before": "2017-05-26T14:11:51",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1d3e2a9190af5123d55334ef",
+"not_before": "2017-05-19T08:31:04",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1d34d5c3dbd6b343d46d5fec",
+"not_before": "2017-05-12T06:38:54",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1d2c04051ae7895709dea31f",
+"not_before": "2017-05-05T14:05:55",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1d22891b778c47a7ab32fe8b",
+"not_before": "2017-04-28T09:30:38",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1d06d0eb27799d2e6f9511ff",
+"not_before": "2017-04-07T08:53:40",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1ceb354ec638ccd8c207a457",
+"not_before": "2017-03-17T10:18:20",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1ce22b9eb9c1a98e45bdfb3d",
+"not_before": "2017-03-10T13:47:07",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1cd8b940631d6647594a477c",
+"not_before": "2017-03-03T09:48:27",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1cc6426ef7a8903eface0248",
+"not_before": "2017-02-17T09:40:35",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1cbd0721bcc0e2b010422768",
+"not_before": "2017-02-10T09:37:09",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1caaa0755f87fc841e399d19",
+"not_before": "2017-01-27T10:38:24",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1ca527b1b5555a226d854139",
+"not_before": "2017-01-23T07:01:31",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1c7325f97ee7e7a0f4272503",
+"not_before": "2016-12-16T08:40:47",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1c6a0bed82b98e16842da7d7",
+"not_before": "2016-12-09T10:59:15",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1c4a929000258e60bc287d0c",
+"not_before": "2016-11-15T14:01:29",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1c3c1faa99e4c3b7f900cf3a",
+"not_before": "2016-11-04T14:59:13",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1c2023973ac3610c6df93faa",
+"not_before": "2016-10-14T09:33:01",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1c16e507da10bfbdd1076648",
+"not_before": "2016-10-07T09:15:36",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1c046eb9e466b6",
+"not_before": "2016-09-23T09:10:09",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1bf1f7cb07efc5",
+"not_before": "2016-09-09T09:01:36",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1bd6489655f4cf",
+"not_before": "2016-08-19T09:03:10",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1bcd1236c5ab14",
+"not_before": "2016-08-12T09:20:10",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1bbab3ef35e286",
+"not_before": "2016-07-29T10:57:15",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1bb67e4789c5d4",
+"not_before": "2016-07-26T06:19:26",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1ba82213015ccf",
+"not_before": "2016-07-15T08:54:10",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1b9ee803d8d602",
+"not_before": "2016-07-08T08:56:15",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1b958f6ab77006",
+"not_before": "2016-07-01T06:47:40",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1b834ffbd01a5f",
+"not_before": "2016-06-17T10:35:58",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1b79eaa7764848",
+"not_before": "2016-06-10T07:33:20",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1b70c5c30d61c1",
+"not_before": "2016-06-03T09:05:45",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1b5e292e2a20bc",
+"not_before": "2016-05-20T06:16:39",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1b39623c7a6aac",
+"not_before": "2016-04-22T08:46:06",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1b302b73446da7",
+"not_before": "2016-04-15T09:01:57",
+"not_after": "2019-07-09T23:59:00"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1b136ffe01f059",
+"not_before": "2016-03-24T13:58:40",
+"not_after": "2019-06-21T13:58:40"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1b0b46654bff9e",
+"not_before": "2016-03-18T09:23:08",
+"not_after": "2019-06-15T09:23:08"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1b01fd9a3005ac",
+"not_before": "2016-03-11T08:22:23",
+"not_after": "2019-06-08T08:22:23"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1af911d99f8cc8",
+"not_before": "2016-03-04T13:58:21",
+"not_after": "2019-06-01T13:58:21"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1aefe4ae187f42",
+"not_before": "2016-02-26T14:54:55",
+"not_after": "2019-05-25T14:54:55"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1ae6749cf1f310",
+"not_before": "2016-02-19T11:06:46",
+"not_after": "2019-05-18T11:06:46"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1ac17675397712",
+"not_before": "2016-01-22T09:40:54",
+"not_after": "2019-04-20T09:40:54"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1ab8472de59da5",
+"not_before": "2016-01-15T10:28:14",
+"not_after": "2019-04-13T10:28:14"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1ab32394ef49d6",
+"not_before": "2016-01-11T12:55:17",
+"not_after": "2019-04-09T12:55:17"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1aab3405d2523b",
+"not_before": "2016-01-05T12:27:24",
+"not_after": "2019-04-03T12:27:24"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1a8e044e73df37",
+"not_before": "2015-12-14T09:08:13",
+"not_after": "2019-03-12T09:08:13"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1a80f3e2270195",
+"not_before": "2015-12-04T11:18:14",
+"not_after": "2019-03-02T11:18:14"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1a7d24d47fa64e",
+"not_before": "2015-12-01T13:58:24",
+"not_after": "2019-02-27T13:58:24"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1a77e7bea5e6db",
+"not_before": "2015-11-27T14:36:03",
+"not_after": "2019-02-23T14:36:03"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1a77df51deebd3",
+"not_before": "2015-11-27T14:00:20",
+"not_after": "2019-02-23T14:00:20"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1a6eaede04c660",
+"not_before": "2015-11-20T14:43:20",
+"not_after": "2019-02-16T14:43:20"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1a65619dfaba6a",
+"not_before": "2015-11-13T13:22:52",
+"not_after": "2019-02-09T13:22:52"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1a5ad1ec5c7cc0",
+"not_before": "2015-11-05T13:07:36",
+"not_after": "2019-02-01T13:07:36"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "1a45c7b910b165",
+"not_before": "2015-10-20T14:06:12",
+"not_after": "2019-01-16T14:06:12"
+},
+{
+"issuer_name": "C=DE, ST=Nordrhein-Westfalen, L=Bonn, O=Universitaet Bonn, OU=Hochschulrechenzentrum, CN=Universitaet Bonn CA, emailAddress=caadmin@uni-bonn.de",
+"name_value": "uni-bonn.de",
+"serial_number": "19bcb5884af17b",
+"not_before": "2015-07-08T14:47:41",
+"not_after": "2018-10-04T14:47:41"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "5f53f657df3d42413bde179b10e88244",
+"not_before": "2026-10-12T02:22:54",
+"not_after": "2027-04-29T02:22:53"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "4840c77b42e6ca399376c7faa1a2c6d2",
+"not_before": "2026-10-12T02:23:23",
+"not_after": "2027-04-29T02:23:22"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "3379e3ec31b5d6ef761e3596bbe37ed8",
+"not_before": "2026-10-12T02:23:26",
+"not_after": "2027-04-29T02:23:25"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "52cff3357b9493280cbaedea873c696a",
+"not_before": "2026-10-12T02:23:26",
+"not_after": "2027-04-29T02:23:25"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "52ed0bff3a69dae10bc44234b5ce85c3",
+"not_before": "2026-10-12T02:23:56",
+"not_after": "2027-04-29T02:23:55"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "27f799e7ba74e2dfa89d43d516640fc0",
+"not_before": "2026-10-30T10:02:09",
+"not_after": "2027-05-17T10:02:08"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "07a4b9e8928c5ff67863eea51bc6a29e",
+"not_before": "2026-10-30T20:16:37",
+"not_after": "2027-05-17T20:16:36"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "049111b066068da00b0831071004a8a8",
+"not_before": "2026-11-06T02:08:22",
+"not_after": "2027-05-24T02:08:21"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "0e7ab0835a70ddb46d473ab211f3f46e",
+"not_before": "2026-11-08T02:21:35",
+"not_after": "2027-05-26T02:21:34"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "6a756c81c82fe428155194ac275c0f5e",
+"not_before": "2026-11-11T10:01:23",
+"not_after": "2027-05-29T10:01:22"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "386c7316f57e2d996616ea3d32679c99",
+"not_before": "2026-11-12T01:04:34",
+"not_after": "2027-05-30T01:04:33"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "1409b1b80cf8381e2dd7f7d98644ff01",
+"not_before": "2026-11-13T18:31:16",
+"not_after": "2027-05-31T18:31:15"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "1a17e87c01b327caab28139ec0370c18",
+"not_before": "2026-11-14T09:01:55",
+"not_after": "2027-06-01T09:01:54"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "206e40e974365c66b4cea17b8a023943",
+"not_before": "2026-11-18T07:03:11",
+"not_after": "2027-06-05T07:03:10"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "uni-bonn.de",
+"serial_number": "0de0555a8a7069ed4a908a346eb7d35e",
+"not_before": "2026-11-19T00:55:26",
+"not_after": "2027-06-06T00:55:25"
+}
+]

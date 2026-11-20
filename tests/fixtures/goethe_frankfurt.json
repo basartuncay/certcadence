@@ -1,0 +1,86 @@
+[
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "goethe-university-frankfurt.de",
+"serial_number": "21f4b0ccf3ae9f2e4549b38a",
+"not_before": "2019-11-20T12:36:15",
+"not_after": "2022-02-21T12:36:15"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "goethe-university-frankfurt.de",
+"serial_number": "21ecd7bcb5bc7b9e479620d9",
+"not_before": "2019-11-14T13:44:14",
+"not_after": "2022-02-15T13:44:14"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "goethe-university-frankfurt.de",
+"serial_number": "21eb8e6c7892df99be7e5cf4",
+"not_before": "2019-11-13T14:19:10",
+"not_after": "2022-02-14T14:19:10"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "goethe-university-frankfurt.de",
+"serial_number": "216a5ba7a207cc76277c2776",
+"not_before": "2019-08-07T14:20:09",
+"not_after": "2021-11-08T14:20:09"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "goethe-university-frankfurt.de",
+"serial_number": "2168c187848e02dec9a8d1fe",
+"not_before": "2019-08-06T09:10:17",
+"not_after": "2021-11-07T09:10:17"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "goethe-university-frankfurt.de",
+"serial_number": "21318ec0d4dcbed0c05f8f85",
+"not_before": "2019-06-25T12:19:06",
+"not_after": "2021-09-26T12:19:06"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "goethe-university-frankfurt.de",
+"serial_number": "20f1f3e0c754d92ef0d2c04c",
+"not_before": "2019-05-08T06:25:26",
+"not_after": "2021-08-09T06:25:26"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "goethe-university-frankfurt.de",
+"serial_number": "20e7b536d4f885af552ac8ca",
+"not_before": "2019-04-30T11:55:24",
+"not_after": "2021-08-01T11:55:24"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "goethe-university-frankfurt.de",
+"serial_number": "20cbcedf8eb1272a547ff964",
+"not_before": "2019-04-09T08:01:25",
+"not_after": "2021-07-11T08:01:25"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "goethe-university-frankfurt.de",
+"serial_number": "20b959387c1717ba602bbbce",
+"not_before": "2019-03-26T07:58:39",
+"not_after": "2021-06-27T07:58:39"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "goethe-university-frankfurt.de",
+"serial_number": "1fb70103736b98bbe08e78cf",
+"not_before": "2018-09-11T08:57:29",
+"not_after": "2020-12-13T08:57:29"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "goethe-university-frankfurt.de",
+"serial_number": "1ef7f36400b07254d3d2b9d5",
+"not_before": "2018-04-19T10:56:25",
+"not_after": "2020-07-22T10:56:25"
+}
+]
