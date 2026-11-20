@@ -1,4 +1,5 @@
-"""Network: crt.sh (Certificate Transparency) and the live TLS certificate. Nothing else is contacted."""
+"""Network: crt.sh and Cert Spotter (Certificate Transparency) and the live TLS certificate. Nothing else is contacted."""
+import base64
 import hashlib
 import ipaddress
 import json
@@ -15,7 +16,11 @@ from datetime import datetime, timezone
 from . import __version__
 
 CRT_URL = "https://crt.sh/?q={}&output=json"
-MIN_GAP = 3.0  # seconds between crt.sh requests (be polite: it is a free community service)
+CS_URL = ("https://api.certspotter.com/v1/issuances?domain={}&include_subdomains=false&match_wildcards=true"
+          "&expand=dns_names&expand=issuer&expand=cert_der")
+MAX_PAGES = 5  # Cert Spotter pages per domain (free tier: about 100 requests per hour)
+MAX_RETRY_AFTER = 60  # seconds; a longer Retry-After on a 429 gives up instead of stalling the run
+MIN_GAP = 3.0  # seconds between CT requests (be polite: free community services)
 CACHE_TTL = 24 * 3600
 MAX_BYTES = 32 * 1024 * 1024
 _last = [0.0]
@@ -41,23 +46,24 @@ def cache_dir():
     return os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "certcadence")
 
 
-class _CrtShRedirectsOnly(urllib.request.HTTPRedirectHandler):
-    """A redirect off crt.sh could point at internal hosts (e.g. 169.254.169.254 on CI): refuse it."""
+class _SameHostRedirects(urllib.request.HTTPRedirectHandler):
+    """A redirect off the queried host could point at internal hosts (e.g. 169.254.169.254 on CI): refuse it.
+
+    Only a redirect to https on the same host (default port) is followed.
+    """
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         u = urllib.parse.urlsplit(newurl)
-        if u.scheme != "https" or u.hostname != "crt.sh" or u.port not in (None, 443):
+        if u.scheme != "https" or u.hostname != urllib.parse.urlsplit(req.full_url).hostname or u.port not in (None, 443) \
+                or u.username is not None:
             raise urllib.error.HTTPError(newurl, code, f"refused redirect to {newurl}", headers, fp)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-_OPENER = urllib.request.build_opener(_CrtShRedirectsOnly)
+_OPENER = urllib.request.build_opener(_SameHostRedirects)
 
 
-def fetch_ct(domain, current_only=False, retries=3, timeout=60, sleep=time.sleep, opener=_OPENER.open):
-    """crt.sh JSON rows for an already-normalized domain. Raises CTUnavailable after retries."""
-    key = domain + ("&exclude=expired" if current_only else "")
-    path = os.path.join(cache_dir(), hashlib.sha256(key.encode()).hexdigest()[:32] + ".json")
+def _cached(path):
     try:
         with open(path) as f:
             cached = json.load(f)
@@ -65,7 +71,15 @@ def fetch_ct(domain, current_only=False, retries=3, timeout=60, sleep=time.sleep
             return cached["entries"]
     except (OSError, ValueError, KeyError, TypeError, RecursionError):
         pass
-    url = CRT_URL.format(urllib.parse.quote(domain, safe="")) + ("&exclude=expired" if current_only else "")
+    return None
+
+
+def _cache_path(key):
+    return os.path.join(cache_dir(), hashlib.sha256(key.encode()).hexdigest()[:32] + ".json")
+
+
+def _get_json(url, name, retries, timeout, sleep, opener):
+    """GET url, parse JSON (response size capped). Retries 5xx/429/network errors; a 429's Retry-After is honored."""
     req = urllib.request.Request(url, headers={"User-Agent": f"certcadence/{__version__}", "Accept": "application/json"})
     err = "no attempt"
     for attempt in range(retries):
@@ -73,25 +87,107 @@ def fetch_ct(domain, current_only=False, retries=3, timeout=60, sleep=time.sleep
         if wait > 0:
             sleep(wait)
         _last[0] = time.monotonic()
+        pause = MIN_GAP * 2 ** (attempt + 1)
         try:
             with opener(req, timeout=timeout) as resp:
                 body = resp.read(MAX_BYTES + 1)
             if len(body) > MAX_BYTES:
-                raise CTUnavailable("crt.sh response too large (very many certificates); using the live certificate only")
-            entries = json.loads(body or b"[]")
-            if not isinstance(entries, list):
-                raise ValueError("unexpected JSON shape")
-            _write_cache(path, entries)
-            return entries
+                raise CTUnavailable(f"{name} response too large (very many certificates)")
+            return json.loads(body or b"[]")
         except urllib.error.HTTPError as e:
-            err = f"crt.sh HTTP {e.code}"
-            if e.code < 500 and e.code != 429:
+            err = f"{name} HTTP {e.code}"
+            if e.code == 429:
+                ra = str((e.headers or {}).get("Retry-After", "")).strip()
+                if ra.isdigit():
+                    if int(ra) > MAX_RETRY_AFTER:  # e.g. an hourly quota: do not stall the run
+                        raise CTUnavailable(f"{err}: rate limited, retry after {ra} s") from None
+                    pause = max(int(ra), 1)
+            elif e.code < 500:
                 break
         except (OSError, ValueError, RecursionError) as e:  # URLError, timeouts, resets, non-JSON or too deeply nested
-            err = f"crt.sh unavailable: {e}"
+            err = f"{name} unavailable: {e}"
         if attempt < retries - 1:
-            sleep(MIN_GAP * 2 ** (attempt + 1))
+            sleep(pause)
     raise CTUnavailable(err)
+
+
+def fetch_ct(domain, current_only=False, retries=3, timeout=60, sleep=time.sleep, opener=_OPENER.open):
+    """crt.sh JSON rows for an already-normalized domain. Raises CTUnavailable after retries."""
+    key = domain + ("&exclude=expired" if current_only else "")
+    path = _cache_path(key)
+    if (hit := _cached(path)) is not None:
+        return hit
+    url = CRT_URL.format(urllib.parse.quote(domain, safe="")) + ("&exclude=expired" if current_only else "")
+    entries = _get_json(url, "crt.sh", retries, timeout, sleep, opener)
+    if not isinstance(entries, list):
+        raise CTUnavailable("crt.sh unavailable: unexpected JSON shape")
+    _write_cache(path, entries)
+    return entries
+
+
+def _der_serial(b64):
+    """Serial number (lowercase hex) of a base64 DER certificate; None if it does not parse."""
+    try:
+        der = base64.b64decode(b64, validate=True)
+
+        def tlv(i):
+            tag, n = der[i], der[i + 1]
+            i += 2
+            if n & 0x80:
+                k = n & 0x7F
+                if not 1 <= k <= 3:
+                    raise ValueError
+                n = int.from_bytes(der[i:i + k], "big")
+                i += k
+            return tag, i, i + n
+
+        tag, i, _ = tlv(0)  # Certificate
+        tag2, i, _ = tlv(i) if tag == 0x30 else (0, 0, 0)  # TBSCertificate
+        if tag2 != 0x30:
+            return None
+        tag, s, e = tlv(i)
+        if tag == 0xA0:  # explicit version
+            tag, s, e = tlv(e)
+        return der[s:e].hex() if tag == 0x02 and e <= len(der) and e > s else None
+    except (ValueError, IndexError, TypeError):
+        return None
+
+
+def _cs_row(x):
+    """Cert Spotter issuance -> a crt.sh-shaped row; None if malformed or the serial cannot be read."""
+    try:
+        serial = _der_serial(x["cert_der"])
+        if serial is None:
+            return None
+        return {"issuer_name": x["issuer"]["name"], "name_value": "\n".join(x["dns_names"]), "serial_number": serial,
+                "not_before": x["not_before"].rstrip("Z"), "not_after": x["not_after"].rstrip("Z")}
+    except (KeyError, TypeError, AttributeError):
+        return None
+
+
+def fetch_certspotter(domain, max_pages=MAX_PAGES, retries=3, timeout=60, sleep=time.sleep, opener=_OPENER.open):
+    """Cert Spotter unexpired issuances for domain, as crt.sh-shaped rows. Raises CTUnavailable.
+
+    Follows `after` (the last issuance id) for at most max_pages pages. Malformed issuances are skipped.
+    """
+    path = _cache_path("certspotter:" + domain)
+    if (hit := _cached(path)) is not None:
+        return hit
+    rows, after = [], None
+    for _ in range(max_pages):
+        url = CS_URL.format(urllib.parse.quote(domain, safe="")) + (f"&after={urllib.parse.quote(after, safe='')}" if after else "")
+        page = _get_json(url, "Cert Spotter", retries, timeout, sleep, opener)
+        if not isinstance(page, list):
+            raise CTUnavailable("Cert Spotter unavailable: unexpected JSON shape")
+        if not page:
+            break
+        rows += [r for r in map(_cs_row, page) if r]
+        last = page[-1].get("id") if isinstance(page[-1], dict) else None
+        if not isinstance(last, str) or last == after:
+            break
+        after = last
+    _write_cache(path, rows)
+    return rows
 
 
 def _write_cache(path, entries):

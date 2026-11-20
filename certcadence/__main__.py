@@ -9,7 +9,7 @@ from . import net, report
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="certcadence", description=(
-        "Infer how each domain renews its TLS certificate (Certificate Transparency via crt.sh + the live cert) "
+        "Infer how each domain renews its TLS certificate (Certificate Transparency via crt.sh and Cert Spotter + the live cert) "
         "and when the shrinking validity caps break that cadence."))
     p.add_argument("domains", nargs="*", help="bare hostnames, e.g. example.com")
     p.add_argument("--file", help="file with one domain per line (# comments allowed)")
@@ -19,6 +19,8 @@ def main(argv=None):
                    help="evaluate as of this date (YYYY-MM-DD)")
     p.add_argument("--fail-within", type=int, metavar="DAYS",
                    help="exit 1 if any domain is at risk on or before today + DAYS")
+    p.add_argument("--source", choices=["auto", "crtsh", "certspotter", "both"], default="auto",
+                   help="CT source: auto = crt.sh, plus Cert Spotter when crt.sh fails or shows no current certificate")
     p.add_argument("--allow-private", action="store_true", help="allow IPs and hosts resolving to private addresses")
     a = p.parse_args(argv)
 
@@ -38,19 +40,31 @@ def main(argv=None):
 
     results = []
     for d in domains:
-        certs, err = [], None
-        try:
-            rows = net.fetch_ct(d)
-            certs = parse_ct(rows, d)
-            # crt.sh caps big result sets and returns the oldest rows; then ask for the valid certs as well.
-            if not certs or certs[-1]["not_after"].date() < a.today:
-                try:
-                    certs = parse_ct(rows + net.fetch_ct(d, current_only=True), d)
-                except net.CTUnavailable as e:
-                    err = f"current certificates: {e}"
-        except net.CTUnavailable as e:
-            err = str(e)
-        results.append(analyze(d, certs, net.fetch_live(d, a.allow_private), a.today, err))
+        certs, errs = [], []
+        rows = []
+        if a.source in ("auto", "crtsh", "both"):
+            try:
+                rows = net.fetch_ct(d)
+                certs = parse_ct(rows, d)
+                # crt.sh caps big result sets and returns the oldest rows; then ask for the valid certs as well.
+                if not certs or certs[-1]["not_after"].date() < a.today:
+                    try:
+                        rows += net.fetch_ct(d, current_only=True)
+                        certs = parse_ct(rows, d)
+                    except net.CTUnavailable as e:
+                        errs.append(f"current certificates: {e}")
+            except net.CTUnavailable as e:
+                errs.append(str(e))
+        # Cert Spotter lists unexpired issuances only: it fills in what a truncated or failed crt.sh lacks.
+        if a.source in ("certspotter", "both") or (
+                a.source == "auto" and (not certs or certs[-1]["not_after"].date() < a.today)):
+            try:
+                certs = parse_ct(rows + net.fetch_certspotter(d), d)
+                if a.source == "auto" and certs and certs[-1]["not_after"].date() >= a.today:
+                    errs = []  # the fallback found current certificates: the crt.sh trouble no longer matters
+            except net.CTUnavailable as e:
+                errs.append(str(e))
+        results.append(analyze(d, certs, net.fetch_live(d, a.allow_private), a.today, "; ".join(errs) or None))
 
     print(json.dumps(results, indent=2) if a.json else report.text(results, a.today))
     if a.html:

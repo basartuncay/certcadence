@@ -25,7 +25,7 @@ python -m certcadence example.com --json
 python -m certcadence --file domains.txt --fail-within 30   # exit 1 if any domain is at risk within 30 days
 ```
 
-`--today YYYY-MM-DD` evaluates as of another date. `--allow-private` allows IP addresses and hosts that resolve to private addresses (refused by default).
+`--source auto|crtsh|certspotter|both` picks the Certificate Transparency source (default `auto`: crt.sh, plus Cert Spotter when crt.sh fails or shows no current certificate). `--today YYYY-MM-DD` evaluates as of another date. `--allow-private` allows IP addresses and hosts that resolve to private addresses (refused by default).
 
 Output per domain: issuer, current lifetime, median renewal interval, automation guess, verdict (`READY`, `AT RISK on <date>`, `UNKNOWN`) and the exact rule that produced it.
 
@@ -54,7 +54,7 @@ The job fails when any domain is at risk on or before today + `fail-within-days`
 
 ## How the inference works
 
-1. **Certificate Transparency.** Every publicly trusted certificate is logged. certcadence asks [crt.sh](https://crt.sh) for the domain (`?q=<domain>&output=json`), drops the precertificate duplicates (same issuer and serial), and keeps only certificates valid for that exact name (or a one-level wildcard covering it). If the newest one has expired (crt.sh returns the oldest rows of big result sets), it also asks for the currently valid certificates.
+1. **Certificate Transparency.** Every publicly trusted certificate is logged. certcadence asks [crt.sh](https://crt.sh) for the domain (`?q=<domain>&output=json`), drops the precertificate duplicates (same issuer and serial), and keeps only certificates valid for that exact name (or a one-level wildcard covering it). If the newest one has expired (crt.sh returns the oldest rows of big result sets), it also asks for the currently valid certificates. If crt.sh still fails or shows no current certificate, it asks [SSLMate Cert Spotter](https://sslmate.com/help/reference/ct_search_api_v1) (`api.certspotter.com`, at most 5 pages per domain) and merges both lists, deduplicated by issuer and serial number. Cert Spotter lists only *unexpired* issuances, so it repairs the current part of a truncated history, not the old part.
 2. **Series.** Certificates are grouped by issuer and exact name set. The series used is the one holding the certificate the server serves now (matched by serial), else the newest one. Renewal intervals are the days between consecutive issuances, ignoring same-day reissues and gaps over 400 days (missing data or a lapse); the last 8 count.
 3. **Live certificate.** A TLS connection to port 443 reads the deployed certificate, which wins over CT for issuer and lifetime.
 4. **Automation guess** (first rule that matches):
@@ -72,7 +72,7 @@ The job fails when any domain is at risk on or before today + `fail-within-days`
 
 - **CT shows issuance, not deployment.** A certificate can be issued automatically and still be copied to a load balancer by hand. A newer certificate in CT than the one served is flagged.
 - **Automated is not the same as short.** Some CAs automate long-lived certificates (ACME with a commercial CA, or a CLM tool). certcadence calls those manual because their cadence still breaks under the caps. Read the rule line.
-- **crt.sh** is a free community service. It is sometimes down (502), lags behind the logs (the live certificate is then "not in crt.sh results"), and truncates very large result sets (big organizations with thousands of subdomains). Then the verdict is based on less data, often `UNKNOWN`. Failures are retried three times with backoff; the tool never fails a run because crt.sh is down or returns malformed data (that domain becomes `UNKNOWN`).
+- **crt.sh** is a free community service. It is sometimes down (502), lags behind the logs (the live certificate is then "not in crt.sh results"), and truncates very large result sets (big organizations with thousands of subdomains). Then the verdict is based on less data, often `UNKNOWN`. Failures are retried three times with backoff (a 429 honors `Retry-After` up to 60 s, a longer wait gives up); Cert Spotter's free tier allows about 100 unauthenticated requests per hour and may change without notice; the tool never fails a run because crt.sh is down or returns malformed data (that domain becomes `UNKNOWN`).
 - **One port, one address.** Only port 443 of the first reachable address (at most 4 are tried) is checked; SNI-based or geo-split deployments may serve other certificates.
 - **30 s per domain.** DNS, every address tried and the TLS handshake share one 30-second deadline (10 s per connect or handshake); a slower host gets a "TLS connect failed" or "DNS lookup failed" note.
 - **Public addresses only.** Without `--allow-private` the live check refuses a host if any address it resolves to is not a global IPv4 address or global unicast IPv6 (2000::/3); 6to4, Teredo, local-use NAT64 and multicast are refused, and well-known NAT64 (64:ff9b::/96) is checked by its embedded IPv4 address.
@@ -81,9 +81,9 @@ The job fails when any domain is at risk on or before today + `fail-within-days`
 
 ## Privacy
 
-Queries go to two places only: crt.sh (the domain name) and the domain itself (a TLS handshake on port 443). Redirects are followed only within https://crt.sh; any other redirect is refused. Nothing else is contacted, nothing is uploaded, no telemetry. crt.sh responses are cached for 24 hours in `~/.cache/certcadence` (or `$XDG_CACHE_HOME/certcadence`); delete that folder to clear it. The HTML report has no scripts and loads nothing from the network.
+Queries go to three places only: crt.sh and/or api.certspotter.com (the domain name; Cert Spotter only when crt.sh fails or looks truncated, or with `--source certspotter|both`) and the domain itself (a TLS handshake on port 443). A redirect is followed only to https on the same host; any other redirect is refused. Nothing else is contacted, nothing is uploaded, no telemetry. CT responses are cached for 24 hours in `~/.cache/certcadence` (or `$XDG_CACHE_HOME/certcadence`); delete that folder to clear it. The HTML report has no scripts and loads nothing from the network.
 
-Requests to crt.sh are spaced at least 3 seconds apart.
+Requests to crt.sh and Cert Spotter are spaced at least 3 seconds apart.
 
 ## Development
 

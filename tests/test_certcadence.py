@@ -179,6 +179,7 @@ class CrtSh(unittest.TestCase):
 
         out = io.StringIO()
         with mock.patch.object(net, "fetch_ct", side_effect=fetch), \
+             mock.patch.object(net, "fetch_certspotter", return_value=[]), \
              mock.patch.object(net, "fetch_live", return_value={"error": "offline test"}), redirect_stdout(out):
             code = main(list(bodies) + ["--json", "--today", "2026-11-20"])
         self.assertEqual(code, 0)
@@ -217,8 +218,8 @@ class Security(unittest.TestCase):
         finally:
             srv.shutdown()
             srv.server_close()
-        ok = net._CrtShRedirectsOnly().redirect_request(
-            urllib.request.Request(base), None, 302, "Found", {}, "https://crt.sh/?q=a.example&output=json")
+        ok = net._SameHostRedirects().redirect_request(
+            urllib.request.Request("https://crt.sh/?q=b.example"), None, 302, "Found", {}, "https://crt.sh/?q=a.example&output=json")
         self.assertEqual(ok.full_url, "https://crt.sh/?q=a.example&output=json")
 
     def test_domain_validation(self):
@@ -353,6 +354,7 @@ class Cli(unittest.TestCase):
     def cli_at(self, today, *args):
         out, err = io.StringIO(), io.StringIO()
         with mock.patch.object(net, "fetch_ct", side_effect=lambda d, current_only=False: load(BY_NAME.get(d, "empty"))), \
+             mock.patch.object(net, "fetch_certspotter", return_value=[]), \
              mock.patch.object(net, "fetch_live", return_value={"error": "offline test"}), \
              redirect_stdout(out), redirect_stderr(err):
             code = main(list(args) + ["--today", today])
@@ -487,8 +489,9 @@ class Truncation(unittest.TestCase):
 
         out = io.StringIO()
         with mock.patch.object(net, "fetch_ct", side_effect=fetch), \
+             mock.patch.object(net, "fetch_certspotter", return_value=[]), \
              mock.patch.object(net, "fetch_live", return_value={"error": "offline test"}), redirect_stdout(out):
-            main(["le.example", "--json", "--today", "2026-11-20"])
+            main(["le.example", "--source", "crtsh", "--json", "--today", "2026-11-20"])
         return calls, json.loads(out.getvalue())[0]
 
     def test_second_fetch_merged_and_deduped(self):
@@ -504,6 +507,152 @@ class Truncation(unittest.TestCase):
         self.assertEqual(calls, [False, True])
         self.assertEqual(r["certs_seen"], 6)
         self.assertEqual(r["ct_error"], "current certificates: crt.sh HTTP 502")
+
+
+def cs_pages(*names):
+    return [json.dumps(load(n)).encode() for n in names]
+
+
+class CertSpotter(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.env = mock.patch.dict(os.environ, {"XDG_CACHE_HOME": self.tmp.name})
+        self.env.start()
+        net._last[0] = 0.0
+
+    def tearDown(self):
+        self.env.stop()
+        self.tmp.cleanup()
+
+    def fetch(self, bodies, **kw):
+        """bodies: list of bytes, or HTTPError/OSError instances, served in order; returns (rows, urls)."""
+        urls, it = [], iter(bodies)
+
+        def opener(req, timeout):
+            urls.append(req.full_url)
+            b = next(it)
+            if isinstance(b, Exception):
+                raise b
+            return io.BytesIO(b)
+
+        kw.setdefault("sleep", lambda s: None)
+        return net.fetch_certspotter("le.example", opener=opener, **kw), urls
+
+    def test_parse_pagination_and_serial_from_der(self):
+        rows, urls = self.fetch(cs_pages("certspotter_page1", "certspotter_page2") + [b"[]"])
+        self.assertEqual(len(urls), 3)
+        self.assertIn("domain=le.example&include_subdomains=false", urls[0])
+        self.assertIn("expand=dns_names&expand=issuer&expand=cert_der", urls[0])
+        self.assertNotIn("after=", urls[0])
+        self.assertTrue(urls[1].endswith("&after=101"))
+        self.assertTrue(urls[2].endswith("&after=102"))
+        self.assertEqual([r["serial_number"] for r in rows], ["3a007a29dd", "3a007a48cc", "00ff"])
+        certs = parse_ct(rows, "le.example")
+        self.assertEqual(certs[0]["issuer"], "Let's Encrypt")
+        self.assertEqual(certs[0]["not_after"], datetime(2026, 11, 26, 7, 59, 59, tzinfo=timezone.utc))
+
+    def test_page_cap(self):
+        rows, urls = self.fetch(cs_pages("certspotter_page1", "certspotter_page2") * 5, max_pages=2)
+        self.assertEqual(len(urls), 2)
+        self.assertEqual(len(rows), 3)
+
+    def test_dedupes_against_crtsh_by_issuer_and_serial(self):
+        rows, _ = self.fetch(cs_pages("certspotter_page1", "certspotter_page2") + [b"[]"])
+        crt = [e for e in load("le_automated") if e["not_before"] < "2026-10-01"]
+        merged = parse_ct(crt + rows, "le.example")
+        self.assertEqual(len(merged), len(parse_ct(load("le_automated"))) + 1)  # only the 00ff cert is new
+        self.assertEqual(len({(c["issuer"], c["serial"]) for c in merged}), len(merged))
+
+    def test_429_honors_retry_after_then_succeeds(self):
+        sleeps = []
+        err = urllib.error.HTTPError("u", 429, "Too Many Requests", {"Retry-After": "7"}, None)
+        rows, urls = self.fetch([err] + cs_pages("certspotter_page2") + [b"[]"], sleep=sleeps.append)
+        self.assertEqual(len(urls), 3)
+        self.assertIn(7, sleeps)
+        self.assertEqual(len(rows), 1)
+
+    def test_429_with_long_retry_after_gives_up(self):
+        err = urllib.error.HTTPError("u", 429, "Too Many Requests", {"Retry-After": "3000"}, None)
+        with self.assertRaises(net.CTUnavailable) as cm:
+            self.fetch([err] * 3)
+        self.assertIn("429", str(cm.exception))
+
+    def test_malformed_data_is_unavailable_or_skipped(self):
+        for body in (b"<html>busy</html>", b'{"error": 1}', b"[" * 100000):
+            with self.assertRaises(net.CTUnavailable):
+                self.fetch([body], retries=1)
+        good = load("certspotter_page2")[0]
+        bad = [1, None, {"id": "9"}, {**good, "cert_der": "!!notbase64"}, {**good, "cert_der": "MAA="},
+               {**good, "not_before": None}, {**good, "issuer": 5}]
+        rows, _ = self.fetch([json.dumps(bad + [good]).encode(), b"[]"])
+        self.assertEqual([r["serial_number"] for r in rows], ["00ff"])
+        # a row that survives conversion but has a bad date is dropped by parse_ct
+        self.assertEqual(parse_ct([{**rows[0], "not_after": "garbage"}], "le.example"), [])
+
+    def test_cached(self):
+        rows, urls = self.fetch(cs_pages("certspotter_page2") + [b"[]"])
+        again, urls2 = self.fetch([])
+        self.assertEqual(rows, again)
+
+    def test_redirect_only_same_https_host(self):
+        h = net._SameHostRedirects()
+        req = urllib.request.Request("https://api.certspotter.com/v1/issuances?domain=a.example")
+        for bad in ("https://crt.sh/", "http://api.certspotter.com/", "https://api.certspotter.com:8443/",
+                    "http://169.254.169.254/"):
+            with self.assertRaises(urllib.error.HTTPError):
+                h.redirect_request(req, None, 302, "Found", {}, bad)
+        ok = h.redirect_request(req, None, 302, "Found", {}, "https://api.certspotter.com/v1/other")
+        self.assertEqual(ok.full_url, "https://api.certspotter.com/v1/other")
+
+    def cli(self, *args, crt=None, cs=None):
+        out = io.StringIO()
+        calls = []
+
+        def fetch_ct(d, current_only=False):
+            calls.append("crtsh")
+            if isinstance(crt, Exception):
+                raise crt
+            return crt if crt is not None else load("le_automated")
+
+        def fetch_cs(d):
+            calls.append("certspotter")
+            if isinstance(cs, Exception):
+                raise cs
+            return cs or []
+
+        with mock.patch.object(net, "fetch_ct", side_effect=fetch_ct), \
+             mock.patch.object(net, "fetch_certspotter", side_effect=fetch_cs), \
+             mock.patch.object(net, "fetch_live", return_value={"error": "offline test"}), redirect_stdout(out):
+            main(["le.example", "--json", "--today", "2026-11-20", *args])
+        return calls, json.loads(out.getvalue())[0]
+
+    def cs_rows(self):
+        rows, _ = self.fetch(cs_pages("certspotter_page1", "certspotter_page2") + [b"[]"])
+        return rows
+
+    def test_auto_skips_certspotter_when_crtsh_has_current_certs(self):
+        calls, r = self.cli()
+        self.assertEqual(calls, ["crtsh"])
+        self.assertEqual(r["verdict"], "ready")
+
+    def test_auto_falls_back_when_crtsh_is_down(self):
+        calls, r = self.cli(crt=net.CTUnavailable("crt.sh HTTP 502"), cs=self.cs_rows())
+        self.assertEqual(calls, ["crtsh", "certspotter"])
+        self.assertEqual((r["certs_seen"], r["ct_error"]), (3, None))
+
+    def test_both_sources_error_reported(self):
+        calls, r = self.cli(crt=net.CTUnavailable("crt.sh HTTP 502"), cs=net.CTUnavailable("Cert Spotter HTTP 429"))
+        self.assertEqual(r["verdict"], "unknown")
+        self.assertEqual(r["ct_error"], "crt.sh HTTP 502; Cert Spotter HTTP 429")
+
+    def test_source_choices(self):
+        calls, r = self.cli("--source", "certspotter", cs=self.cs_rows())
+        self.assertEqual((calls, r["certs_seen"]), (["certspotter"], 3))
+        calls, r = self.cli("--source", "both", cs=self.cs_rows())
+        self.assertEqual(calls, ["crtsh", "certspotter"])
+        self.assertEqual(r["certs_seen"], len(parse_ct(load("le_automated"))) + 1)
+        calls, _ = self.cli("--source", "crtsh", crt=[])
+        self.assertEqual(calls, ["crtsh", "crtsh"])  # crt.sh only: no fallback even with nothing found
 
 
 class Action(unittest.TestCase):

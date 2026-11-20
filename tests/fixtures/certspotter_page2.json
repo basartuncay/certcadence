@@ -1,0 +1,18 @@
+[
+ {
+  "id": "102",
+  "tbs_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "cert_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "dns_names": [
+   "le.example"
+  ],
+  "issuer": {
+   "friendly_name": "Let's Encrypt",
+   "name": "C=US, O=Let's Encrypt, CN=R11"
+  },
+  "not_before": "2026-11-19T08:00:00Z",
+  "not_after": "2027-02-17T07:59:59Z",
+  "revoked": false,
+  "cert_der": "MBIwC6ADAgECAgIA/zAAMAADAQA="
+ }
+]

@@ -68,7 +68,7 @@ def covers(names, domain):
 
 
 def parse_ct(entries, domain=None):
-    """crt.sh JSON rows -> unique certs (a precert and its final cert share issuer + serial), oldest first.
+    """crt.sh JSON rows (or Cert Spotter rows in the same shape) -> unique certs by issuer + serial, oldest first.
 
     crt.sh's q= search also returns subdomain certs, so with domain given only certs valid for it are kept.
     """
@@ -77,7 +77,7 @@ def parse_ct(entries, domain=None):
         if not isinstance(e, dict):
             continue
         try:
-            key = (e.get("issuer_ca_id"), _serial(e.get("serial_number")))
+            key = (_org(e.get("issuer_name")), _serial(e.get("serial_number")))
             if key in seen:
                 continue
             names = frozenset(n.strip().lower() for n in str(e.get("name_value") or "").split("\n") if n.strip())

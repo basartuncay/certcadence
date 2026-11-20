@@ -32,6 +32,15 @@
 
 The research note's dates (200 / 100 / 47 days on 2026-03-15 / 2027-03-15 / 2029-03-15; LE 64 days on 2027-02-10) match the primary sources.
 
+## Certificate Transparency sources
+
+- crt.sh (https://crt.sh): free community search, JSON via `?q=<domain>&output=json`; truncates large result sets.
+- SSLMate Cert Spotter, Certificate Transparency Search API v1 (https://sslmate.com/help/reference/ct_search_api_v1, read 2026-11-20):
+  - `GET https://api.certspotter.com/v1/issuances?domain=<d>`; "list all unexpired certificate issuances for a domain" (expired ones are not returned).
+  - Parameters used: `include_subdomains=false`, `match_wildcards=true`, repeated `expand=` (`dns_names`, `issuer`, `cert_der`). Pagination: "take the `id` field of the last issuance and pass it to the `after` parameter ... Repeat until an empty response is returned."
+  - Fields used: `id`, `dns_names`, `issuer.name` (RFC 2253 DN), `not_before`, `not_after` (RFC 3339), `cert_der` (base64 DER; the API has no serial field, so the serial is read from the DER).
+  - Rate limits: "You can make a limited number of unauthenticated 'List Issuances for a Domain' queries per hour, for personal or evaluation purposes" and they ask production users to sign up for a key; responses carry `x-ratelimit-limit: 100`; error code `rate_limited`; an empty page carries `Retry-After`. Terms: "SSLMate may discontinue, alter, or restrict functionality for free tier users at any time without notice." Terms of Service: https://sslmate.com/terms. certcadence sends no key, spaces requests 3 s apart, reads at most 5 pages per domain and gives up on a `Retry-After` over 60 s.
+
 ## Kill check: does a free tool already do "list my domains -> which are renewed by hand / will break when the cap drops"?
 
 Searched (WebSearch, WebFetch; ~30 min): GitHub/web for 47-day readiness tools, CT-history renewal analysis, crt.sh-based tools.
