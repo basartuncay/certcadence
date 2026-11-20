@@ -1,0 +1,373 @@
+[
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=YR1",
+  "name_value": "merckgroup.com",
+  "serial_number": "06a79bcbe924a083fd99f17862582be00cfd",
+  "not_before": "2026-10-02T18:02:49",
+  "not_after": "2026-12-31T18:02:48"
+ },
+ {
+  "issuer_name": "C=US, O=Amazon, CN=Amazon RSA 2048 S19",
+  "name_value": "merckgroup.com",
+  "serial_number": "40f62be6eb616eff87c6fb2a1b4b7250",
+  "not_before": "2026-09-23T08:57:41",
+  "not_after": "2027-04-09T09:57:41"
+ },
+ {
+  "issuer_name": "C=IE, O=DigiCert Ireland Limited, CN=DigiCert G2 TLS EU RSA4096 SHA384 2022 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "094c149c83d0a067df9c8d8af3316a9f",
+  "not_before": "2026-08-27T00:00:00",
+  "not_after": "2027-03-13T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0b85ef663e9bdcfae95fcdd4dcb6f014",
+  "not_before": "2026-08-07T00:00:00",
+  "not_after": "2027-02-21T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "093c8a00f33bb7b54eb5ec9bfc8989df",
+  "not_before": "2026-08-07T00:00:00",
+  "not_after": "2027-02-21T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "093c8a00f33bb7b54eb5ec9bfc8989df",
+  "not_before": "2026-08-07T00:00:00",
+  "not_after": "2027-02-21T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=YR2",
+  "name_value": "merckgroup.com",
+  "serial_number": "050404edc27a42ef3810baf25c595ad7e9b7",
+  "not_before": "2026-08-04T11:02:15",
+  "not_after": "2026-11-02T11:02:14"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=YR2",
+  "name_value": "merckgroup.com",
+  "serial_number": "050404edc27a42ef3810baf25c595ad7e9b7",
+  "not_before": "2026-08-04T11:02:15",
+  "not_after": "2026-11-02T11:02:14"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "05a60c6aec2777f7617e4e86495e06e0",
+  "not_before": "2026-06-27T00:00:00",
+  "not_after": "2027-01-11T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "083f65481c551ba3ee23367a05f89de5",
+  "not_before": "2026-06-27T00:00:00",
+  "not_after": "2027-01-11T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0778275a4c2d6579e893ce419015dcef",
+  "not_before": "2026-06-20T00:00:00",
+  "not_after": "2027-01-04T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0ca77c6ac7ee9275e5c5ae802f9ef511",
+  "not_before": "2026-06-20T00:00:00",
+  "not_after": "2027-01-04T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0ca77c6ac7ee9275e5c5ae802f9ef511",
+  "not_before": "2026-06-20T00:00:00",
+  "not_after": "2027-01-04T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=Amazon, CN=Amazon RSA 2048 M04",
+  "name_value": "merckgroup.com",
+  "serial_number": "0db19be87d5778e028a178b08645623c",
+  "not_before": "2026-06-19T00:00:00",
+  "not_after": "2027-01-02T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=Amazon, CN=Amazon RSA 2048 M04",
+  "name_value": "merckgroup.com",
+  "serial_number": "0db19be87d5778e028a178b08645623c",
+  "not_before": "2026-06-19T00:00:00",
+  "not_after": "2027-01-02T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0809eb954514135fef62d2df563f5b38",
+  "not_before": "2026-06-09T00:00:00",
+  "not_after": "2026-08-25T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0ec45ee34799de24e9a5406cdaf05a36",
+  "not_before": "2026-06-09T00:00:00",
+  "not_after": "2026-08-25T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0ec45ee34799de24e9a5406cdaf05a36",
+  "not_before": "2026-06-09T00:00:00",
+  "not_after": "2026-08-25T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=YR1",
+  "name_value": "merckgroup.com",
+  "serial_number": "063678cbfc88927e86f39d87f4b8ec2a09ae",
+  "not_before": "2026-06-06T10:02:28",
+  "not_after": "2026-09-04T10:02:27"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=YR1",
+  "name_value": "merckgroup.com",
+  "serial_number": "063678cbfc88927e86f39d87f4b8ec2a09ae",
+  "not_before": "2026-06-06T10:02:28",
+  "not_after": "2026-09-04T10:02:27"
+ },
+ {
+  "issuer_name": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36",
+  "name_value": "merckgroup.com",
+  "serial_number": "009c341110073fcd334f0561cf2f6043f6",
+  "not_before": "2026-06-03T00:00:00",
+  "not_after": "2026-09-01T23:59:59"
+ },
+ {
+  "issuer_name": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36",
+  "name_value": "merckgroup.com",
+  "serial_number": "009c341110073fcd334f0561cf2f6043f6",
+  "not_before": "2026-06-03T00:00:00",
+  "not_after": "2026-09-01T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=Amazon, CN=Amazon RSA 2048 M04",
+  "name_value": "merckgroup.com",
+  "serial_number": "0240038cb5c0fca6119c4bc0a8e5a60b",
+  "not_before": "2026-04-23T00:00:00",
+  "not_after": "2026-11-06T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=R12",
+  "name_value": "merckgroup.com",
+  "serial_number": "05ba8b99aa98faf0259736f93bd9ffd3425f",
+  "not_before": "2026-04-07T09:02:13",
+  "not_after": "2026-07-06T09:02:12"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=R12",
+  "name_value": "merckgroup.com",
+  "serial_number": "05ba8b99aa98faf0259736f93bd9ffd3425f",
+  "not_before": "2026-04-07T09:02:13",
+  "not_after": "2026-07-06T09:02:12"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0518984d0c9b252574183379df5714e3",
+  "not_before": "2026-02-18T00:00:00",
+  "not_after": "2026-08-25T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "05911e2106eb534de5f361c6b838109b",
+  "not_before": "2026-02-18T00:00:00",
+  "not_after": "2026-08-25T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "05911e2106eb534de5f361c6b838109b",
+  "not_before": "2026-02-18T00:00:00",
+  "not_after": "2026-08-25T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=R12",
+  "name_value": "merckgroup.com",
+  "serial_number": "064204f0c7d6e7e04742e9f175e4e62d09c0",
+  "not_before": "2026-02-06T00:02:39",
+  "not_after": "2026-05-07T00:02:38"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=R12",
+  "name_value": "merckgroup.com",
+  "serial_number": "064204f0c7d6e7e04742e9f175e4e62d09c0",
+  "not_before": "2026-02-06T00:02:39",
+  "not_after": "2026-05-07T00:02:38"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=R12",
+  "name_value": "merckgroup.com",
+  "serial_number": "057029c81c47b5f9b42ec02540f931ed1d34",
+  "not_before": "2025-12-05T23:02:25",
+  "not_after": "2026-03-05T23:02:24"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=R12",
+  "name_value": "merckgroup.com",
+  "serial_number": "057029c81c47b5f9b42ec02540f931ed1d34",
+  "not_before": "2025-12-05T23:02:25",
+  "not_after": "2026-03-05T23:02:24"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=R13",
+  "name_value": "merckgroup.com",
+  "serial_number": "064137ba2b6846f551daba6329fd001f218c",
+  "not_before": "2025-10-07T05:01:43",
+  "not_after": "2026-01-05T05:01:42"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=R13",
+  "name_value": "merckgroup.com",
+  "serial_number": "064137ba2b6846f551daba6329fd001f218c",
+  "not_before": "2025-10-07T05:01:43",
+  "not_after": "2026-01-05T05:01:42"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0721a7b830eacdf5bcf64052b26bb84f",
+  "not_before": "2025-09-02T00:00:00",
+  "not_after": "2026-08-25T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0a42f2f07860d2c695bb3989ba2f7e08",
+  "not_before": "2025-09-02T00:00:00",
+  "not_after": "2026-08-25T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0a42f2f07860d2c695bb3989ba2f7e08",
+  "not_before": "2025-09-02T00:00:00",
+  "not_after": "2026-08-25T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "04df1e1b94d8bee45d6551728005a130",
+  "not_before": "2025-08-26T00:00:00",
+  "not_after": "2026-08-25T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "032df4e1444168835b8d6dc319d31108",
+  "not_before": "2025-08-26T00:00:00",
+  "not_after": "2026-08-25T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "032df4e1444168835b8d6dc319d31108",
+  "not_before": "2025-08-26T00:00:00",
+  "not_after": "2026-08-25T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0140632b0854aa72741103725fb61df5",
+  "not_before": "2025-08-17T00:00:00",
+  "not_after": "2026-08-18T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "07e89a1dd1fdf82e5b50b4509f010b28",
+  "not_before": "2025-08-17T00:00:00",
+  "not_after": "2026-08-18T23:59:59"
+ },
+ {
+  "issuer_name": "C=IE, O=DigiCert Ireland Limited, CN=DigiCert G2 TLS EU RSA4096 SHA384 2022 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0707c60f0c1871a70dbb732445c4385a",
+  "not_before": "2025-08-11T00:00:00",
+  "not_after": "2026-09-11T23:59:59"
+ },
+ {
+  "issuer_name": "C=IE, O=DigiCert Ireland Limited, CN=DigiCert G2 TLS EU RSA4096 SHA384 2022 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0f2ff1de0d62022df36e0af662de5a1a",
+  "not_before": "2025-08-11T00:00:00",
+  "not_after": "2026-09-11T23:59:59"
+ },
+ {
+  "issuer_name": "C=IE, O=DigiCert Ireland Limited, CN=DigiCert G2 TLS EU RSA4096 SHA384 2022 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0f2ff1de0d62022df36e0af662de5a1a",
+  "not_before": "2025-08-11T00:00:00",
+  "not_after": "2026-09-11T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=R11",
+  "name_value": "merckgroup.com",
+  "serial_number": "06102767b275cbbfa18f5f19c75c8c6bcc6b",
+  "not_before": "2025-07-18T05:02:14",
+  "not_after": "2025-10-16T05:02:13"
+ },
+ {
+  "issuer_name": "C=US, O=Let's Encrypt, CN=R11",
+  "name_value": "merckgroup.com",
+  "serial_number": "06102767b275cbbfa18f5f19c75c8c6bcc6b",
+  "not_before": "2025-07-18T05:02:14",
+  "not_after": "2025-10-16T05:02:13"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "01115e82f2a979946488fd5ed7039fba",
+  "not_before": "2025-06-20T00:00:00",
+  "not_after": "2025-10-18T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "083885c3b0d4e7a775a65713a570fa98",
+  "not_before": "2025-06-20T00:00:00",
+  "not_after": "2025-10-18T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "083885c3b0d4e7a775a65713a570fa98",
+  "not_before": "2025-06-20T00:00:00",
+  "not_after": "2025-10-18T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0c47f5c1666c21611e7215309db1afe8",
+  "not_before": "2025-06-13T00:00:00",
+  "not_after": "2025-10-18T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0f6c4186dd6c406783c829a4e4879b6d",
+  "not_before": "2025-06-13T00:00:00",
+  "not_after": "2025-10-18T23:59:59"
+ },
+ {
+  "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G3 TLS ECC SHA384 2020 CA1",
+  "name_value": "merckgroup.com",
+  "serial_number": "0f6c4186dd6c406783c829a4e4879b6d",
+  "not_before": "2025-06-13T00:00:00",
+  "not_after": "2025-10-18T23:59:59"
+ }
+]

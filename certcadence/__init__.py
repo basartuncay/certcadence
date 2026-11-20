@@ -3,6 +3,7 @@
 Pure analysis lives here (no network); fetching is in certcadence.net.
 """
 import ipaddress
+import math
 import re
 import statistics
 from datetime import date, datetime, timedelta, timezone
@@ -54,8 +55,10 @@ def _dt(s):
 
 
 def _org(issuer_name):
-    m = re.search(r'(?:^|,\s*)O=(?:"([^"]*)"|([^,]*))', issuer_name or "")
-    return ((m.group(1) or m.group(2)) if m else "").strip() or (issuer_name or "unknown")
+    # crt.sh quotes a comma in a value (O="DigiCert, Inc."), Cert Spotter escapes it (O=DigiCert\, Inc.): same org.
+    m = re.search(r'(?:^|,\s*)O=(?:"([^"]*)"|((?:\\.|[^,\\])*))', issuer_name or "")
+    org = (m.group(1) or re.sub(r"\\(.)", r"\1", m.group(2) or "")) if m else ""
+    return org.strip() or (issuer_name or "unknown")
 
 
 def _serial(s):
@@ -187,11 +190,16 @@ def analyze(domain, certs, live, today, ct_error=None):
         if hit:
             # Expected first renewal: one median interval after the current issuance, at the latest at expiry.
             due = current["not_after"] if m is None else min(current["not_after"], current["not_before"] + timedelta(days=m))
-            r["at_risk_on"] = max(hit[0], due.date()).isoformat()
+            if due.date() < hit[0]:
+                # Renewals before the cap still fit (earlier caps fit the cadence): the first one on or after the cap
+                # date is issuance + k * cadence, smallest k.
+                k = math.ceil((hit[0] - current["not_before"].date()).days / cadence)
+                due = current["not_before"] + timedelta(days=k * cadence)
+            r["at_risk_on"] = due.date().isoformat()
             r["verdict"] = "at_risk"
             r["rule"] = (f"manual ({why}); a {cadence:g}-day cadence does not fit the {hit[1]}-day cap "
                          f"({hit[2]}, from {hit[0]}); first renewal under it: {r['at_risk_on']} "
-                         f"(later of cap date and expected next renewal)")
+                         f"(first expected renewal on or after the cap date)")
         else:
             r["verdict"] = "ready"
             r["rule"] = f"manual ({why}), but a {cadence:g}-day cadence fits every announced cap"

@@ -15,7 +15,9 @@ from datetime import datetime, timezone
 
 from . import __version__
 
-CRT_URL = "https://crt.sh/?q={}&output=json"
+# match== asks for the exact identity: without it crt.sh also returns every subdomain cert and, for large domains,
+# cuts the list to its oldest rows, so the expired part of a short-lived series (90-day certs) went missing.
+CRT_URL = "https://crt.sh/?q={}&match==&output=json"
 CS_URL = ("https://api.certspotter.com/v1/issuances?domain={}&include_subdomains=false&match_wildcards=true"
           "&expand=dns_names&expand=issuer&expand=cert_der")
 MAX_PAGES = 5  # Cert Spotter pages per domain (free tier: about 100 requests per hour)
@@ -113,11 +115,10 @@ def _get_json(url, name, retries, timeout, sleep, opener):
 
 def fetch_ct(domain, current_only=False, retries=3, timeout=60, sleep=time.sleep, opener=_OPENER.open):
     """crt.sh JSON rows for an already-normalized domain. Raises CTUnavailable after retries."""
-    key = domain + ("&exclude=expired" if current_only else "")
-    path = _cache_path(key)
+    url = CRT_URL.format(urllib.parse.quote(domain, safe="")) + ("&exclude=expired" if current_only else "")
+    path = _cache_path(url)  # keyed by the URL: a cached result of another query form is not reused
     if (hit := _cached(path)) is not None:
         return hit
-    url = CRT_URL.format(urllib.parse.quote(domain, safe="")) + ("&exclude=expired" if current_only else "")
     entries = _get_json(url, "crt.sh", retries, timeout, sleep, opener)
     if not isinstance(entries, list):
         raise CTUnavailable("crt.sh unavailable: unexpected JSON shape")

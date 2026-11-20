@@ -85,7 +85,9 @@ class Fixtures(unittest.TestCase):
 
     def test_wildcard_200_day_cert_hits_100_day_cap(self):
         r = run("wildcard")
-        self.assertEqual((r["lifetime_days"], r["verdict"], r["at_risk_on"]), (199, "at_risk", "2027-03-15"))
+        # renewed at expiry 2026-12-16 (before the 2027-03-15 cap, still 200 days allowed); the next one, 2026-06-01
+        # + 2 x 199 days, is the first under the 100-day cap
+        self.assertEqual((r["lifetime_days"], r["verdict"], r["at_risk_on"]), (199, "at_risk", "2027-07-04"))
 
     def test_empty_ct_is_unknown(self):
         r = run("empty")
@@ -113,6 +115,23 @@ class Fixtures(unittest.TestCase):
         # the 2019 LE certs (2-day reissue) lie before a 7-year gap and do not count
         self.assertEqual((r["intervals"], r["automation"], r["verdict"]), ([60], "acme-like", "ready"))
         self.assertEqual(analyze("kit.edu", certs, None, TODAY)["intervals"], [60])
+
+    def test_merckgroup_exact_match_rows_keep_the_90_day_series(self):
+        # Real crt.sh rows of ?q=merckgroup.com&match== (from 2025-06). Without match== crt.sh returned 2830 rows
+        # ending 2022 (subdomains, oldest first) and &exclude=expired only the live 90-day cert: one-cert series.
+        rows = load("merckgroup_com")
+        live = study_live("Let's Encrypt", "06A79BCBE924A083FD99F17862582BE00CFD",
+                          "2026-10-02T18:02:49+00:00", "2026-12-31T18:02:48+00:00")
+        r = analyze("merckgroup.com", parse_ct(rows, "merckgroup.com"), live, TODAY)
+        self.assertEqual((r["intervals"][-3:], r["automation"], r["verdict"]), ([60, 59, 59], "acme-like", "ready"))
+        unexpired = [x for x in rows if x["not_after"] >= TODAY.isoformat()]
+        self.assertEqual(analyze("merckgroup.com", parse_ct(unexpired, "merckgroup.com"), live, TODAY)["intervals"], [])
+
+    def test_issuer_org_same_for_crtsh_quotes_and_certspotter_escapes(self):
+        crt = {"issuer_name": 'C=US, O="DigiCert, Inc.", CN=GeoTrust G5', "serial_number": "0a",
+               "name_value": "x.example", "not_before": "2026-01-01T00:00:00", "not_after": "2026-07-01T00:00:00"}
+        cs = dict(crt, issuer_name="C=US, O=DigiCert\\, Inc., CN=GeoTrust G5")
+        self.assertEqual([c["issuer"] for c in parse_ct([crt, cs])], ["DigiCert, Inc."])  # one cert, one org
 
 
 def study_live(issuer, serial, nb, na):
@@ -182,7 +201,7 @@ class CrtSh(unittest.TestCase):
             net.fetch_ct("example.com", opener=opener, sleep=sleeps.append)
         self.assertIn("502", str(cm.exception))
         self.assertEqual(len(calls), 3)
-        self.assertEqual(calls[0], "https://crt.sh/?q=example.com&output=json")
+        self.assertEqual(calls[0], "https://crt.sh/?q=example.com&match==&output=json")
         self.assertIn(6.0, sleeps)
         self.assertIn(12.0, sleeps)
 
@@ -510,7 +529,8 @@ class Review(unittest.TestCase):
 
     def test_le_renewed_at_expiry_hits_64_day_cap(self):
         r = analyze("x.example", series("Let's Encrypt", date(2026, 11, 10), 89, 90), None, TODAY)
-        self.assertEqual((r["automation"], r["verdict"], r["at_risk_on"]), ("manual", "at_risk", "2027-02-10"))
+        # next renewal 2027-02-07 is 3 days before the 64-day cap; the one after, 2026-11-10 + 2 x 89, is under it
+        self.assertEqual((r["automation"], r["verdict"], r["at_risk_on"]), ("manual", "at_risk", "2027-05-07"))
         self.assertIn("64-day cap", r["rule"])
 
     def test_cadence_equal_to_cap_fits(self):
