@@ -19,10 +19,10 @@ A domain renewed by hand once a year cannot keep that rhythm. certcadence takes 
 Python 3.9+, standard library only, nothing to install.
 
 ```sh
-python -m certcadence example.com python.org
-python -m certcadence --file domains.txt --html report.html
-python -m certcadence example.com --json
-python -m certcadence --file domains.txt --fail-within 30   # exit 1 if any domain is at risk within 30 days
+python3 -m certcadence example.com python.org
+python3 -m certcadence --file domains.txt --html report.html
+python3 -m certcadence example.com --json
+python3 -m certcadence --file domains.txt --fail-within 30   # exit 1 if any domain is at risk within 30 days
 ```
 
 `--source auto|crtsh|certspotter|both` picks the Certificate Transparency source (default `auto`: crt.sh, plus Cert Spotter when crt.sh fails or shows no current certificate). `--today YYYY-MM-DD` evaluates as of another date. `--allow-private` allows IP addresses and hosts that resolve to private addresses (refused by default).
@@ -88,7 +88,7 @@ Requests to crt.sh and Cert Spotter are spaced at least 3 seconds apart.
 ## Development
 
 ```sh
-python -m unittest -v      # offline, uses fixtures in tests/fixtures
+python3 -m unittest -v      # offline, uses fixtures in tests/fixtures
 ```
 
 ## License
