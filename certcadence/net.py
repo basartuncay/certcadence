@@ -113,8 +113,18 @@ def _get_json(url, name, retries, timeout, sleep, opener):
     raise CTUnavailable(err)
 
 
-def fetch_ct(domain, current_only=False, retries=3, timeout=60, sleep=time.sleep, opener=_OPENER.open):
-    """crt.sh JSON rows for an already-normalized domain. Raises CTUnavailable after retries."""
+def fetch_ct(domain, current_only=False, **kw):
+    """crt.sh JSON rows for an already-normalized domain. Raises CTUnavailable after retries.
+
+    An exact-name query misses a certificate that covers a subdomain only via *.parent, so that name is asked too
+    (unless the parent is a bare TLD); parse_ct dedupes and filters with covers().
+    """
+    rows = _fetch_name(domain, current_only, **kw)
+    parent = domain.split(".", 1)[-1]
+    return rows + _fetch_name("*." + parent, current_only, **kw) if "." in parent else rows
+
+
+def _fetch_name(domain, current_only, retries=3, timeout=60, sleep=time.sleep, opener=_OPENER.open):
     url = CRT_URL.format(urllib.parse.quote(domain, safe="")) + ("&exclude=expired" if current_only else "")
     path = _cache_path(url)  # keyed by the URL: a cached result of another query form is not reused
     if (hit := _cached(path)) is not None:

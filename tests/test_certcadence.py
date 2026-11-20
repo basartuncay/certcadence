@@ -209,6 +209,23 @@ class CrtSh(unittest.TestCase):
         r = analyze("example.com", [], None, TODAY, ct_error="crt.sh HTTP 503")
         self.assertEqual((r["verdict"], r["ct_error"]), ("unknown", "crt.sh HTTP 503"))
 
+    def test_subdomain_also_queries_its_covering_wildcard(self):
+        wild = [dict(r, name_value="*.wild.example") for r in load("wildcard")]
+        urls = []
+
+        def opener(req, timeout):
+            urls.append(req.full_url)
+            return io.BytesIO(json.dumps(wild if "q=%2A.wild.example" in req.full_url else []).encode())
+
+        rows = net.fetch_ct("www.wild.example", opener=opener, sleep=lambda s: None)
+        self.assertEqual(urls, ["https://crt.sh/?q=www.wild.example&match==&output=json",
+                                "https://crt.sh/?q=%2A.wild.example&match==&output=json"])
+        self.assertTrue(parse_ct(rows, "www.wild.example"))
+        self.assertFalse(parse_ct(rows, "wild.example"))  # a wildcard does not cover its apex
+        urls.clear()
+        net.fetch_ct("wild.example", opener=opener, sleep=lambda s: None)
+        self.assertEqual(len(urls), 1)  # apex: no wildcard query
+
     def test_success_is_cached(self):
         body = json.dumps(load("le_automated")).encode()
         n = []
