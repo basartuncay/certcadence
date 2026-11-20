@@ -175,6 +175,12 @@ def analyze(domain, certs, live, today, ct_error=None):
     caps = caps_for(current["issuer"])
     m = r["median_renewal_days"]
     if auto == "manual":
+        if m is not None and life >= 180 and m < life / 2:
+            # One cert line is renewed at >= ~60% of its lifetime, so a shorter median on long-lived certs comes from
+            # parallel lines further apart than the event window: no cadence, the lifetime counts.
+            r["notes"].append(f"median gap {m:g} days is under half the {life}-day lifetime: parallel certificate "
+                              "lines, not a renewal cadence; the lifetime counts")
+            m = None
         cadence = min(x for x in (m, life) if x)  # a manual process renews at the latest when the cert expires
         hit = next(((d, days, src) for d, days, src in caps if not _fits(cadence, days)), None)
         r["caps"] = _caps(caps, cadence)

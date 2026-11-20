@@ -1,0 +1,268 @@
+[
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS RSA 1",
+"name_value": "uni-stuttgart.de",
+"serial_number": "6aa9dc612ebae350ff10909c32685140",
+"not_before": "2026-09-21T15:31:36",
+"not_after": "2027-04-08T15:31:35"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS RSA 1",
+"name_value": "uni-stuttgart.de",
+"serial_number": "00d919862507ec2cacffab0c6c3afe4f",
+"not_before": "2025-11-28T12:15:26",
+"not_after": "2026-11-28T12:15:26"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS RSA 1",
+"name_value": "uni-stuttgart.de",
+"serial_number": "07808a257c156a3d13008531b4830b47",
+"not_before": "2025-11-28T12:15:18",
+"not_after": "2026-11-28T12:15:18"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS RSA 1",
+"name_value": "uni-stuttgart.de",
+"serial_number": "0bb61854d937f114588f735c119f9a86",
+"not_before": "2025-11-10T09:37:11",
+"not_after": "2026-11-10T09:37:11"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS RSA 1",
+"name_value": "uni-stuttgart.de",
+"serial_number": "315c7f0507c6ce7c723571f8604976a7",
+"not_before": "2025-10-01T12:47:08",
+"not_after": "2026-10-01T12:47:08"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS RSA 1",
+"name_value": "uni-stuttgart.de",
+"serial_number": "67ec0097aeeba5bc6ea24acdf342e161",
+"not_before": "2025-07-01T08:57:15",
+"not_after": "2026-07-01T08:57:15"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "00dccb230ce2fcf140e11c0070d90068b6",
+"not_before": "2024-12-10T00:00:00",
+"not_after": "2025-12-10T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "7dc8295b7c40c46723c9f713131d8315",
+"not_before": "2024-12-10T00:00:00",
+"not_after": "2025-12-10T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "008cbc05cd76030f8782f7effa500e2c25",
+"not_before": "2024-12-06T00:00:00",
+"not_after": "2025-12-06T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "4c33e1a4dfffb49393e55f20d5eadf32",
+"not_before": "2024-12-06T00:00:00",
+"not_after": "2025-12-06T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+"name_value": "uni-stuttgart.de",
+"serial_number": "00f53892a5eff8fe8f567a527ea44831e6",
+"not_before": "2024-10-24T00:00:00",
+"not_after": "2025-01-22T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "6d8aba4319fe6da8acc00a9fd95aad94",
+"not_before": "2024-10-08T00:00:00",
+"not_after": "2025-10-08T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "00915aa8ca8dcbd68e5232345e53677050",
+"not_before": "2024-10-07T00:00:00",
+"not_after": "2025-10-07T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "1fbfc5245ddc1ae5bd0b84e9523d3cc9",
+"not_before": "2024-04-08T00:00:00",
+"not_after": "2025-04-08T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "008ff98cdf9f1d5d51b7a7acf46d7a7d28",
+"not_before": "2024-04-08T00:00:00",
+"not_after": "2025-04-08T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+"name_value": "uni-stuttgart.de",
+"serial_number": "4dd774e4cdd9f9edbc5ddf08a4d6a825",
+"not_before": "2023-11-15T00:00:00",
+"not_after": "2024-02-13T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "7fdcb2deaa4c9d247000e095828f01a3",
+"not_before": "2023-11-07T00:00:00",
+"not_after": "2024-11-06T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "0d0c8a99c654519bc0a59baadebd481b",
+"not_before": "2023-11-02T00:00:00",
+"not_after": "2024-11-01T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "18b7ea6ec5df5dd93896340e7dc81e5f",
+"not_before": "2023-04-17T00:00:00",
+"not_after": "2024-04-16T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "41d18e1e6ed6e119db0ed049fb724405",
+"not_before": "2023-04-17T00:00:00",
+"not_after": "2024-04-16T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Organization Validation Secure Server CA",
+"name_value": "uni-stuttgart.de",
+"serial_number": "00a99768dc7f8683e1c9917ce3a5323b49",
+"not_before": "2023-02-07T00:00:00",
+"not_after": "2024-02-07T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+"name_value": "uni-stuttgart.de",
+"serial_number": "6fe90a2a42030b3ea5fa650c7c83826d",
+"not_before": "2022-12-15T00:00:00",
+"not_after": "2023-03-15T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "uni-stuttgart.de",
+"serial_number": "7c3c2b68aab0730b768adc0e87c00ab2",
+"not_before": "2022-11-08T00:00:00",
+"not_after": "2023-11-08T23:59:59"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-stuttgart.de",
+"serial_number": "266e6c7076414bb0aec7fb24",
+"not_before": "2022-04-07T14:02:11",
+"not_after": "2023-05-08T14:02:11"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-stuttgart.de",
+"serial_number": "265d09ca7db73fe6519d50b6",
+"not_before": "2022-03-25T09:32:45",
+"not_after": "2023-04-25T09:32:45"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-stuttgart.de",
+"serial_number": "26206a92cae6ec7ef98fdf97",
+"not_before": "2022-02-07T09:57:27",
+"not_after": "2023-03-10T09:57:27"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+"name_value": "uni-stuttgart.de",
+"serial_number": "008804a6f52572c1beea716b8c5eb97e42",
+"not_before": "2021-12-14T00:00:00",
+"not_after": "2022-03-14T23:59:59"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-stuttgart.de",
+"serial_number": "243c6b782d0d9c059d279394",
+"not_before": "2021-02-05T07:04:10",
+"not_after": "2022-03-09T07:04:10"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "uni-stuttgart.de",
+"serial_number": "20f3a5f7c2c0bde9fcc952bc",
+"not_before": "2019-05-09T13:17:35",
+"not_after": "2021-08-10T13:17:35"
+},
+{
+"issuer_name": "C=DE, L=Stuttgart, O=Universitaet Stuttgart, CN=Universitaet Stuttgart CA - G01, emailAddress=ca-g01@uni-stuttgart.de",
+"name_value": "uni-stuttgart.de",
+"serial_number": "17afae0eb10880",
+"not_before": "2014-06-05T08:55:27",
+"not_after": "2019-06-04T08:55:27"
+},
+{
+"issuer_name": "C=DE, L=Stuttgart, O=Universitaet Stuttgart, CN=Universitaet Stuttgart CA - G01, emailAddress=ca-g01@uni-stuttgart.de",
+"name_value": "uni-stuttgart.de",
+"serial_number": "17759242272534",
+"not_before": "2014-04-22T07:05:23",
+"not_after": "2019-04-02T00:00:00"
+},
+{
+"issuer_name": "C=DE, L=Stuttgart, O=Universitaet Stuttgart, CN=Universitaet Stuttgart CA - G01, emailAddress=ca-g01@uni-stuttgart.de",
+"name_value": "uni-stuttgart.de",
+"serial_number": "1244d6be",
+"not_before": "2011-07-19T10:15:10",
+"not_after": "2016-07-17T10:15:10"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS RSA 1",
+"name_value": "adserv16.uni-stuttgart.de\nuni-stuttgart.de",
+"serial_number": "07808a257c156a3d13008531b4830b47",
+"not_before": "2025-11-28T12:15:18",
+"not_after": "2026-11-28T12:15:18"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS RSA 1",
+"name_value": "adserv17.uni-stuttgart.de\nuni-stuttgart.de\nwww.uni-stuttgart.de",
+"serial_number": "00d919862507ec2cacffab0c6c3afe4f",
+"not_before": "2025-11-28T12:15:26",
+"not_after": "2026-11-28T12:15:26"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS RSA 1",
+"name_value": "adserv15.uni-stuttgart.de\nuni-stuttgart.de",
+"serial_number": "6aa9dc612ebae350ff10909c32685140",
+"not_before": "2026-09-21T15:31:36",
+"not_after": "2027-04-08T15:31:35"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS RSA 1",
+"name_value": "redirector.rus.uni-stuttgart.de\nspeedtest.uni-s.de\nuni-s.de\nuni-st.de\nuni-stuttgart.de\nunistuttgart.de\nurlshortener.rus.uni-stuttgart.de",
+"serial_number": "36fa063dac4f169ecefc01db256d872f",
+"not_before": "2026-10-12T06:21:29",
+"not_after": "2027-04-29T06:21:28"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS RSA 1",
+"name_value": "adserv17.uni-stuttgart.de\nuni-stuttgart.de\nwww.adserv17.uni-stuttgart.de",
+"serial_number": "38e2f94439214498ac3528f8b8ac3527",
+"not_before": "2026-11-19T12:18:33",
+"not_after": "2027-06-06T12:18:32"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS RSA 1",
+"name_value": "adserv16.uni-stuttgart.de\nuni-stuttgart.de",
+"serial_number": "6df94a68f1b1e838bd773e1e35beb18e",
+"not_before": "2026-11-19T12:29:46",
+"not_after": "2027-06-06T12:29:45"
+}
+]

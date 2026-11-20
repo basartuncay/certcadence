@@ -146,6 +146,15 @@ class Study20261120(unittest.TestCase):
         self.assertEqual((r["automation"], r["verdict"]), ("acme-like", "ready"))
         self.assertEqual(set(r["intervals"]), {59})
 
+    def test_uni_stuttgart_parallel_lines_are_not_a_cadence(self):
+        # 199/365-day HARICA lines 20-90 days apart (beyond the event window) gave a 39-day median and READY.
+        live = study_live("Hellenic Academic and Research Institutions CA", "36FA063DAC4F169ECEFC01DB256D872F",
+                          "2026-10-12T06:21:29+00:00", "2027-04-29T06:21:28+00:00")
+        r = analyze("uni-stuttgart.de", parse_ct(load("uni_stuttgart_de"), "uni-stuttgart.de"), live, TODAY)
+        self.assertEqual((r["median_renewal_days"], r["automation"], r["verdict"], r["at_risk_on"]),
+                         (39, "manual", "at_risk", "2027-04-29"))
+        self.assertIn("199-day cadence does not fit the 100-day cap", r["rule"])
+
     def test_short_lived_renewals_stay_apart(self):
         # the 7-day floor is capped at half the lifetime: 6-day certs renewed every 4 days are 4-day intervals
         r = analyze("x.example", series("Let's Encrypt", date(2026, 11, 18), 4, 6), None, TODAY)
