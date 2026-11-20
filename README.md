@@ -93,4 +93,4 @@ python3 -m unittest -v      # offline, uses fixtures in tests/fixtures
 
 ## License
 
-Not chosen yet.
+MIT, see [LICENSE](LICENSE).
