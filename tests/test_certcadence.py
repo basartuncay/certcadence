@@ -1,8 +1,10 @@
 import http.server
+import base64
 import io
 import ipaddress
 import json
 import os
+import random
 import subprocess
 import tempfile
 import textwrap
@@ -604,7 +606,7 @@ class CertSpotter(unittest.TestCase):
         ok = h.redirect_request(req, None, 302, "Found", {}, "https://api.certspotter.com/v1/other")
         self.assertEqual(ok.full_url, "https://api.certspotter.com/v1/other")
 
-    def cli(self, *args, crt=None, cs=None):
+    def cli(self, *args, crt=None, cs=None, live=None):
         out = io.StringIO()
         calls = []
 
@@ -622,7 +624,7 @@ class CertSpotter(unittest.TestCase):
 
         with mock.patch.object(net, "fetch_ct", side_effect=fetch_ct), \
              mock.patch.object(net, "fetch_certspotter", side_effect=fetch_cs), \
-             mock.patch.object(net, "fetch_live", return_value={"error": "offline test"}), redirect_stdout(out):
+             mock.patch.object(net, "fetch_live", return_value=live or {"error": "offline test"}), redirect_stdout(out):
             main(["le.example", "--json", "--today", "2026-11-20", *args])
         return calls, json.loads(out.getvalue())[0]
 
@@ -634,6 +636,15 @@ class CertSpotter(unittest.TestCase):
         calls, r = self.cli()
         self.assertEqual(calls, ["crtsh"])
         self.assertEqual(r["verdict"], "ready")
+
+    def test_auto_queries_certspotter_when_live_cert_missing_from_crtsh(self):
+        live = {"issuer": "Let's Encrypt", "not_before": datetime(2026, 11, 1, tzinfo=timezone.utc),
+                "not_after": datetime(2027, 1, 30, tzinfo=timezone.utc), "serial": "DE:AD:BE:EF"}
+        calls, _ = self.cli(live=live)
+        self.assertEqual(calls, ["crtsh", "certspotter"])
+        known = parse_ct(load("le_automated"))[-1]["serial"]
+        calls, _ = self.cli(live=dict(live, serial=known))  # live cert is in crt.sh: no second source
+        self.assertEqual(calls, ["crtsh"])
 
     def test_auto_falls_back_when_crtsh_is_down(self):
         calls, r = self.cli(crt=net.CTUnavailable("crt.sh HTTP 502"), cs=self.cs_rows())
@@ -653,6 +664,40 @@ class CertSpotter(unittest.TestCase):
         self.assertEqual(r["certs_seen"], len(parse_ct(load("le_automated"))) + 1)
         calls, _ = self.cli("--source", "crtsh", crt=[])
         self.assertEqual(calls, ["crtsh", "crtsh"])  # crt.sh only: no fallback even with nothing found
+
+
+class DerSerial(unittest.TestCase):
+    REAL = load("real_cert")
+    DER = base64.b64decode(REAL["cert_der"])
+
+    def test_matches_openssl_serial(self):
+        got = net._der_serial(self.REAL["cert_der"])
+        self.assertEqual(got.lstrip("0"), self.REAL["openssl_serial"].lower())  # DER keeps a sign-padding 00
+
+    def test_rejects_indefinite_oversized_and_long_lengths(self):
+        enc = lambda b: base64.b64encode(b).decode()
+        for bad in (b"\x30\x80" + self.DER[2:],  # indefinite length
+                    b"\x30\x84\xff\xff\xff\xff" + self.DER[4:],  # longer than the buffer
+                    b"\x30\x85\x00\x00\x00\x00\x10" + self.DER[4:],  # length-of-length 5
+                    b"\x30\x82", b"\x30", b"", self.DER[:20]):
+            self.assertIsNone(net._der_serial(enc(bad)), bad[:8])
+        self.assertIsNone(net._der_serial("!!not base64"))
+        self.assertIsNone(net._der_serial(None))
+
+    def test_fuzz_never_raises(self):
+        rng = random.Random(1234)
+        cases = [bytes(rng.randrange(256) for _ in range(rng.randrange(0, 80))) for _ in range(1000)]
+        cases += [self.DER[:rng.randrange(len(self.DER))] for _ in range(500)]
+        for _ in range(500):
+            b = bytearray(self.DER)
+            for _ in range(rng.randrange(1, 4)):
+                b[rng.randrange(min(len(b), 40))] ^= 1 << rng.randrange(8)  # flips in the header region hit lengths/tags
+            cases.append(bytes(b))
+        t = time.monotonic()
+        for c in cases:
+            got = net._der_serial(base64.b64encode(c).decode())
+            self.assertTrue(got is None or isinstance(got, str))
+        self.assertLess(time.monotonic() - t, 2)
 
 
 class Action(unittest.TestCase):

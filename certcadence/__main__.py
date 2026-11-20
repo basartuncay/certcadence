@@ -3,7 +3,7 @@ import json
 import sys
 from datetime import date, datetime, timedelta, timezone
 
-from . import analyze, normalize_domain, parse_ct
+from . import _serial, analyze, normalize_domain, parse_ct
 from . import net, report
 
 
@@ -20,7 +20,7 @@ def main(argv=None):
     p.add_argument("--fail-within", type=int, metavar="DAYS",
                    help="exit 1 if any domain is at risk on or before today + DAYS")
     p.add_argument("--source", choices=["auto", "crtsh", "certspotter", "both"], default="auto",
-                   help="CT source: auto = crt.sh, plus Cert Spotter when crt.sh fails or shows no current certificate")
+                   help="CT source: auto = crt.sh, plus Cert Spotter when crt.sh fails, shows no current certificate or lacks the live one")
     p.add_argument("--allow-private", action="store_true", help="allow IPs and hosts resolving to private addresses")
     a = p.parse_args(argv)
 
@@ -42,6 +42,7 @@ def main(argv=None):
     for d in domains:
         certs, errs = [], []
         rows = []
+        live = net.fetch_live(d, a.allow_private)
         if a.source in ("auto", "crtsh", "both"):
             try:
                 rows = net.fetch_ct(d)
@@ -55,16 +56,18 @@ def main(argv=None):
                         errs.append(f"current certificates: {e}")
             except net.CTUnavailable as e:
                 errs.append(str(e))
-        # Cert Spotter lists unexpired issuances only: it fills in what a truncated or failed crt.sh lacks.
-        if a.source in ("certspotter", "both") or (
-                a.source == "auto" and (not certs or certs[-1]["not_after"].date() < a.today)):
+        # Cert Spotter lists unexpired issuances only: it fills in what a truncated or failed crt.sh lacks,
+        # or a live certificate (matched by serial) that crt.sh does not list.
+        stale = not certs or certs[-1]["not_after"].date() < a.today
+        missing = bool(live.get("serial")) and all(c["serial"] != _serial(live["serial"]) for c in certs)
+        if a.source in ("certspotter", "both") or (a.source == "auto" and (stale or missing)):
             try:
                 certs = parse_ct(rows + net.fetch_certspotter(d), d)
                 if a.source == "auto" and certs and certs[-1]["not_after"].date() >= a.today:
                     errs = []  # the fallback found current certificates: the crt.sh trouble no longer matters
             except net.CTUnavailable as e:
                 errs.append(str(e))
-        results.append(analyze(d, certs, net.fetch_live(d, a.allow_private), a.today, "; ".join(errs) or None))
+        results.append(analyze(d, certs, live, a.today, "; ".join(errs) or None))
 
     print(json.dumps(results, indent=2) if a.json else report.text(results, a.today))
     if a.html:
