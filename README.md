@@ -43,7 +43,7 @@ python.org  AT RISK on 2026-11-16
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: <owner>/certcadence@v0   # composite action, needs only python3 on the runner
+- uses: basartuncay/certcadence@v0   # composite action, needs only python3 on the runner
   with:
     file: domains.txt            # or domains: "example.com www.example.com"
     fail-within-days: 30
