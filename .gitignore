@@ -1,3 +1,13 @@
 __pycache__/
 *.pyc
 /report.html
+*.html
+
+# local notes and secrets (never part of the public repo)
+/CLAUDE.md
+CLAUDE.local.md
+.claude/
+/LAUNCH.md
+docs/launch-kit.md
+docs/study-*
+.env*

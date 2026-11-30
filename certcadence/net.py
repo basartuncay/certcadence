@@ -6,6 +6,7 @@ import json
 import os
 import socket
 import ssl
+import stat
 import threading
 import time
 import urllib.error
@@ -67,6 +68,9 @@ _OPENER = urllib.request.build_opener(_SameHostRedirects)
 
 def _cached(path):
     try:
+        st = os.lstat(os.path.dirname(path))  # lstat: a symlinked cache directory is not followed
+        if not stat.S_ISDIR(st.st_mode) or (hasattr(os, "getuid") and st.st_uid != os.getuid()):
+            return None
         with open(path) as f:
             cached = json.load(f)
         if time.time() - cached["fetched"] < CACHE_TTL and isinstance(cached["entries"], list):
@@ -214,8 +218,14 @@ def fetch_certspotter(domain, max_pages=MAX_PAGES, retries=3, timeout=60, sleep=
 def _write_cache(path, entries):
     try:
         os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
+        os.chmod(os.path.dirname(path), 0o700)  # makedirs sets the mode only on creation
         tmp = path + ".tmp"
-        with open(tmp, "w") as f:
+        try:
+            os.unlink(tmp)  # a stale file or a planted symlink: remove the link itself, never write through it
+        except FileNotFoundError:
+            pass
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o600)
+        with os.fdopen(fd, "w") as f:
             json.dump({"fetched": time.time(), "entries": entries}, f)
         os.replace(tmp, path)
     except OSError:

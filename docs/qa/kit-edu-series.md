@@ -48,4 +48,4 @@ this explains the very first run; the cache file for that query was absent after
   short gaps there could read as "irregular" -> manual. Not seen in the four domains above.
 - python.org: `at_risk_on` 2026-11-16 is before today (expected renewal already passed, cert valid to 2027-02-14).
   Separate question, not changed here.
-- Per-server cert lines (first item): fixed later the same day, issuances close together now form one renewal event (see docs/study-de-universities-2026-11.md, Corrections).
+- Per-server cert lines (first item): fixed later the same day, issuances close together now form one renewal event.

@@ -140,7 +140,7 @@ def study_live(issuer, serial, nb, na):
 
 
 class Study20261120(unittest.TestCase):
-    """Regressions from the 80-domain study (docs/study-de-universities-2026-11.md); real CT rows, live certs as seen."""
+    """Regressions from an 80-domain study of German universities (November 2026); real CT rows, live certs as seen."""
 
     def test_uni_bonn_parallel_certs_are_not_a_cadence(self):
         # 352 HARICA certs, one every few days (per server/SAN set): the median gap of 2.5 days said READY.
@@ -265,6 +265,41 @@ class CrtSh(unittest.TestCase):
             path.write_text(bad)
             self.assertEqual(net.fetch_ct("c.example", opener=opener, sleep=lambda s: None), [])
 
+    def _fetch(self, calls):
+        def opener(req, timeout):
+            calls.append(1)
+            return io.BytesIO(b"[]")
+        return net.fetch_ct("c.example", opener=opener, sleep=lambda s: None)
+
+    @unittest.skipIf(os.name == "nt", "POSIX modes and symlinks")
+    def test_cache_file_is_private(self):
+        self._fetch([])
+        [path] = Path(self.tmp.name, "certcadence").glob("*.json")
+        self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+
+    @unittest.skipIf(os.name == "nt", "POSIX symlinks")
+    def test_planted_tmp_symlink_is_not_followed(self):
+        self._fetch([])
+        [path] = Path(self.tmp.name, "certcadence").glob("*.json")
+        path.unlink()
+        victim = Path(self.tmp.name, "victim")
+        victim.write_text("keep")
+        os.symlink(victim, str(path) + ".tmp")
+        self._fetch([])
+        self.assertEqual(victim.read_text(), "keep")
+        self.assertTrue(path.exists())  # the cache was still written, through a fresh file
+
+    @unittest.skipIf(os.name == "nt", "POSIX symlinks")
+    def test_symlinked_cache_dir_is_ignored_on_read(self):
+        calls = []
+        self._fetch(calls)
+        cdir = Path(self.tmp.name, "certcadence")
+        real = Path(self.tmp.name, "real")
+        cdir.rename(real)
+        cdir.symlink_to(real)
+        self._fetch(calls)
+        self.assertEqual(len(calls), 2)  # the fresh entry in the linked directory was not used
+
     def test_bad_response_gives_unknown_for_that_domain_only(self):
         real = net.fetch_ct
         bodies = {"bad1.example": b"[1]", "bad2.example": b'[{"name_value": 5}]',
@@ -323,7 +358,8 @@ class Security(unittest.TestCase):
         self.assertEqual(normalize_domain(" Example.COM. "), "example.com")
         self.assertEqual(normalize_domain("bücher.de"), "xn--bcher-kva.de")
         for bad in ["https://example.com", "example.com/path", "example.com:443", "*.example.com",
-                    "a&output=json.com", "example.com?x=1", "localhost", "-a.com", "a..com", "a b.com", "foo\n.com", "", "x" * 300 + ".com"]:
+                    "a&output=json.com", "example.com?x=1", "localhost", "-a.com", "a..com", "a b.com", "foo\n.com", "", "x" * 300 + ".com",
+                    "127.1", "0x7f.1", "1.0x7f", "example.123"]:
             with self.assertRaises(ValueError, msg=bad):
                 normalize_domain(bad)
 

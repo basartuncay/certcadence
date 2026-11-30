@@ -45,7 +45,8 @@ def normalize_domain(raw, allow_private=False):
     except UnicodeError:
         raise ValueError(f"{raw!r} is not a valid domain name") from None
     labels = s.split(".")
-    if len(s) > 253 or len(labels) < 2 or not all(_LABEL.fullmatch(x) for x in labels):
+    numeric_tld = labels[-1].isdigit() or labels[-1].startswith("0x")  # "127.1", "0x7f.1": IPv4 shorthand, never a TLD
+    if len(s) > 253 or len(labels) < 2 or numeric_tld or not all(_LABEL.fullmatch(x) for x in labels):
         raise ValueError(f"{raw!r} is not a domain name (give a bare hostname: no URL, port, path or wildcard)")
     return s
 
