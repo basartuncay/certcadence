@@ -1,0 +1,947 @@
+[
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "10c044020e1cac5b0e0eb827bc6cf0fd",
+"not_before": "2026-09-26T13:51:41",
+"not_after": "2026-12-25T14:51:35"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "fh-aachen.de",
+"serial_number": "22942ac956ae53d10e50d80224210535",
+"not_before": "2026-09-24T18:44:25",
+"not_after": "2026-12-23T19:44:15"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YE2",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "058bc729bbc10f86afcb5c62ad1567ed7171",
+"not_before": "2026-08-29T04:41:06",
+"not_after": "2026-11-27T04:41:05"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=YR1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "0664096a2a0c62474db2fd1fa7136d0dbf66",
+"not_before": "2026-08-28T09:29:38",
+"not_after": "2026-11-26T09:29:37"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "3de1eb127b1013ee0e572495d53d3254",
+"not_before": "2026-07-29T09:01:50",
+"not_after": "2026-10-27T10:01:35"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "7ede0270e9df542213d2291a21945e8e",
+"not_before": "2026-07-29T09:01:29",
+"not_after": "2026-10-27T10:01:08"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "2f340be6e2c6e41e0e50ef422dfb1b0b",
+"not_before": "2026-07-29T04:23:34",
+"not_after": "2026-10-27T05:23:19"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "00f895c23ff2d8e0cc0e7700aa8703b70b",
+"not_before": "2026-07-29T04:23:12",
+"not_after": "2026-10-27T05:20:23"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "fh-aachen.de",
+"serial_number": "49497d3358b15e9013863c9e917a2e91",
+"not_before": "2026-07-27T17:17:09",
+"not_after": "2026-10-25T18:17:07"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "fh-aachen.de",
+"serial_number": "00aa122ef3c9fc4c56134c6c736cc695d4",
+"not_before": "2026-07-27T17:17:00",
+"not_after": "2026-10-25T18:16:46"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "fh-aachen.de",
+"serial_number": "00c5bfd1dd473940e713eb8db56dd16b28",
+"not_before": "2026-07-27T17:06:37",
+"not_after": "2026-10-25T18:06:10"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "fh-aachen.de",
+"serial_number": "2bf0cda85876253413f743e5e4195d36",
+"not_before": "2026-07-27T17:06:03",
+"not_after": "2026-10-25T18:03:51"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "fh-aachen.de",
+"serial_number": "6ab59003d6cde8ef8e722475b9e705da",
+"not_before": "2026-07-23T12:28:02",
+"not_after": "2027-02-07T12:28:01"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "fh-aachen.de",
+"serial_number": "293877e012c674eab10d77d107d6cfcc",
+"not_before": "2026-07-17T06:27:13",
+"not_after": "2027-02-01T06:27:12"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "fh-aachen.de",
+"serial_number": "4fc4994358d3520eb1dd91c389e9fc68",
+"not_before": "2026-07-17T05:33:50",
+"not_after": "2027-02-01T05:33:49"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "fh-aachen.de",
+"serial_number": "0358c222d2eeb8bdd3387b731a58196a",
+"not_before": "2026-07-06T05:10:07",
+"not_after": "2027-01-21T05:10:06"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "fh-aachen.de",
+"serial_number": "1ec30616354e553786f30c69763bb6c3",
+"not_before": "2026-07-06T05:07:57",
+"not_after": "2027-01-21T05:07:56"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "fh-aachen.de",
+"serial_number": "0b0af0de84fc8d39d1cd684442c217a3",
+"not_before": "2026-06-18T11:20:15",
+"not_after": "2027-01-03T11:20:14"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "37be015b77ad4be00e2b4b54e13541d3",
+"not_before": "2026-05-30T23:41:44",
+"not_after": "2026-08-29T00:39:17"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "4bc98f002997c9eb0e8e2bc65c3b148b",
+"not_before": "2026-05-30T23:39:07",
+"not_after": "2026-08-29T00:26:45"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "fh-aachen.de",
+"serial_number": "00b11b5660c14136230e647604c7d167e5",
+"not_before": "2026-05-29T14:02:28",
+"not_after": "2026-08-27T15:01:54"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "fh-aachen.de",
+"serial_number": "33b6e0205adb602d1364392696dc50b8",
+"not_before": "2026-05-29T14:01:46",
+"not_after": "2026-08-27T14:58:33"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "06ce13c2a5ff75f8a925dceb741f97525fa2",
+"not_before": "2026-04-14T04:08:02",
+"not_after": "2026-07-13T04:08:01"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R12",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "05de81b643c9f7f19b502640e3f8319248f7",
+"not_before": "2026-04-14T04:07:48",
+"not_after": "2026-07-13T04:07:47"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "00aac72a3ecbe523ab13221a3bc3b9315c",
+"not_before": "2026-04-01T18:30:15",
+"not_after": "2026-06-30T19:30:00"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "00b4b685ea1be684000e99e711347cc2a3",
+"not_before": "2026-04-01T18:29:53",
+"not_after": "2026-06-30T19:27:20"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "fh-aachen.de",
+"serial_number": "49af81bdb00aa8dd0ed0744b8dc12990",
+"not_before": "2026-03-31T12:43:42",
+"not_after": "2026-06-29T13:43:40"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "fh-aachen.de",
+"serial_number": "282c47703d7a98cb137993167b248d6b",
+"not_before": "2026-03-31T12:43:34",
+"not_after": "2026-06-29T13:40:11"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E8",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "06158bcb9dc8df476c4169606c6814a6c785",
+"not_before": "2026-02-12T04:15:30",
+"not_after": "2026-05-13T04:15:29"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R13",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "06e21a7397f3a44b060c2b673247106b4c9e",
+"not_before": "2026-02-12T04:15:21",
+"not_after": "2026-05-13T04:15:20"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "00ebac372298bed312135b72820f2e7334",
+"not_before": "2026-02-01T13:45:14",
+"not_after": "2026-05-02T14:45:08"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "00a96ee61334cd51cc139e0e5f58817f49",
+"not_before": "2026-02-01T13:45:01",
+"not_after": "2026-05-02T14:40:03"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "fh-aachen.de",
+"serial_number": "710b3618bdbee37a13e6806da25da2a2",
+"not_before": "2026-01-31T12:15:37",
+"not_after": "2026-05-01T13:15:33"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "fh-aachen.de",
+"serial_number": "00ba55e93dbba56dd411888f23d0908577",
+"not_before": "2026-01-31T12:15:27",
+"not_after": "2026-05-01T13:13:13"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "069b809715e9ea4844988bf07497bb3d796f",
+"not_before": "2025-12-15T03:42:45",
+"not_after": "2026-03-15T03:42:44"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R12",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "05abc903659c8e3fb642e400dc949fa6b1fb",
+"not_before": "2025-12-15T03:42:34",
+"not_after": "2026-03-15T03:42:33"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "00d8fe2f5bd8e7469713daab70fdb5066c",
+"not_before": "2025-12-04T08:58:55",
+"not_after": "2026-03-04T09:58:40"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "4d67344456a87ed113def5581fb0c1db",
+"not_before": "2025-12-04T08:58:33",
+"not_after": "2026-03-04T09:57:04"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "fh-aachen.de",
+"serial_number": "00f209e9aabca7c5591137d7bb93e9631d",
+"not_before": "2025-12-03T11:13:43",
+"not_after": "2026-03-03T12:13:40"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "fh-aachen.de",
+"serial_number": "00878d48d6d75450ea0e1b1fbbf0585b94",
+"not_before": "2025-12-03T11:13:34",
+"not_after": "2026-03-03T12:12:15"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E7",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "06b27b46c4e3642004f66a2cea20f8fd734b",
+"not_before": "2025-10-20T10:42:45",
+"not_after": "2026-01-18T10:42:44"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R12",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "06fb2c2d1a2e065b43b92f52c021613ab336",
+"not_before": "2025-10-17T03:22:19",
+"not_after": "2026-01-15T03:22:18"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "00da5821cd4360e8670d05423e48b999b2",
+"not_before": "2025-10-06T04:26:50",
+"not_after": "2026-01-04T05:26:35"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "009f535d7dc40134d70dadfd63a4345f24",
+"not_before": "2025-10-06T04:26:29",
+"not_after": "2026-01-04T05:25:11"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "fh-aachen.de",
+"serial_number": "2c561ea24c1287bd0e144bcf82983547",
+"not_before": "2025-10-05T10:26:45",
+"not_after": "2026-01-03T11:26:37"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "fh-aachen.de",
+"serial_number": "00ae8600beb5ac41780dfb1bf1ba2d2f9e",
+"not_before": "2025-10-05T10:26:31",
+"not_after": "2026-01-03T11:23:06"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E6",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "051c4d6013dbcaf91bb0c4156e4a41999c82",
+"not_before": "2025-08-12T04:35:47",
+"not_after": "2025-11-10T04:35:46"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R10",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "06c40f785d3d14242268ae9139d22c4a7d4f",
+"not_before": "2025-08-12T04:08:58",
+"not_after": "2025-11-10T04:08:57"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "008c76226040dd96c111f7059927bdac30",
+"not_before": "2025-08-08T00:04:42",
+"not_after": "2025-11-06T01:04:17"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "00a6b101df8b3e1515139dfdee48866dae",
+"not_before": "2025-08-08T00:04:11",
+"not_after": "2025-11-06T01:02:51"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "fh-aachen.de",
+"serial_number": "051226669a177fb70e489142da4726bd",
+"not_before": "2025-08-07T09:58:04",
+"not_after": "2025-11-05T10:58:03"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "fh-aachen.de",
+"serial_number": "2d138e1be12eb34d114fc9cf0b92ef9a",
+"not_before": "2025-08-07T09:57:57",
+"not_after": "2025-11-05T10:55:36"
+},
+{
+"issuer_name": "C=GR, O=Hellenic Academic and Research Institutions CA, CN=GEANT TLS ECC 1",
+"name_value": "fh-aachen.de",
+"serial_number": "6f599e39120195394e76aaa4d99f09ed",
+"not_before": "2025-07-02T11:30:52",
+"not_after": "2026-07-02T11:30:52"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E6",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "051ede2b2bebdbe3c98c2ae3dd7b86903ae6",
+"not_before": "2025-06-17T04:30:13",
+"not_after": "2025-09-15T04:30:12"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R11",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "059b23c0b2f4199b47980dc38f081f56a6ca",
+"not_before": "2025-06-14T03:57:34",
+"not_after": "2025-09-12T03:57:33"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "1771ec842f821c660d81e40baa215a8f",
+"not_before": "2025-06-09T19:13:28",
+"not_after": "2025-09-07T20:13:25"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "21b3a0a0dae14b7c0e86a78c72887b89",
+"not_before": "2025-06-09T19:13:19",
+"not_after": "2025-09-07T20:10:59"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "fh-aachen.de",
+"serial_number": "00af09eaa7c4209bfd0deaf0abce465a0c",
+"not_before": "2025-06-09T09:43:45",
+"not_after": "2025-09-07T10:43:27"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "fh-aachen.de",
+"serial_number": "32e0df06de2ea5cf0d87c197bad56485",
+"not_before": "2025-06-09T09:43:21",
+"not_after": "2025-09-07T10:40:51"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "00e5ffc28cf0b5eb090ed24ba548a4f1b5",
+"not_before": "2025-04-11T14:50:39",
+"not_after": "2025-07-10T15:50:24"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "00ed4e804bf305998d13349fe2451b7696",
+"not_before": "2025-04-11T14:50:18",
+"not_after": "2025-07-10T15:48:58"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E5",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "068083b86cf8b75aa8eb7803652f234ff1e2",
+"not_before": "2025-04-11T11:08:31",
+"not_after": "2025-07-10T11:08:30"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R10",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "06b212e9fdce7d9795c9adb7ba3732fb3961",
+"not_before": "2025-04-11T10:39:56",
+"not_after": "2025-07-10T10:39:55"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "fh-aachen.de",
+"serial_number": "00b179a6953226707d1195dc804fe30056",
+"not_before": "2025-04-11T09:31:03",
+"not_after": "2025-07-10T10:31:00"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "fh-aachen.de",
+"serial_number": "791dc14ce3deaf58116ad698cf24bef1",
+"not_before": "2025-04-11T09:30:54",
+"not_after": "2025-07-10T10:28:44"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "7bdbc2820dd277290ea8659a3385dec1",
+"not_before": "2025-02-11T11:40:29",
+"not_after": "2025-05-12T12:40:25"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "00feea1e339083615b112665d374e1f93c",
+"not_before": "2025-02-11T11:40:19",
+"not_after": "2025-05-12T11:29:01"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "fh-aachen.de",
+"serial_number": "2008bd36373e9c2b0e69db0717d1eb87",
+"not_before": "2025-02-11T10:07:36",
+"not_after": "2025-05-07T13:33:20"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=E6",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "04a50e300c9c9c80b87384bbb8c76263d70f",
+"not_before": "2025-02-11T09:39:13",
+"not_after": "2025-05-12T09:39:12"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R11",
+"name_value": "*.fh-aachen.de\nfh-aachen.de",
+"serial_number": "04850ea48bd8f01f7cac0360c43bcc332330",
+"not_before": "2025-02-11T09:22:50",
+"not_after": "2025-05-12T09:22:49"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WE1",
+"name_value": "fh-aachen.de",
+"serial_number": "54961769e77fa2c413b37477e3235dbc",
+"not_before": "2025-02-11T09:04:53",
+"not_after": "2025-05-12T10:04:51"
+},
+{
+"issuer_name": "C=US, O=Google Trust Services, CN=WR1",
+"name_value": "fh-aachen.de",
+"serial_number": "48ab5d8f63994ef0139d6884897b9aec",
+"not_before": "2025-02-11T09:04:45",
+"not_after": "2025-05-12T10:04:44"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "fh-aachen.de",
+"serial_number": "35a4a09132a593a1366eacaafc554883",
+"not_before": "2024-11-27T00:00:00",
+"not_after": "2025-11-27T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+"name_value": "fh-aachen.de",
+"serial_number": "00dc23d31b04f5dde52bfd7001b182f4ba",
+"not_before": "2024-09-16T00:00:00",
+"not_after": "2024-12-15T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "fh-aachen.de",
+"serial_number": "009788e45ffbec26873cf153607f66e2c2",
+"not_before": "2024-07-11T00:00:00",
+"not_after": "2025-07-11T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "fh-aachen.de",
+"serial_number": "00de1a253f8fc36753d5aee285a795e408",
+"not_before": "2024-02-15T00:00:00",
+"not_after": "2025-02-14T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "fh-aachen.de",
+"serial_number": "009de96e9b89decdf153447dac8afe18ed",
+"not_before": "2024-02-15T00:00:00",
+"not_after": "2025-02-14T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+"name_value": "fh-aachen.de",
+"serial_number": "1557dd154d3e80776a5f6629ce13c784",
+"not_before": "2023-09-30T00:00:00",
+"not_after": "2023-12-29T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "fh-aachen.de",
+"serial_number": "0091c02d0f1b9f970502a808a77405a199",
+"not_before": "2023-07-26T00:00:00",
+"not_after": "2024-07-25T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "fh-aachen.de",
+"serial_number": "00bd5d899232d135436b6afbe42241150a",
+"not_before": "2023-07-26T00:00:00",
+"not_after": "2024-07-25T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "fh-aachen.de",
+"serial_number": "797f2f2873cf424c697517867a07827d",
+"not_before": "2023-07-26T00:00:00",
+"not_after": "2024-07-25T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "fh-aachen.de",
+"serial_number": "00dc872e50935d00c5480f2819c541354c",
+"not_before": "2023-07-26T00:00:00",
+"not_after": "2024-07-25T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "fh-aachen.de",
+"serial_number": "00eba6ac706f995a78f04357a8b598dc85",
+"not_before": "2023-07-24T00:00:00",
+"not_after": "2024-07-23T23:59:59"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo ECC Organization Validation Secure Server CA",
+"name_value": "fh-aachen.de",
+"serial_number": "00e6bbbfb43e6d3f824bb03b8defce8ddb",
+"not_before": "2023-07-24T00:00:00",
+"not_after": "2024-07-23T23:59:59"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "048709499d3e672862bf8d723a58c7b8a92d",
+"not_before": "2023-06-21T12:21:57",
+"not_after": "2023-09-19T12:21:56"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "03440a92d9feb0581c8d476e248488349ead",
+"not_before": "2023-05-07T11:52:29",
+"not_after": "2023-08-05T11:52:28"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "040b641be07c82d82ccff1bdba60e3963e9d",
+"not_before": "2023-03-08T11:13:07",
+"not_after": "2023-06-06T11:13:06"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "fh-aachen.de",
+"serial_number": "00885af5811716332b0d03192ac0dc6b61",
+"not_before": "2023-02-03T00:00:00",
+"not_after": "2024-02-03T23:59:59"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "fh-aachen.de",
+"serial_number": "5397d485e8cad0ce861b410a1c2b4a85",
+"not_before": "2023-02-03T00:00:00",
+"not_after": "2024-02-03T23:59:59"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "03c8b85c464ecb1f2e144e80701f2da0b4a0",
+"not_before": "2023-01-06T06:10:27",
+"not_after": "2023-04-06T06:10:26"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "031322ce9375733043463309f860b214e6fa",
+"not_before": "2022-11-07T04:51:27",
+"not_after": "2023-02-05T04:51:26"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+"name_value": "fh-aachen.de",
+"serial_number": "00e466ab1ad55b8965af20480f971d69d6",
+"not_before": "2022-10-31T00:00:00",
+"not_after": "2023-01-29T23:59:59"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "fh-aachen.de",
+"serial_number": "27675bf402dff6685d465c0e",
+"not_before": "2022-10-13T09:46:18",
+"not_after": "2023-11-13T09:46:18"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "0369d16564fc98d90dd8870915c868f49cd6",
+"not_before": "2022-09-07T23:54:36",
+"not_after": "2022-12-06T23:54:35"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "04ec29aae8b9e492a0e05461a25f286e8136",
+"not_before": "2022-07-09T23:27:45",
+"not_after": "2022-10-07T23:27:44"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "04f7bca86b0b63f52d04d9dc47096ac2a778",
+"not_before": "2022-05-10T18:52:02",
+"not_after": "2022-08-08T18:52:01"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "03078a4da7424f09e32111387dc7adb9907d",
+"not_before": "2022-03-11T13:26:00",
+"not_after": "2022-06-09T13:25:59"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "0400f70575d21d9cf2029f8f6bd4e1121884",
+"not_before": "2022-01-10T12:50:15",
+"not_after": "2022-04-10T12:50:14"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "fh-aachen.de",
+"serial_number": "25f635769b2b048a7bbd52a1",
+"not_before": "2022-01-06T09:35:43",
+"not_after": "2023-02-06T09:35:43"
+},
+{
+"issuer_name": "C=DE, O=Verein zur Foerderung eines Deutschen Forschungsnetzes e. V., OU=DFN-PKI, CN=DFN-Verein Global Issuing CA",
+"name_value": "fh-aachen.de",
+"serial_number": "25f63570e602e49312c17d94",
+"not_before": "2022-01-06T09:35:32",
+"not_after": "2023-02-06T09:35:32"
+},
+{
+"issuer_name": "C=NL, O=GEANT Vereniging, CN=GEANT OV RSA CA 4",
+"name_value": "fh-aachen.de",
+"serial_number": "33d43227ea4430941cbbe99d95f6f26c",
+"not_before": "2021-12-06T00:00:00",
+"not_after": "2022-12-06T23:59:59"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "0357f823d1de269309420f3c83df7bde7ee4",
+"not_before": "2021-11-30T10:52:24",
+"not_after": "2022-02-28T10:52:23"
+},
+{
+"issuer_name": "C=GB, ST=Greater Manchester, L=Salford, O=Sectigo Limited, CN=Sectigo RSA Domain Validation Secure Server CA",
+"name_value": "fh-aachen.de",
+"serial_number": "00853e06ca2e98c9ed34cd6a647377120d",
+"not_before": "2021-11-10T00:00:00",
+"not_after": "2022-02-08T23:59:59"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "04aa945e17e448a62c9ae2cda4337e76548f",
+"not_before": "2021-10-27T18:03:36",
+"not_after": "2022-01-25T18:03:35"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "032d864d155c596d8f3453a42a29886ee180",
+"not_before": "2021-08-28T17:29:06",
+"not_after": "2021-11-26T17:29:05"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "0422c34b0a09a923e8f125eeeb9080b4ffbf",
+"not_before": "2021-06-29T08:01:21",
+"not_after": "2021-09-27T08:01:20"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "0341a82d6f49570c02cc59f02cc2850a56d1",
+"not_before": "2021-04-30T07:09:50",
+"not_after": "2021-07-29T07:09:50"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "03fa405376897eaf9e8ded90ea28812857af",
+"not_before": "2021-03-01T04:00:06",
+"not_after": "2021-05-30T04:00:06"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=R3",
+"name_value": "fh-aachen.de",
+"serial_number": "04189c38f27f9f143138955e5555169f5828",
+"not_before": "2020-12-30T21:28:32",
+"not_after": "2021-03-30T21:28:32"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "040158ae88e0abd34279f8b9a66eef4916c3",
+"not_before": "2020-11-16T09:28:01",
+"not_after": "2021-02-14T09:28:01"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "042c6e63f77a9c0415a2ee8c80514ed50b7a",
+"not_before": "2020-10-31T19:58:31",
+"not_after": "2021-01-29T19:58:31"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "04cf9d5ab3d07f55a28325d6c57889f79195",
+"not_before": "2020-09-01T18:30:44",
+"not_after": "2020-11-30T18:30:44"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "043a0219024b9fb23ba8ea3693bf63e6708c",
+"not_before": "2020-07-03T05:30:12",
+"not_after": "2020-10-01T05:30:12"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "045cf34f1b42a8e53be53bd970387f082683",
+"not_before": "2020-05-10T22:54:10",
+"not_after": "2020-08-08T22:54:10"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "03a9bfd9ba90e1caca11f40f78bd1719ccd0",
+"not_before": "2020-03-11T14:21:50",
+"not_after": "2020-06-09T14:21:50"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "04d5e8e0d927fa7e1d5e55c99a48acf7d6f8",
+"not_before": "2020-01-11T05:03:09",
+"not_after": "2020-04-10T05:03:09"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "0372896b4efa7c297b6a3aabb942f75df12c",
+"not_before": "2019-11-11T19:47:53",
+"not_after": "2020-02-09T19:47:53"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "03d931b958f33c62a215d607ed24dd7968c5",
+"not_before": "2019-09-12T16:32:15",
+"not_after": "2019-12-11T16:32:15"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "0304ead21fc1e0dc9415d4145aa22972b110",
+"not_before": "2019-07-14T11:31:38",
+"not_after": "2019-10-12T11:31:38"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "037c871ef16704271ddb1ab49a1abff997fe",
+"not_before": "2019-05-15T04:09:28",
+"not_after": "2019-08-13T04:09:28"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "03bdced6fcd1091a7c04c3cf6c8852fb877c",
+"not_before": "2019-03-15T21:25:23",
+"not_after": "2019-06-13T21:25:23"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "035488b80e22807801228ee58f2214a00b5d",
+"not_before": "2019-01-14T08:32:45",
+"not_after": "2019-04-14T08:32:45"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "0359cdeee20960da9315473eb497a73b4134",
+"not_before": "2019-01-14T08:30:23",
+"not_after": "2019-04-14T08:30:23"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "0333b1e3bd26fd354c1b57458273038ee67f",
+"not_before": "2018-11-05T06:06:24",
+"not_after": "2019-02-03T06:06:24"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "03bde96775c93c13cf915794e8ef42870d53",
+"not_before": "2018-08-28T05:19:05",
+"not_after": "2018-11-26T05:19:05"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "034fc451936d815e4b1f77fb370d2f20d031",
+"not_before": "2018-06-19T11:14:53",
+"not_after": "2018-09-17T11:14:53"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "036f4782604c17ea1d425813841db69552be",
+"not_before": "2018-04-03T06:05:16",
+"not_after": "2018-07-02T06:05:16"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "03068dd13b0abb415eb3e5900791f7c72bc6",
+"not_before": "2018-01-23T12:27:53",
+"not_after": "2018-04-23T12:27:53"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "034cc1cf3d6f4ffa42ad3aa04e3431d6ca07",
+"not_before": "2017-11-06T06:16:31",
+"not_after": "2018-02-04T06:16:31"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "0324e7dbba40861b8e80cecb5970bc2160b2",
+"not_before": "2017-08-28T07:27:00",
+"not_after": "2017-11-26T07:27:00"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "03d08b29aa75b888d07f67efe822e89cbba9",
+"not_before": "2017-06-06T05:50:00",
+"not_after": "2017-09-04T05:50:00"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "034fbb86010ec81957fbb7443af045b515d0",
+"not_before": "2017-04-04T12:43:00",
+"not_after": "2017-07-03T12:43:00"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "031ceb4e857289b9863c2942c2933a6d5951",
+"not_before": "2017-02-28T13:41:00",
+"not_after": "2017-05-29T13:41:00"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "03bb647c745d841f3b7980ea03cfe6d975c8",
+"not_before": "2017-01-24T13:06:00",
+"not_after": "2017-04-24T13:06:00"
+},
+{
+"issuer_name": "C=US, O=Let's Encrypt, CN=Let's Encrypt Authority X3",
+"name_value": "fh-aachen.de",
+"serial_number": "03a74363af8b90056f539db39c6cafce2067",
+"not_before": "2017-01-24T12:58:00",
+"not_after": "2017-04-24T12:58:00"
+}
+]

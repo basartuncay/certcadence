@@ -1,0 +1,50 @@
+[
+ {
+  "issuer_ca_id": 95,
+  "issuer_name": "C=US, O=\"DigiCert, Inc.\", CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "common_name": "*.wild.example",
+  "name_value": "*.wild.example\nwild.example",
+  "id": 10220,
+  "entry_timestamp": "2025-06-02T00:00:00.123",
+  "not_before": "2025-06-02T00:00:00",
+  "not_after": "2026-06-01T23:59:59",
+  "serial_number": "3a007b7e22",
+  "result_count": 2
+ },
+ {
+  "issuer_ca_id": 95,
+  "issuer_name": "C=US, O=\"DigiCert, Inc.\", CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "common_name": "*.wild.example",
+  "name_value": "*.wild.example\nwild.example",
+  "id": 10221,
+  "entry_timestamp": "2025-06-02T00:00:00.123",
+  "not_before": "2025-06-02T00:00:00",
+  "not_after": "2026-06-01T23:59:59",
+  "serial_number": "3a007b7e22",
+  "result_count": 2
+ },
+ {
+  "issuer_ca_id": 95,
+  "issuer_name": "C=US, O=\"DigiCert, Inc.\", CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "common_name": "*.wild.example",
+  "name_value": "*.wild.example\nwild.example",
+  "id": 10230,
+  "entry_timestamp": "2026-06-01T00:00:00.123",
+  "not_before": "2026-06-01T00:00:00",
+  "not_after": "2026-12-16T23:59:59",
+  "serial_number": "3a007b9d11",
+  "result_count": 2
+ },
+ {
+  "issuer_ca_id": 95,
+  "issuer_name": "C=US, O=\"DigiCert, Inc.\", CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+  "common_name": "*.wild.example",
+  "name_value": "*.wild.example\nwild.example",
+  "id": 10231,
+  "entry_timestamp": "2026-06-01T00:00:00.123",
+  "not_before": "2026-06-01T00:00:00",
+  "not_after": "2026-12-16T23:59:59",
+  "serial_number": "3a007b9d11",
+  "result_count": 2
+ }
+]

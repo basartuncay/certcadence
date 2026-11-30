@@ -1,21 +1,21 @@
-All Rights Reserved / Tüm Hakları Saklıdır
+MIT License
 
-Copyright (c) 2026 Başar Tuncay.
+Copyright (c) 2026 Basar Tuncay
 
-ENGLISH
-This repository is a showcase. The source code is private and is not included here. The text,
-images and videos in this repository belong to Başar Tuncay and no licence is granted: without
-prior written permission you may not copy, reproduce, modify, publish, distribute or sell them,
-or use them to train AI / machine-learning models.
-Versions of this project published earlier under the MIT License remain under that licence;
-this notice covers this repository from this commit onward.
-Permission requests: https://github.com/basartuncay
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-TÜRKÇE
-Bu depo bir vitrindir. Kaynak kod özeldir ve burada yer almaz. Bu depodaki metinler, görseller ve
-videolar Başar Tuncay'a aittir ve hiçbir lisans verilmemiştir: önceden yazılı izin olmadan
-kopyalanamaz, çoğaltılamaz, değiştirilemez, yayımlanamaz, dağıtılamaz, satılamaz veya yapay zekâ /
-makine öğrenmesi eğitiminde kullanılamaz.
-Bu projenin daha önce MIT Lisansı ile yayımlanmış sürümleri o lisansa tabi kalır; bu bildirim
-bu depo için bu commit'ten itibaren geçerlidir.
-İzin talepleri: https://github.com/basartuncay
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
