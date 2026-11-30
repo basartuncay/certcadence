@@ -52,7 +52,7 @@ Exit codes: 0 when the run finished (also when a domain is AT RISK, unless `--fa
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: basartuncay/certcadence@v0   # composite action, needs only python3 on the runner
+- uses: basartuncay/certcadence@v0.1.0   # composite action, needs only python3 on the runner
   with:
     file: domains.txt            # or domains: "example.com www.example.com"
     fail-within-days: 30
