@@ -16,9 +16,10 @@ A domain renewed by hand once a year cannot keep that rhythm. certcadence takes 
 
 ## Use
 
-Python 3.9+, standard library only, nothing to install.
+Python 3.9+, standard library only, no packaging: clone the repo and run it from the checkout.
 
 ```sh
+git clone https://github.com/basartuncay/certcadence && cd certcadence
 python3 -m certcadence example.com python.org
 python3 -m certcadence --file domains.txt --html report.html
 python3 -m certcadence example.com --json
@@ -38,6 +39,8 @@ python.org  AT RISK on 2026-11-16
   live: GlobalSign nv-sa, 2026-01-13 to 2027-02-14
 ```
 (Run on 2026-11-19. The date is in the past: by its own cadence the domain was due to renew on 2026-11-16, and its next certificate can last at most 200 days. The current certificate is valid until 2027-02-14.)
+
+Exit codes: 0 when the run finished (also when a domain is AT RISK, unless `--fail-within` is given); 1 when `--fail-within DAYS` finds a domain at risk on or before today + DAYS; 2 for usage errors such as no domain, an IP address or an unreadable `--file`.
 
 ### GitHub Action
 
@@ -70,6 +73,8 @@ The job fails when any domain is at risk on or before today + `fail-within-days`
 
 ### Limits
 
+What it does not do: it is not an expiry monitor and sends no alerts (run it on a schedule, for example with the Action); it does not inspect how you deploy; it has no offline mode (the unit tests are offline, the tool needs crt.sh or Cert Spotter and a TLS connection to the domain; CT answers are cached for 24 hours).
+
 - **CT shows issuance, not deployment.** A certificate can be issued automatically and still be copied to a load balancer by hand. A newer certificate in CT than the one served is flagged.
 - **Automated is not the same as short.** Some CAs automate long-lived certificates (ACME with a commercial CA, or a CLM tool). certcadence calls those manual because their cadence still breaks under the caps. Read the rule line.
 - **crt.sh** is a free community service. It is sometimes down (502), lags behind the logs (the live certificate is then "not in crt.sh results"), and truncates very large result sets (big organizations with thousands of subdomains). Then the verdict is based on less data, often `UNKNOWN`. Failures are retried three times with backoff (a 429 honors `Retry-After` up to 60 s, a longer wait gives up); Cert Spotter's free tier allows about 100 unauthenticated requests per hour and may change without notice; the tool never fails a run because crt.sh is down or returns malformed data (that domain becomes `UNKNOWN`).
@@ -84,6 +89,10 @@ The job fails when any domain is at risk on or before today + `fail-within-days`
 Queries go to three places only: crt.sh and/or api.certspotter.com (the domain name; Cert Spotter only when crt.sh fails or looks truncated, or with `--source certspotter|both`) and the domain itself (a TLS handshake on port 443). A redirect is followed only to https on the same host; any other redirect is refused. Nothing else is contacted, nothing is uploaded, no telemetry. CT responses are cached for 24 hours in `~/.cache/certcadence` (or `$XDG_CACHE_HOME/certcadence`); delete that folder to clear it. The HTML report has no scripts and loads nothing from the network.
 
 Requests to crt.sh and Cert Spotter are spaced at least 3 seconds apart.
+
+## Feedback
+
+Wrong verdicts, missing cases, CT source problems: open an issue at https://github.com/basartuncay/certcadence/issues (include the domain and the rule line; nothing is tracked).
 
 ## Development
 
