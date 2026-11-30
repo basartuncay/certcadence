@@ -5,7 +5,7 @@
 
 Will your TLS certificate renewals survive the shrinking validity caps?
 
-> **Status: working tool.** Python standard library only, 72 tests, runs in CI on Python 3.9. A verdict is a
+> **Status: working tool.** Python standard library only, 72 tests, runs in CI on Python 3.9 and 3.13. A verdict is a
 > heuristic read from public Certificate Transparency data, not a guarantee: read [Limits](#limits) before you act on one.
 
 The CA/Browser Forum (ballot SC-081v3) cuts the maximum lifetime of public TLS certificates in steps, and Let's Encrypt shortens its default lifetime too:
