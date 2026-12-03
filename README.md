@@ -100,6 +100,8 @@ Requests to crt.sh and Cert Spotter are spaced at least 3 seconds apart.
 
 Wrong verdicts, missing cases, CT source problems: open an issue at https://github.com/basartuncay/certcadence/issues (include the domain and the rule line; nothing is tracked).
 
+If certcadence was useful to you, a ⭐ on GitHub helps others find it.
+
 ## Development
 
 ```sh
